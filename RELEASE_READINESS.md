@@ -17,4 +17,5 @@
 
 ## 3. Remaining Release Blockers
 1. **Human Review & Publication:** Authorized human reviewers must verify `data/HUMAN_REVIEW_CHECKLIST.md` and publish approved records into `codeclash-rvb-2026` Cloud Firestore via `CataloguePublicationService` (governance was intentionally not bypassed).
-2. **Live HTTPS Deployment & Production Smoke Test:** Deploy backend HTTPS service and `firebase deploy --only hosting,firestore:rules,firestore:indexes --project codeclash-rvb-2026`, then verify the live deployed citizen journey end-to-end.
+2. **Firebase CLI Re-Auth & Hosting Provisioning:** `firebase deploy --only firestore:rules,firestore:indexes,hosting --project codeclash-rvb-2026` failed because the local Firebase CLI OAuth token returned `HTTP 401` (`firebase login --reauth` needed) and `firebasehosting.googleapis.com` / default Hosting site is not yet enabled on `codeclash-rvb-2026`.
+3. **Live HTTPS Backend & E2E Smoke Test:** Deploy the FastAPI backend over HTTPS and run a live post-deploy E2E smoke test once Hosting and Firestore are provisioned.
