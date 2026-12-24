@@ -1,0 +1,131 @@
+[
+  {
+    "rule_id": "rule_pm_kisan_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_pmk_land",
+        "operator": "EQ",
+        "fact_key": "owns_cultivable_land",
+        "value": true,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_pm_kisan_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmk_no_tax",
+        "operator": "EQ",
+        "fact_key": "family_income_tax_payer",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_pm_kisan_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmk_no_const",
+        "operator": "EQ",
+        "fact_key": "holds_constitutional_or_govt_officer_post",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_pm_kisan_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmk_no_prof",
+        "operator": "EQ",
+        "fact_key": "is_practicing_registered_professional",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_pm_kisan_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmk_pension",
+        "operator": "LT",
+        "fact_key": "monthly_govt_pension_inr",
+        "value": 10000,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_pm_kisan_v1",
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  },
+  {
+    "rule_id": "rule_rwbcis_pmfby_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_rw_farmer",
+        "operator": "EQ",
+        "fact_key": "cultivates_notified_crop",
+        "value": true,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_rwbcis_pmfby_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_rw_season",
+        "operator": "IN",
+        "fact_key": "crop_season",
+        "value": null,
+        "values": [
+          "kharif",
+          "rabi",
+          "annual_commercial_horticulture"
+        ],
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_rwbcis_pmfby_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_rw_tenure",
+        "operator": "IN",
+        "fact_key": "farmer_land_tenure",
+        "value": null,
+        "values": [
+          "owner",
+          "tenant_sharecropper"
+        ],
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ag_rwbcis_pmfby_v1",
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  }
+]

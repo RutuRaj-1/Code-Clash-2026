@@ -1,0 +1,62 @@
+[
+  {
+    "edge_id": "edge_pmk_712",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_pm_kisan",
+    "target_service_id": "svc_mahabhulekh_7_12",
+    "required_doc_type_id": "doc_7_12_extract",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmk_ekyc",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_pm_kisan",
+    "target_service_id": "svc_pm_kisan_ekyc_status",
+    "required_doc_type_id": null,
+    "edge_type": "PREREQUISITE_OF",
+    "priority": 2,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmk_npci",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_pm_kisan",
+    "target_service_id": "svc_npci_aadhaar_mapper",
+    "required_doc_type_id": null,
+    "edge_type": "PREREQUISITE_OF",
+    "priority": 3,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmfby_epik",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_rwbcis_pmfby",
+    "target_service_id": "svc_e_pik_pahani_mh",
+    "required_doc_type_id": "doc_e_pik_pahani",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmfby_712",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_rwbcis_pmfby",
+    "target_service_id": "svc_mahabhulekh_7_12",
+    "required_doc_type_id": "doc_7_12_extract",
+    "edge_type": "ISSUES",
+    "priority": 2,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmfby_loss_intimation",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ag_rwbcis_pmfby",
+    "target_service_id": "svc_pmfby_crop_loss_intimation",
+    "required_doc_type_id": null,
+    "edge_type": "PREREQUISITE_OF",
+    "priority": 3,
+    "is_synthetic": false
+  }
+]

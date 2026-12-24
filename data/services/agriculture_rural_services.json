@@ -1,0 +1,1102 @@
+[
+  {
+    "service_id": "svc_mahabhulekh_7_12",
+    "canonical_slug": "mahabhulekh-7-12-and-8a-land-record",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Mahabhulekh Digital 7/12 & 8A Land Extract (MH)",
+        "hi-IN": "महाभूलेख डिजिटल 7/12 एवं 8अ उतारा",
+        "mr-IN": "महाभूलेख डिजिटल ७/१२ व ८अ उतारा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Download digitally signed 7/12 (Satbara) and 8A landholding extracts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 15.0,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://bhulekh.mahabhumi.gov.in/",
+    "active_version_id": "svc_mahabhulekh_7_12_v1",
+    "source_version_ids": [
+      "sv_svc_mahabhulekh_7_12_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_e_mutation_ferfar_mh",
+    "canonical_slug": "maharashtra-e-mutation-ferfar-service",
+    "service_category": "correction",
+    "name": {
+      "translations": {
+        "en-IN": "e-Mutation / Ferfar Land Record Mutation (MH)",
+        "hi-IN": "ई-फेरफार भूमि अभिलेख नामांतरण",
+        "mr-IN": "ई-फेरफार जमीन नोंदणी दुरुस्ती"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply for inheritance, sale-deed, or partition mutation on 7/12 land records."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 45,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pdeigr.maharashtra.gov.in/",
+    "active_version_id": "svc_e_mutation_ferfar_mh_v1",
+    "source_version_ids": [
+      "sv_svc_e_mutation_ferfar_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_svamitva_property_card",
+    "canonical_slug": "svamitva-rural-property-card-sanad",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "SVAMITVA Rural Property Card (Sanad) Issuance",
+        "hi-IN": "स्वामित्व ग्रामीण संपत्ति कार्ड",
+        "mr-IN": "स्वामित्व गावठाण प्रॉपर्टी कार्ड"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Download or request drone-surveyed rural residential property card."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Panchayati Raj / Revenue Dept",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://svamitva.nic.in/",
+    "active_version_id": "svc_svamitva_property_card_v1",
+    "source_version_ids": [
+      "sv_svc_svamitva_property_card_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_bhu_naksha_cadastral",
+    "canonical_slug": "bhu-naksha-cadastral-land-map",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Bhu-Naksha Digitized Cadastral Parcel Map",
+        "hi-IN": "भू-नक्शा डिजिटल खसरा मानचित्र",
+        "mr-IN": "भू-नकाशा जमिनीचा डिजिटल नकाशा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "View and download village cadastral survey map linked to 7/12 parcel."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Land Resources / NIC",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://bhunaksha.mahabhumi.gov.in/",
+    "active_version_id": "svc_bhu_naksha_cadastral_v1",
+    "source_version_ids": [
+      "sv_svc_bhu_naksha_cadastral_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_agristack_farmer_id",
+    "canonical_slug": "agristack-farmer-id-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "AgriStack Farmer ID (Digital Farmer Registry)",
+        "hi-IN": "एग्रीस्टैक किसान आईडी पंजीकरण",
+        "mr-IN": "अॅग्रीस्टॅक शेतकरी ओळखपत्र (Farmer ID)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Generate Aadhaar-linked digital Farmer ID mapped to verified land parcels."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://agristack.gov.in/",
+    "active_version_id": "svc_agristack_farmer_id_v1",
+    "source_version_ids": [
+      "sv_svc_agristack_farmer_id_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_mahadbt_farmer_reg",
+    "canonical_slug": "mahadbt-farmer-scheme-portal-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "MahaDBT Farmer Portal Registration & Lottery Tracking",
+        "hi-IN": "महाडीबीटी किसान पोर्टल पंजीकरण",
+        "mr-IN": "महाडीबीटी शेतकरी पोर्टल नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Unified farmer profile for irrigation, mechanization, horticulture, and Namo Shetkari."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Agriculture, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://mahadbt.maharashtra.gov.in/",
+    "active_version_id": "svc_mahadbt_farmer_reg_v1",
+    "source_version_ids": [
+      "sv_svc_mahadbt_farmer_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_pm_kisan_ekyc_status",
+    "canonical_slug": "pm-kisan-ekyc-and-land-seeding-check",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "PM-KISAN Aadhaar eKYC & Land Seeding Verification",
+        "hi-IN": "पीएम-किसान ई-केवाईसी एवं भूमि सीडिंग",
+        "mr-IN": "PM-KISAN ई-केवायसी व भूमी सीडिंग पडताळणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Complete OTP/Face/Biometric eKYC and verify land seeding status on pmkisan.gov.in."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pmkisan.gov.in/",
+    "active_version_id": "svc_pm_kisan_ekyc_status_v1",
+    "source_version_ids": [
+      "sv_svc_pm_kisan_ekyc_status_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_enam_mandi_reg",
+    "canonical_slug": "enam-farmer-mandi-trading-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "e-NAM Farmer / FPO Digital Mandi Registration",
+        "hi-IN": "ई-नाम किसान मंडी पंजीकरण",
+        "mr-IN": "ई-नाम शेतकरी बाजार समिती नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register farmer & bank details for electronic mandi auction and direct settlement."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "SFAC / Ministry of Agriculture",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 3,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://www.enam.gov.in/",
+    "active_version_id": "svc_enam_mandi_reg_v1",
+    "source_version_ids": [
+      "sv_svc_enam_mandi_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_e_pik_pahani_mh",
+    "canonical_slug": "maharashtra-e-pik-pahani-crop-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "e-Pik Pahani Digital Crop Sowing Registration (MH)",
+        "hi-IN": "ई-पीक पाहणी फसल पंजीकरण (महाराष्ट्र)",
+        "mr-IN": "ई-पीक पाहणी डिजिटल पीक नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Self-report geo-tagged seasonal crop data mandatory for PMFBY & calamity relief in MH."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue & Agriculture Dept, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://mahabhumi.gov.in/",
+    "active_version_id": "svc_e_pik_pahani_mh_v1",
+    "source_version_ids": [
+      "sv_svc_e_pik_pahani_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_pmfby_crop_loss_intimation",
+    "canonical_slug": "pmfby-crop-loss-intimation-72-hour",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "PMFBY Crop Loss Intimation (Within 72 Hours)",
+        "hi-IN": "पीएमएफबीवाई फसल क्षति सूचना (72 घंटे)",
+        "mr-IN": "PMFBY पीक नुकसान पूर्वसूचना (७२ तास)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Report localized calamity / post-harvest crop damage on Krishi Rakshak / PMFBY portal."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pmfby.gov.in/",
+    "active_version_id": "svc_pmfby_crop_loss_intimation_v1",
+    "source_version_ids": [
+      "sv_svc_pmfby_crop_loss_intimation_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_fpo_registration_portal",
+    "canonical_slug": "fpo-formation-and-equity-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "FPO Formation & Equity Grant Registration",
+        "hi-IN": "एफपीओ पंजीकरण एवं इक्विटी अनुदान",
+        "mr-IN": "शेतकरी उत्पादक कंपनी (FPO) नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register Farmer Producer Organisation for management & matching equity grants."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "SFAC / NABARD",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 45,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://enam.gov.in/",
+    "active_version_id": "svc_fpo_registration_portal_v1",
+    "source_version_ids": [
+      "sv_svc_fpo_registration_portal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_soil_health_card_lab",
+    "canonical_slug": "soil-health-card-sample-testing",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Soil Health Card (SHC) Sample Testing & Report",
+        "hi-IN": "मृदा स्वास्थ्य कार्ड परीक्षण रिपोर्ट",
+        "mr-IN": "माती परीक्षण व मृदा आरोग्य पत्रिका"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Submit farm soil sample to Krishi Vigyan Kendra / Soil Testing Lab for nutrient card."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Agriculture / Soil Health",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://soilhealth.dac.gov.in/",
+    "active_version_id": "svc_soil_health_card_lab_v1",
+    "source_version_ids": [
+      "sv_svc_soil_health_card_lab_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_water_quality_agri_test",
+    "canonical_slug": "agricultural-irrigation-water-testing",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "Agricultural Irrigation Water Quality Testing",
+        "hi-IN": "सिंचाई जल गुणवत्ता परीक्षण",
+        "mr-IN": "शेती सिंचन पाणी तपासणी सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Test borewell/well irrigation water salinity & pH for drip/horticulture suitability."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Agriculture, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 5,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://krishi.maharashtra.gov.in/",
+    "active_version_id": "svc_water_quality_agri_test_v1",
+    "source_version_ids": [
+      "sv_svc_water_quality_agri_test_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_agri_input_dealer_license",
+    "canonical_slug": "maharashtra-seed-fertilizer-pesticide-license",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Seed / Fertilizer / Pesticide Dealer Licence (MH)",
+        "hi-IN": "बीज / उर्वरक / कीटनाशक डीलर लाइसेंस",
+        "mr-IN": "बियाणे / खते / कीटकनाशक विक्री परवाना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply/renew agricultural input retail or wholesale licence via Aaple Sarkar."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Agriculture, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_agri_input_dealer_license_v1",
+    "source_version_ids": [
+      "sv_svc_agri_input_dealer_license_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_nursery_accreditation_mh",
+    "canonical_slug": "horticulture-fruit-nursery-registration-mh",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Fruit Nursery Registration & Accreditation (MH)",
+        "hi-IN": "फल नर्सरी पंजीकरण (महाराष्ट्र)",
+        "mr-IN": "फळरोपवाटिका नोंदणी व परवाना (महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Registration and quality accreditation for horticulture nurseries."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Agriculture / NHB",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://krishi.maharashtra.gov.in/",
+    "active_version_id": "svc_nursery_accreditation_mh_v1",
+    "source_version_ids": [
+      "sv_svc_nursery_accreditation_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_organic_pgs_cert",
+    "canonical_slug": "pgs-india-organic-farming-certification",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "PGS-India Organic Farming Group Certification",
+        "hi-IN": "पीजीएस-इंडिया जैविक खेती प्रमाणन",
+        "mr-IN": "PGS-इंडिया सेंद्रिय शेती गट प्रमाणपत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Participatory Guarantee System organic certification for PKVY farmer clusters."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "National Centre for Organic and Natural Farming",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 45,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pgsindia-ncof.gov.in/",
+    "active_version_id": "svc_organic_pgs_cert_v1",
+    "source_version_ids": [
+      "sv_svc_organic_pgs_cert_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_seed_testing_cert",
+    "canonical_slug": "state-seed-testing-germination-cert",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "State Seed Testing & Germination Certificate",
+        "hi-IN": "राज्य बीज परीक्षण प्रमाणपत्र",
+        "mr-IN": "राज्य बियाणे उगवण क्षमता चाचणी प्रमाणपत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Laboratory purity and germination testing certificate for seed producers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Maharashtra State Seed Certification Agency (MSSCA)",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://mahabeej.com/",
+    "active_version_id": "svc_seed_testing_cert_v1",
+    "source_version_ids": [
+      "sv_svc_seed_testing_cert_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_mgnrega_job_card",
+    "canonical_slug": "mgnrega-rural-employment-job-card",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "MGNREGA Job Card Registration (Gram Panchayat)",
+        "hi-IN": "मनरेगा जॉब कार्ड पंजीकरण",
+        "mr-IN": "MGNREGA रोजगार हमी जॉब कार्ड नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Issue rural household employment Job Card within 15 days of application."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Gram Panchayat / Ministry of Rural Development",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://nrega.nic.in/",
+    "active_version_id": "svc_mgnrega_job_card_v1",
+    "source_version_ids": [
+      "sv_svc_mgnrega_job_card_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_pashudhan_ear_tagging",
+    "canonical_slug": "bharat-pashudhan-animal-id-ear-tagging",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Bharat Pashudhan 12-Digit Animal ID (Pashu Aadhaar)",
+        "hi-IN": "भारत पशुधन पशु आधार (ईयर टैगिंग)",
+        "mr-IN": "भारत पशुधन १२-अंकी पशु आधार नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register cattle/buffalo/goats for free vaccination, livestock insurance, and AI tracking."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Animal Husbandry & Dairying",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://dahd.nic.in/",
+    "active_version_id": "svc_pashudhan_ear_tagging_v1",
+    "source_version_ids": [
+      "sv_svc_pashudhan_ear_tagging_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_fisheries_vessel_reg",
+    "canonical_slug": "realcraft-fishing-vessel-and-fisher-id",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "ReALCraft Fishing Vessel Registration & Fisher ID",
+        "hi-IN": "मत्स्य नौका पंजीकरण एवं मछुआरा आईडी",
+        "mr-IN": "मच्छीमार नौका नोंदणी व ओळखपत्र (ReALCraft)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register inland/marine fishing vessels and active fishers for PMMSY & insurance."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Department of Fisheries",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://fishcraft.nic.in/",
+    "active_version_id": "svc_fisheries_vessel_reg_v1",
+    "source_version_ids": [
+      "sv_svc_fisheries_vessel_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  }
+]

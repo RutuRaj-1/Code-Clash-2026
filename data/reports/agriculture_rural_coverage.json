@@ -1,0 +1,22 @@
+{
+  "sector": "agriculture_rural",
+  "generated_at": "2026-12-24T08:30:00+00:00",
+  "sector_counts": {
+    "schemes": 50,
+    "services": 20,
+    "sources": 70,
+    "source_versions": 70
+  },
+  "total_catalogue_counts": {
+    "schemes": 300,
+    "services": 60,
+    "sources": 360,
+    "source_versions": 360,
+    "document_types": 34,
+    "document_groups": 20,
+    "prerequisite_edges": 35
+  },
+  "workflow_bundles": 2,
+  "lifecycle_status": "DRAFT",
+  "source_verification_status": "PENDING_HUMAN_REVIEW"
+}
