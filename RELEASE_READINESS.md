@@ -1,18 +1,20 @@
 # JANSETU AI 2.0 — Release Readiness Assessment
 
 **Date:** 2026-12-24  
-**Overall Engineering Status:** **READY FOR HUMAN REVIEW & STAGED DEPLOYMENT** (Pending Editorial Publication)
+**Final Competition Release Verdict:** **ENGINEERING COMPLETE — BLOCKED ON HUMAN REVIEW PUBLICATION & LIVE HTTPS DEPLOYMENT**
 
-## 1. Verification Gates
-- **Backend Automated Tests:** `52 passed, 0 failed` in isolated Firestore Emulator (`demo-codeclash-2026`).
-- **Frontend Automated Tests & Build:** `11 passed, 0 failed` (`vitest run`); `tsc -b --noEmit && vite build` succeeded (`0` errors).
-- **Security & Privacy:** Cross-session isolation, PII masking, prompt-injection defense, URL grounding validation, and private-cache exclusions verified.
+## 1. Completed & Verified Gates
+- **Backend Automated Suite (`pytest` in Firestore Emulator `demo-codeclash-2026`):** `52 passed, 0 failed, 0 skipped` (`4.15s`).
+- **Frontend Automated Suite (`vitest run`):** `11 passed, 0 failed, 0 skipped` (`2.57s`).
+- **Frontend PWA Production Build (`tsc -b --noEmit && vite build`):** Passed (`0` errors, `0.96s`).
+- **Catalogue Validation & Dry-Run (`350` schemes, `100` services, `14` workflows, `450` sources):** Passed (`0` errors).
+- **Live AI Provider Checks:** Sarvam STT (`saaras:v4`), Sarvam TTS (`bulbul:v3`), Sarvam LLM (`sarvam-105b-conversations`), and Gemini (`gemini-3.5-flash-lite` text + multimodal) all verified with bounded live calls.
+- **Security & Privacy:** Cross-session isolation, PII masking, prompt-injection defense, URL grounding, `UNKNOWN`-eligibility readiness block, and private-cache exclusions verified (`0` secret leaks).
 
-## 2. Published Catalogue Counts (Production Gate)
-- **Published Schemes (`REVIEWED_DISCOVERY` / `WORKFLOW_READY`):** `0 / 350` (all `350` curated schemes remain in `DRAFT`).
-- **Published Services:** `0 / 100` (all `100` curated services remain in `DRAFT`).
-- **Note:** Citizen-facing endpoints fail closed and return empty/`404` until an authorized human reviewer approves records via `CataloguePublicationService`.
+## 2. Actual Published Counts in `codeclash-rvb-2026`
+- **Published Schemes (`REVIEWED_DISCOVERY` / `WORKFLOW_READY`):** `0 / 350`
+- **Published Government Services:** `0 / 100`
 
-## 3. Release Blockers
-1. **Editorial Review & Publication:** Human reviewers in `AUTHORIZED_REVIEWER_IDS` must complete `data/HUMAN_REVIEW_CHECKLIST.md` and publish verified records before live citizen traffic.
-2. **Production Credentials:** Live deployment requires production `.env` (`FIRESTORE_EMULATOR_HOST=""`, `FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS`, `SARVAM_API_KEY`, `GEMINI_API_KEY`, `AUTHORIZED_REVIEWER_IDS`).
+## 3. Remaining Release Blockers
+1. **Human Review & Publication:** Authorized human reviewers must verify `data/HUMAN_REVIEW_CHECKLIST.md` and publish approved records into `codeclash-rvb-2026` Cloud Firestore via `CataloguePublicationService` (governance was intentionally not bypassed).
+2. **Live HTTPS Deployment & Production Smoke Test:** Deploy backend HTTPS service and `firebase deploy --only hosting,firestore:rules,firestore:indexes --project codeclash-rvb-2026`, then verify the live deployed citizen journey end-to-end.
