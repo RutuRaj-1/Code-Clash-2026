@@ -34,6 +34,11 @@ class HealthResponse(BaseModel):
     environment: str = Field(..., description="Runtime environment")
     timestamp_utc: str = Field(..., description="Current UTC timestamp in ISO-8601")
     database_mode: str = Field(
-        ..., description="Firestore connection state ('emulator', 'configured', or 'unconfigured')"
+        ...,
+        description="Firestore connection state ('emulator', 'configured', 'connected', 'unavailable', or 'unconfigured')",
+    )
+    database_detail: str | None = Field(
+        default=None,
+        description="Optional non-sensitive diagnostic detail for database state",
     )
     architecture: ArchitectureCapacity

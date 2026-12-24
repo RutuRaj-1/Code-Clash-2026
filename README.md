@@ -1,8 +1,8 @@
-# JANSETU AI 2.0 — From Voice to Entitlements
+# JANSETU AI — From Voice to Entitlements
 
 **Code Clash 2026 — AI for Bharat**
 
-JANSETU AI 2.0 is a mobile-first, multilingual conversational application copilot for Indian government schemes and prerequisite citizen services. Built as a modular monorepo with a **React + TypeScript + Vite + Tailwind** frontend and a **FastAPI + Pydantic** backend backed by **Firebase Cloud Firestore** (configured in Prompt 02).
+JANSETU AI is a mobile-first, multilingual conversational application copilot for Indian government schemes and prerequisite citizen services. Built as a modular monorepo with a **React + TypeScript + Vite + Tailwind** frontend and a **FastAPI + Pydantic** backend backed by **Firebase Cloud Firestore** (configured in Prompt 02).
 
 ## Architecture Capacity
 
@@ -28,7 +28,7 @@ CodeClash2026/
 ├── firestore.rules       # Deny-by-default client rules (Admin SDK access only)
 ├── firestore.indexes.json
 ├── .env.example          # Placeholder-only environment template
-├── context.md            # Master implementation context (JANSETU AI 2.0)
+├── context.md            # Master implementation context (JANSETU AI)
 ├── Design.md             # Civic Conversational Minimalism design tokens & UI rules
 └── BUILD_STATUS.md       # 25-prompt implementation tracker & verification log
 ```
