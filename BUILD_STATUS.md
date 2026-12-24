@@ -1,0 +1,40 @@
+# JANSETU AI 2.0 — Build Status
+
+Tracks the locked 25-prompt implementation sequence defined in [context.md](context.md) for **Code Clash 2026 — AI for Bharat**.
+
+## Summary
+
+- **Current Phase:** Prompt 01 — Project Foundation
+- **Completed Prompts:** 1 / 25
+- **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services
+- **Active Blockers:** None for Prompt 01. Live Firebase Cloud Firestore and Sarvam/Gemini provider credentials are deferred to their respective prompts.
+
+## Prompt Tracker
+
+| Prompt | Increment | Status | Verification / Notes |
+|---|---|---|---|
+| 01 | Monorepo foundation: React + TS + Vite + Tailwind shell, FastAPI + Pydantic `/api/v1/health`, 7-sector/350-scheme/100-service taxonomy, connectivity test, docs & deny-by-default Firestore config | `COMPLETED` | Backend `pytest` (`2 passed` in `0.66s`), frontend `vitest run` (`2 passed`), `tsc -b --noEmit && vite build` (`1.58s`, 0 errors), live `/api/v1/health` CORS probe (`HTTP 200`, `350` schemes / `7` sectors / `100` services) |
+| 02 | Firebase Admin SDK lazy connection, local emulator config, repository interface, access boundary & connection test | `PENDING` | — |
+| 03 | Pydantic & TypeScript schemas, Firestore collections, typed rule/doc/service/task models, indexes & validation fixtures | `PENDING` | — |
+| 04 | Controlled data ingestion pipeline, source manifest, extraction/validation, deduplication & CLI import dry run | `PENDING` | — |
+| 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks & coverage counters | `PENDING` | — |
+| 06 | Curate Sector 1 (Social Welfare & Senior Citizen Support, up to 50 schemes) & priority workflow | `PENDING` | — |
+| 07 | Curate Sector 2 (Energy & Electric Mobility, up to 50 schemes) & citizen vs business distinction | `PENDING` | — |
+| 08 | Curate Sector 3 (Finance, Banking & Credit, up to 50 schemes) & informational safeguards | `PENDING` | — |
+| 09 | Curate Sector 4 (Education & Scholarships, up to 50 schemes) & prerequisite journey | `PENDING` | — |
+| 10 | Curate Sector 5 (Women & Child Empowerment, up to 50 schemes) & unique catalogue audit | `PENDING` | — |
+| 11 | Curate Sectors 6 & 7 (Agriculture & Rural Development, Healthcare & Public Insurance, up to 100 schemes) + 100 distinct services | `PENDING` | — |
+| 12 | Multilingual i18n (`en-IN`, `hi-IN`, `mr-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`), session contracts & route layout | `PENDING` | — |
+| 13 | Configurable Sarvam STT/TTS adapters, mic/audio playback, text fallback & error states | `PENDING` | — |
+| 14 | Source-grounded structured intent extraction & Firestore-backed multilingual retrieval across 7 sectors | `PENDING` | — |
+| 15 | Voice-first need intake & candidate discovery workspace | `PENDING` | — |
+| 16 | Deterministic tri-state eligibility evaluator, evidence refs, boundary & conflict tests | `PENDING` | — |
+| 17 | Adaptive question selector & eligibility MCQ/voice interface with confirmed fact reuse | `PENDING` | — |
+| 18 | Eligible/uncertain/unmet shortlist, reason explanations & selected scheme persistence | `PENDING` | — |
+| 19 | Detailed scheme information & official source/version view | `PENDING` | — |
+| 20 | Conditional document checklist, official alternatives, optional synthetic OCR & gap detection | `PENDING` | — |
+| 21 | Prerequisite service graph traversal (100-service network), cycle detection & obstacle resolution | `PENDING` | — |
+| 22 | Personalized application task planner, new-tab official links, persisted progress & resume | `PENDING` | — |
+| 23 | Shared conversational orchestration, grounded step-specific Q&A & consistent voice/text outputs | `PENDING` | — |
+| 24 | Pre-submission readiness review, submission/follow-up provenance, security/privacy & E2E tests | `PENDING` | — |
+| 25 | Final integration, deployment readiness, 350-scheme/7-sector/100-service audit & release gate | `PENDING` | — |

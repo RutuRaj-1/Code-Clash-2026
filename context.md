@@ -1,9 +1,9 @@
 # JANSETU AI — Master Implementation Context
 
-**Version:** 2.1 (Firebase NoSQL architecture and 25-prompt build sequence)  
-**Date:** 18 December 2026  
-**Problem statement:** PS28 — AI-Based Multilingual Voice Assistant for Government Services  
-**Product:** JANSETU AI — Citizen-to-Entitlement Intelligence Platform  
+**Version:** 2.0 (Code Clash 2026 — AI for Bharat)  
+**Date:** 24 December 2026  
+**Event:** Code Clash 2026 — AI for Bharat  
+**Product:** JANSETU AI 2.0 — Citizen-to-Entitlement Intelligence Platform  
 **Tagline:** From Voice to Entitlements  
 **Purpose:** This file is the canonical context for developers, AI coding assistants, product designers, testers and the hackathon team. It incorporates the revised seven-stage journey described by the team and both handwritten flow diagrams. It supersedes the earlier PRD/SRS only where the scope and implementation decisions explicitly change below; the earlier safety, privacy and explainability requirements remain applicable.
 
@@ -13,10 +13,10 @@ Build a mobile-first, multilingual conversational application copilot for Indian
 
 The product is not another scheme catalogue or a generic chat interface. It is a deterministic, auditable application workflow with AI for language understanding, information retrieval and plain-language explanations. The core deliverable is the correct next action for a citizen, from need to official application preparation.
 
-**Scope approved by the team's revised concept:**
+**Scope approved for JANSETU AI 2.0 (Code Clash 2026 — AI for Bharat):**
 
-- Target catalogue: 100 distinct schemes, 20 per primary domain across five domains. Each record must have verifiable official source metadata; do not claim 100 fully supported schemes until they actually pass review. Do not invent missing schemes to reach the quota.
-- Five domains: (1) social welfare with senior-citizen focus, (2) energy and electric mobility, (3) finance and banking government programmes, (4) student education and scholarships, (5) women empowerment.
+- Target catalogue: **350 distinct government schemes across 7 sectors** (50 per sector) and **100 distinct government services** (issuance, renewal, correction, verification, and portal-assisted prerequisites). Each record must have verifiable official source metadata; do not claim 350 fully supported schemes until they actually pass review. Do not invent missing schemes to reach the quota.
+- Seven sectors: (1) social welfare & senior-citizen support, (2) energy & electric mobility, (3) finance, banking & credit, (4) education & scholarships, (5) women & child empowerment, (6) agriculture & rural development, (7) healthcare & public insurance.
 - Initial geography: Maharashtra and selected centrally applicable programmes; a state filter and explicit jurisdiction must be present. Other state-specific schemes may be listed only if validated. Birthplace, residence, domicile and nationality are different facts and must not be conflated.
 - Supported end-to-end voice/text locales (expanded post-Prompt 25): Marathi (`mr-IN`), Hindi (`hi-IN`), Indian English (`en-IN`), Bengali (`bn-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), and Gujarati (`gu-IN`). Marathi, Hindi, and English dictionaries are verified; regional-script dictionaries (`bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) and machine-translated fallback scheme copy are clearly labelled in-app as machine-translated and awaiting native-speaker review.
 - Eight citizen modules unified cleanly into an accessible first-visit seven-language welcome modal (`LanguageSelectionModal`) plus seven workflow stages anchored by a voice-first root conversational workspace (`/` and `/need`) and horizontal seven-step navigation bar. A persistent grounded conversational assistant and privacy-filtered session chat history remain available across the journey.
