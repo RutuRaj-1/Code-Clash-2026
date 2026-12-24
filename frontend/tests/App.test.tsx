@@ -747,4 +747,186 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByText(/Confirmed facts saved to your session/i)).toBeInTheDocument();
     });
   });
+
+  it("generates application plan on /apply, completes prerequisite, shares helper checklist, and records /follow-up", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_plan_ui",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "application_guide",
+      selected_scheme_id: "sch_1",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    window.localStorage.setItem(
+      "jansetu.session.v1",
+      JSON.stringify({ session_id: mockSession.session_id, guest_token: "tok_plan_ui" })
+    );
+
+    const basePlan = {
+      plan: {
+        plan_id: "p1",
+        session_id: mockSession.session_id,
+        scheme_id: "sch_1",
+        scheme_version_id: "v1",
+        revision: 1,
+        status: "BLOCKED",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      target_type: "scheme",
+      target_id: "sch_1",
+      target_title: { "en-IN": "Shravan Bal Plan" },
+      is_discovery_only: false,
+      tasks: [
+        {
+          task_id: "t1",
+          plan_id: "p1",
+          step_number: 1,
+          task_kind: "prerequisite_service",
+          title: { "en-IN": "Obtain Income Certificate" },
+          description: {},
+          is_mandatory: true,
+          prerequisite_task_ids: [],
+          status: "PENDING",
+          status_reason: "Resolves income proof.",
+        },
+        {
+          task_id: "t2",
+          plan_id: "p1",
+          step_number: 2,
+          task_kind: "application_step",
+          title: { "en-IN": "Submit on Aaple Sarkar" },
+          description: {},
+          portal_url: "https://aaplesarkar.mahaonline.gov.in/",
+          is_mandatory: true,
+          prerequisite_task_ids: ["t1"],
+          status: "BLOCKED",
+          status_reason: "Blocked until prerequisite completed.",
+        },
+      ],
+      ready_for_submission: false,
+      readiness_blockers: ["2 mandatory preparation or application step(s) are not yet completed."],
+      status_events: [],
+      disclaimer: "JANSETU AI prepares your action plan only.",
+    };
+
+    let currentPlan: typeof basePlan | null = null;
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/v1/sessions/")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(mockSession), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/plans/current")) {
+        if (!currentPlan) return Promise.resolve(new Response("{}", { status: 404 }));
+        return Promise.resolve(
+          new Response(JSON.stringify(currentPlan), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.endsWith("/api/v1/plans/generate") && init?.method === "POST") {
+        currentPlan = basePlan;
+        return Promise.resolve(
+          new Response(JSON.stringify(currentPlan), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/plans/tasks/t1") && init?.method === "PATCH") {
+        currentPlan = {
+          ...basePlan,
+          tasks: [
+            { ...basePlan.tasks[0], status: "COMPLETED" },
+            { ...basePlan.tasks[1], status: "PENDING" },
+          ],
+        };
+        return Promise.resolve(
+          new Response(JSON.stringify(currentPlan), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/plans/share")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              target_title: "Shravan Bal Plan",
+              scheme_version_id: "v1",
+              checklist_items: [{ step: "1", title: "Obtain Income Certificate", status: "COMPLETED" }],
+              official_portal_urls: ["https://aaplesarkar.mahaonline.gov.in/"],
+              disclaimer: "Non-sensitive preparation checklist only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.endsWith("/api/v1/plans/follow-up") && init?.method === "POST") {
+        currentPlan = {
+          ...(currentPlan ?? basePlan),
+          status_events: [
+            {
+              event_id: "evt_1",
+              session_id: mockSession.session_id,
+              plan_id: "p1",
+              status: "SUBMISSION_REPORTED",
+              provenance: "citizen_self_reported",
+              masked_reference_number: "****7654",
+              recorded_at: new Date().toISOString(),
+            },
+          ] as never[],
+        };
+        return Promise.resolve(
+          new Response(JSON.stringify(currentPlan), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Plan" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Generate Action Plan" })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Generate Action Plan" }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Not Ready for Submission/i)).toBeInTheDocument();
+      expect(screen.getByText(/Obtain Income Certificate/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Mark Completed" }));
+    await waitFor(() => {
+      expect(screen.getByText(/1 \/ 2 steps completed/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Share Checklist for Helper" }));
+    await waitFor(() => {
+      expect(screen.getByText("Non-Sensitive Helper Checklist")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("link", { name: "Follow-up" }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Save Self-Reported Update" })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save Self-Reported Update" }));
+    await waitFor(() => {
+      expect(screen.getByText(/Ref: \*\*\*\*7654/i)).toBeInTheDocument();
+    });
+  });
 });

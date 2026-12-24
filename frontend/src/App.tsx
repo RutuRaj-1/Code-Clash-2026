@@ -1,13 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
+import { ApplyPage } from "./pages/ApplyPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { EligibilityPage } from "./pages/EligibilityPage";
+import { FollowUpPage } from "./pages/FollowUpPage";
 import { NeedIntakePage } from "./pages/NeedIntakePage";
 import { SchemeDetailPage } from "./pages/SchemeDetailPage";
 import { SchemesDiscoveryPage } from "./pages/SchemesDiscoveryPage";
 import { ServiceDetailPage } from "./pages/ServiceDetailPage";
 import { ServicesDiscoveryPage } from "./pages/ServicesDiscoveryPage";
-import { StagePlaceholderPage } from "./pages/StagePlaceholderPage";
 import { SessionProvider } from "./state/SessionContext";
 
 export function AppRoutes() {
@@ -22,24 +23,8 @@ export function AppRoutes() {
         <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
         <Route path="/eligibility" element={<EligibilityPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
-        <Route
-          path="/apply"
-          element={
-            <StagePlaceholderPage
-              titleKey="stages.applyTitle"
-              descKey="stages.applyDesc"
-            />
-          }
-        />
-        <Route
-          path="/follow-up"
-          element={
-            <StagePlaceholderPage
-              titleKey="stages.followUpTitle"
-              descKey="stages.followUpDesc"
-            />
-          }
-        />
+        <Route path="/apply" element={<ApplyPage />} />
+        <Route path="/follow-up" element={<FollowUpPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppLayout>
