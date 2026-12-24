@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { fetchPublicServices, type PublicCatalogueItem } from "../api/catalogue";
 import { useSession } from "../state/SessionContext";
+import { readPublicSnapshot, writePublicSnapshot } from "../utils/offlineCache";
 
 const SERVICE_CATEGORIES = [
   "issuance",
@@ -18,29 +19,48 @@ export function ServicesDiscoveryPage() {
   const { locale } = useSession();
   const [category, setCategory] = useState("");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [limit, setLimit] = useState(20);
   const [items, setItems] = useState<PublicCatalogueItem[]>([]);
+  const [cachedAt, setCachedAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDebouncedQuery(query), 250);
+    return () => window.clearTimeout(id);
+  }, [query]);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
       setLoading(true);
       setError(null);
+      setCachedAt(null);
       try {
         const res = await fetchPublicServices({
           service_category: category || undefined,
-          q: query || undefined,
+          q: debouncedQuery || undefined,
+          limit,
           signal,
         });
         setItems(res.items);
+        if (!category && !debouncedQuery && res.items.length > 0) {
+          writePublicSnapshot("services", res.items);
+        }
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Failed to load services");
+        const snap = readPublicSnapshot<PublicCatalogueItem>("services");
+        if (snap && !snap.isExpired && snap.items.length > 0) {
+          setItems(snap.items);
+          setCachedAt(snap.cachedAt);
+        } else {
+          setError(err instanceof Error ? err.message : "Failed to load services");
+        }
       } finally {
         setLoading(false);
       }
     },
-    [category, query]
+    [category, debouncedQuery, limit]
   );
 
   useEffect(() => {
@@ -101,6 +121,12 @@ export function ServicesDiscoveryPage() {
         </div>
       )}
 
+      {cachedAt && (
+        <div role="status" className="rounded-xl border border-[#785300]/30 bg-[#FFF4B5] px-3.5 py-2 text-xs text-[#785300]">
+          Showing cached public services (saved {new Date(cachedAt).toLocaleString()}).
+        </div>
+      )}
+
       {!loading && !error && items.length === 0 && (
         <p className="rounded-xl border border-[#CAD9E4] bg-[#F5F9FC] p-5 text-sm text-[#475569]">
           {t("discovery.emptyServices")}
@@ -142,6 +168,16 @@ export function ServicesDiscoveryPage() {
             );
           })}
         </ul>
+      )}
+
+      {!loading && items.length >= limit && limit < 100 && (
+        <button
+          type="button"
+          onClick={() => setLimit((l) => Math.min(100, l + 20))}
+          className="min-h-[44px] self-center cursor-pointer rounded-xl border border-[#CAD9E4] bg-white px-5 text-xs font-semibold text-[#1B365D]"
+        >
+          Load More Services
+        </button>
       )}
     </div>
   );

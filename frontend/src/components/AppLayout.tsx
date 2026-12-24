@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 import { SUPPORTED_LOCALE_LIST } from "../i18n/locales";
@@ -29,6 +29,23 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   const currentLocaleLabel =
     SUPPORTED_LOCALE_LIST.find((l) => l.code === locale)?.nativeLabel ?? locale;
+  const [updateReg, setUpdateReg] = useState<ServiceWorkerRegistration | null>(null);
+
+  useEffect(() => {
+    const onUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<ServiceWorkerRegistration>).detail;
+      setUpdateReg(detail ?? null);
+    };
+    window.addEventListener("jansetu:sw-update", onUpdate);
+    return () => window.removeEventListener("jansetu:sw-update", onUpdate);
+  }, []);
+
+  const applySwUpdate = () => {
+    if (updateReg?.waiting) {
+      updateReg.waiting.postMessage({ type: "SKIP_WAITING" });
+      window.location.reload();
+    }
+  };
 
   return (
     <div className="flex min-h-dvh flex-col bg-white text-[#1B365D]">
@@ -88,6 +105,22 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
         </nav>
       </header>
+
+      {updateReg && (
+        <div
+          role="status"
+          className="flex items-center justify-center gap-3 border-b border-[#075A92]/20 bg-[#E3F2FD] px-4 py-2 text-xs font-medium text-[#1B365D]"
+        >
+          <span>A new version of JANSETU AI is ready.</span>
+          <button
+            type="button"
+            onClick={applySwUpdate}
+            className="min-h-[32px] cursor-pointer rounded-lg bg-[#075A92] px-3 font-semibold text-white"
+          >
+            Update App
+          </button>
+        </div>
+      )}
 
       {isOffline && (
         <div

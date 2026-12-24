@@ -4,35 +4,55 @@ import { Link } from "react-router-dom";
 import { fetchPublicSchemes, type PublicCatalogueItem } from "../api/catalogue";
 import { DEFAULT_SECTORS } from "../config/sectors";
 import { useSession } from "../state/SessionContext";
+import { readPublicSnapshot, writePublicSnapshot } from "../utils/offlineCache";
 
 export function SchemesDiscoveryPage() {
   const { t } = useTranslation();
-  const { locale } = useSession();
+  const { locale, isOffline } = useSession();
   const [sector, setSector] = useState("");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [limit, setLimit] = useState(20);
   const [items, setItems] = useState<PublicCatalogueItem[]>([]);
+  const [cachedAt, setCachedAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDebouncedQuery(query), 250);
+    return () => window.clearTimeout(id);
+  }, [query]);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
       setLoading(true);
       setError(null);
+      setCachedAt(null);
       try {
         const res = await fetchPublicSchemes({
           sector: sector || undefined,
-          q: query || undefined,
+          q: debouncedQuery || undefined,
+          limit,
           signal,
         });
         setItems(res.items);
+        if (!sector && !debouncedQuery && res.items.length > 0) {
+          writePublicSnapshot("schemes", res.items);
+        }
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Failed to load schemes");
+        const snap = readPublicSnapshot<PublicCatalogueItem>("schemes");
+        if (snap && !snap.isExpired && snap.items.length > 0) {
+          setItems(snap.items);
+          setCachedAt(snap.cachedAt);
+        } else {
+          setError(err instanceof Error ? err.message : "Failed to load schemes");
+        }
       } finally {
         setLoading(false);
       }
     },
-    [query, sector]
+    [debouncedQuery, limit, sector]
   );
 
   useEffect(() => {
@@ -93,6 +113,13 @@ export function SchemesDiscoveryPage() {
         </div>
       )}
 
+      {cachedAt && (
+        <div role="status" className="rounded-xl border border-[#785300]/30 bg-[#FFF4B5] px-3.5 py-2 text-xs text-[#785300]">
+          {isOffline ? "Offline mode: " : "Showing cached public directory "}
+          (saved {new Date(cachedAt).toLocaleString()}). Cloud AI and live search are unavailable offline.
+        </div>
+      )}
+
       {!loading && !error && items.length === 0 && (
         <p className="rounded-xl border border-[#CAD9E4] bg-[#F5F9FC] p-5 text-sm text-[#475569]">
           {t("discovery.emptySchemes")}
@@ -134,6 +161,16 @@ export function SchemesDiscoveryPage() {
             );
           })}
         </ul>
+      )}
+
+      {!loading && items.length >= limit && limit < 100 && (
+        <button
+          type="button"
+          onClick={() => setLimit((l) => Math.min(100, l + 20))}
+          className="min-h-[44px] self-center cursor-pointer rounded-xl border border-[#CAD9E4] bg-white px-5 text-xs font-semibold text-[#1B365D]"
+        >
+          Load More Schemes
+        </button>
       )}
     </div>
   );

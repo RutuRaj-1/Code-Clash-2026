@@ -4,8 +4,8 @@ Tracks the locked 25-prompt implementation sequence defined in [context.md](cont
 
 ## Summary
 
-- **Current Phase:** Prompt 22 — Grounded Conversational AI & Citizen Copilot (stage-aware tool routing, claim-level URL grounding, injection/abstention guards, shared `CopilotDrawer`)
-- **Completed Prompts:** 22 / 25
+- **Current Phase:** Prompt 23 — Bharat Accessibility, PWA & Low-Bandwidth Optimization (`manifest.webmanifest`, `sw.js`, `offlineCache.ts`, lazy route splitting, 250ms debounce + pagination)
+- **Completed Prompts:** 23 / 25
 - **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services (`350` schemes & `100` services curated in `DRAFT`, `14` detailed workflows, `450` official sources)
 - **Active Blockers:** None for Prompt 13. All `350` schemes and `100` services remain in `DRAFT` (`verification_status=PENDING`) awaiting human review; live HTTP check across `14` priority workflows yielded `7` `fetched` (HTTP 200), `1` `blocked_captcha` (`mahadbt.maharashtra.gov.in`), and `6` `inaccessible` (403/timeout/connect error).
 

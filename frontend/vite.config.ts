@@ -7,6 +7,16 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "");
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            "vendor-react": ["react", "react-dom", "react-router-dom"],
+            "vendor-i18n": ["i18next", "react-i18next"],
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {

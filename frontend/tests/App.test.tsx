@@ -1005,4 +1005,49 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByRole("link", { name: /Shravan Bal Seva/i })).toBeInTheDocument();
     });
   });
+
+  it("enforces public offline cache TTL expiry and shows cached directory notice on network failure", async () => {
+    const { writePublicSnapshot, readPublicSnapshot, PUBLIC_CACHE_TTL_MS } = await import(
+      "../src/utils/offlineCache"
+    );
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+
+    writePublicSnapshot("schemes", [
+      {
+        id: "sch_cached_1",
+        canonical_slug: "cached-pension",
+        sector: "social_welfare",
+        lifecycle_status: "WORKFLOW_READY",
+        title: { translations: { "en-IN": "Cached Senior Pension" } },
+      },
+    ]);
+
+    const fresh = readPublicSnapshot("schemes");
+    expect(fresh?.isExpired).toBe(false);
+    expect(fresh?.items).toHaveLength(1);
+
+    // Expired snapshot must never be returned as current
+    const expired = readPublicSnapshot("schemes", Date.now() + PUBLIC_CACHE_TTL_MS + 10_000);
+    expect(expired?.isExpired).toBe(true);
+    expect(expired?.items).toEqual([]);
+
+    // Re-seed fresh cache and simulate offline network failure on /schemes
+    writePublicSnapshot("schemes", [
+      {
+        id: "sch_cached_1",
+        canonical_slug: "cached-pension",
+        sector: "social_welfare",
+        lifecycle_status: "WORKFLOW_READY",
+        title: { translations: { "en-IN": "Cached Senior Pension" } },
+      },
+    ]);
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Network offline"));
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Schemes" }));
+    await waitFor(() => {
+      expect(screen.getByText("Cached Senior Pension")).toBeInTheDocument();
+      expect(screen.getByText(/Showing cached public directory/i)).toBeInTheDocument();
+    });
+  });
 });

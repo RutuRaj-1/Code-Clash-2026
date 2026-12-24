@@ -25,11 +25,13 @@ export interface PublicDiscoveryResponse {
 export async function fetchPublicSchemes(params: {
   sector?: string;
   q?: string;
+  limit?: number;
   signal?: AbortSignal;
 }): Promise<PublicDiscoveryResponse> {
   const qs = new URLSearchParams();
   if (params.sector) qs.set("sector", params.sector);
   if (params.q?.trim()) qs.set("q", params.q.trim());
+  if (params.limit) qs.set("limit", String(params.limit));
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
 
   const resp = await fetch(`${API_BASE}/api/v1/catalogue/schemes${suffix}`, {
@@ -46,11 +48,13 @@ export async function fetchPublicSchemes(params: {
 export async function fetchPublicServices(params: {
   service_category?: string;
   q?: string;
+  limit?: number;
   signal?: AbortSignal;
 }): Promise<PublicDiscoveryResponse> {
   const qs = new URLSearchParams();
   if (params.service_category) qs.set("service_category", params.service_category);
   if (params.q?.trim()) qs.set("q", params.q.trim());
+  if (params.limit) qs.set("limit", String(params.limit));
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
 
   const resp = await fetch(`${API_BASE}/api/v1/catalogue/services${suffix}`, {
