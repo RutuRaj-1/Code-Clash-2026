@@ -1,4 +1,89 @@
 {
-  "indexes": [],
+  "indexes": [
+    {
+      "collectionGroup": "schemes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_synthetic", "order": "ASCENDING" },
+        { "fieldPath": "lifecycle_status", "order": "ASCENDING" },
+        { "fieldPath": "sector", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "schemes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_synthetic", "order": "ASCENDING" },
+        { "fieldPath": "lifecycle_status", "order": "ASCENDING" },
+        { "fieldPath": "jurisdiction.state_code", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "services",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_synthetic", "order": "ASCENDING" },
+        { "fieldPath": "lifecycle_status", "order": "ASCENDING" },
+        { "fieldPath": "service_category", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "scheme_versions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scheme_id", "order": "ASCENDING" },
+        { "fieldPath": "version_number", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "facts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "fact_key", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "evaluations",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "is_outdated", "order": "ASCENDING" },
+        { "fieldPath": "evaluated_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plans",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "updated_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "plan_tasks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "plan_id", "order": "ASCENDING" },
+        { "fieldPath": "step_number", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "status_events",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "plan_id", "order": "ASCENDING" },
+        { "fieldPath": "recorded_at", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "conversation_turns",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "session_id", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "ASCENDING" }
+      ]
+    }
+  ],
   "fieldOverrides": []
 }
