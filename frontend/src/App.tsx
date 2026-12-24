@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
+import { DocumentsPage } from "./pages/DocumentsPage";
 import { EligibilityPage } from "./pages/EligibilityPage";
 import { NeedIntakePage } from "./pages/NeedIntakePage";
 import { SchemeDetailPage } from "./pages/SchemeDetailPage";
@@ -20,15 +21,7 @@ export function AppRoutes() {
         <Route path="/services" element={<ServicesDiscoveryPage />} />
         <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
         <Route path="/eligibility" element={<EligibilityPage />} />
-        <Route
-          path="/documents"
-          element={
-            <StagePlaceholderPage
-              titleKey="stages.documentsTitle"
-              descKey="stages.documentsDesc"
-            />
-          }
-        />
+        <Route path="/documents" element={<DocumentsPage />} />
         <Route
           path="/apply"
           element={

@@ -650,4 +650,101 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByText(/Saved "Shravan Bal Seva" to your session/i)).toBeInTheDocument();
     });
   });
+
+  it("uploads a synthetic document on /documents, allows editing candidate facts, and confirms them", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_doc_1",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "document_resolution",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    window.localStorage.setItem(
+      "jansetu.session.v1",
+      JSON.stringify({ session_id: mockSession.session_id, guest_token: "tok_doc_1" })
+    );
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/v1/sessions/")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(mockSession), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.endsWith("/api/v1/documents/analyze") && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              check_id: "chk_1",
+              document_type: "synthetic_income_notice",
+              readability: "partial",
+              recapture_guidance: "Bottom corner is slightly shadowed.",
+              summary_explanation: "Synthetic notice showing income limit.",
+              relevant_text_excerpt: "Income 180000",
+              scheme_or_service_mentions: ["Income Certificate"],
+              extracted_dates: [],
+              extracted_requirements: [],
+              candidate_facts: [
+                {
+                  fact_key: "annual_income_inr",
+                  value: 180000,
+                  value_type: "number",
+                  confidence: "medium",
+                  explicit_confirmation: false,
+                },
+              ],
+              provider_used: "gemini",
+              notice: "Unverified until confirmed.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.endsWith("/api/v1/documents/confirm") && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              session_id: mockSession.session_id,
+              eligible: [],
+              needs_info: [],
+              unmet: [],
+              discovery_only: [],
+              next_questions: [],
+              confirmed_facts: [],
+              skipped_fact_keys: [],
+              disclaimer: "Preliminary screening only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Documents" }));
+    await waitFor(() => {
+      expect(screen.getByText(/Privacy Notice:/i)).toBeInTheDocument();
+    });
+
+    const input = screen.getByLabelText("Upload Image or PDF") as HTMLInputElement;
+    const file = new File(["%PDF-1.4"], "synthetic.pdf", { type: "application/pdf" });
+    fireEvent.change(input, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(screen.getByText(/Readability: partial/i)).toBeInTheDocument();
+      expect(screen.getByText(/Bottom corner is slightly shadowed/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Confirm Selected Facts/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Confirmed facts saved to your session/i)).toBeInTheDocument();
+    });
+  });
 });

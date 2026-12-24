@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     gemini_model: str = Field(default="gemini-3.5-flash-lite")
     sarvam_llm_model: str = Field(default="sarvam-105b-conversations")
     llm_timeout_seconds: float = Field(default=10.0, ge=1.0)
+    document_max_upload_bytes: int = Field(default=5_242_880, ge=1024)
+    document_timeout_seconds: float = Field(default=20.0, ge=1.0)
 
     model_config = SettingsConfigDict(
         env_file=(str(REPO_ROOT / ".env"), ".env"),
