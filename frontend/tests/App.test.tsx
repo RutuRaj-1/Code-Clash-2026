@@ -138,6 +138,52 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
           })
         );
       }
+      if (url.endsWith("/api/v1/discovery/query")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              status: "MATCHES_FOUND",
+              intent: {
+                classification: "SCHEME_DISCOVERY",
+                sectors: ["energy_ev"],
+                beneficiary_types: [],
+                keywords: ["solar"],
+                potential_facts: [
+                  {
+                    fact_key: "state_of_residence",
+                    value: "MH",
+                    confidence: "medium",
+                    explicit_confirmation: false,
+                  },
+                ],
+                missing_information: [],
+                provider_used: "sarvam",
+              },
+              schemes: [
+                {
+                  record_type: "scheme",
+                  record_id: "sch_syn_solar",
+                  canonical_slug: "pm-surya-ghar",
+                  title: { "en-IN": "PM Surya Ghar Muft Bijli Yojana" },
+                  summary: { "en-IN": "Rooftop solar subsidy." },
+                  sector_or_category: "energy_ev",
+                  jurisdiction_state: "ALL",
+                  lifecycle_status: "WORKFLOW_READY",
+                  verification_status: "REVIEWED",
+                  source_ids: ["src_1"],
+                  official_urls: ["https://pmsuryaghar.gov.in/"],
+                  relevance_score: 4.5,
+                  relevance_reasons: ["Matches sector: energy_ev"],
+                  related_service_ids: [],
+                },
+              ],
+              services: [],
+              notice: "Preliminary discovery only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
       return Promise.resolve(
         new Response(JSON.stringify(mockSession), {
           status: 200,
@@ -228,6 +274,52 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
           )
         );
       }
+      if (url.endsWith("/api/v1/discovery/query")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              status: "MATCHES_FOUND",
+              intent: {
+                classification: "SCHEME_DISCOVERY",
+                sectors: ["energy_ev"],
+                beneficiary_types: [],
+                keywords: ["solar"],
+                potential_facts: [
+                  {
+                    fact_key: "state_of_residence",
+                    value: "MH",
+                    confidence: "medium",
+                    explicit_confirmation: false,
+                  },
+                ],
+                missing_information: [],
+                provider_used: "sarvam",
+              },
+              schemes: [
+                {
+                  record_type: "scheme",
+                  record_id: "sch_syn_solar",
+                  canonical_slug: "pm-surya-ghar",
+                  title: { "en-IN": "PM Surya Ghar Muft Bijli Yojana" },
+                  summary: { "en-IN": "Rooftop solar subsidy." },
+                  sector_or_category: "energy_ev",
+                  jurisdiction_state: "ALL",
+                  lifecycle_status: "WORKFLOW_READY",
+                  verification_status: "REVIEWED",
+                  source_ids: ["src_1"],
+                  official_urls: ["https://pmsuryaghar.gov.in/"],
+                  relevance_score: 4.5,
+                  relevance_reasons: ["Matches sector: energy_ev"],
+                  related_service_ids: [],
+                },
+              ],
+              services: [],
+              notice: "Preliminary discovery only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
       return Promise.resolve(
         new Response(JSON.stringify(mockSession), {
           status: 200,
@@ -295,9 +387,11 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
     });
     expect(stopTrack).toHaveBeenCalled();
 
-    // Submit & play assistant audio
+    // Submit & verify grounded discovery card + unconfirmed facts + play assistant audio
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => {
+      expect(screen.getByText("PM Surya Ghar Muft Bijli Yojana")).toBeInTheDocument();
+      expect(screen.getByText(/AI-suggested details \(not yet confirmed\)/i)).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Listen" })).toBeInTheDocument();
     });
     fireEvent.click(screen.getByRole("button", { name: "Listen" }));

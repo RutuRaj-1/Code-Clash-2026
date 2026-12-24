@@ -49,7 +49,12 @@
     "micNotFound": "No microphone was detected on this device. Please type your message below.",
     "micUnsupported": "Voice recording is not supported in this browser. Please type your message below.",
     "noiseOrEmpty": "Could not hear clearly due to silence or background noise. Please speak closer to the mic or type below.",
-    "speechPendingNotice": "Your message was saved to your session. Automated AI scheme matching will activate in the next integration step."
+    "speechPendingNotice": "Your message was saved to your session. Automated AI scheme matching will activate in the next integration step.",
+    "unconfirmedFactsNotice": "AI-suggested details (not yet confirmed):",
+    "emptyCatalogueNotice": "No published schemes or services are available yet. Curated records remain in DRAFT until human review completes.",
+    "noMatchNotice": "No published schemes or services matched your query. Try adding your state, sector, or document name.",
+    "matchesFoundNotice": "Found {{schemes}} scheme(s) and {{services}} government service(s) matching your request.",
+    "officialSource": "Official Source"
   },
   "discovery": {
     "schemesTitle": "Public Scheme Directory",

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  queryUnifiedDiscovery,
+  type DiscoveryMatch,
+  type UnifiedDiscoveryResponse,
+} from "../api/discovery";
 import { synthesizeSpeech, transcribeAudio } from "../api/speech";
 import { useVoiceRecorder } from "../hooks/useVoiceRecorder";
 import { useSession } from "../state/SessionContext";
@@ -8,11 +13,16 @@ interface ConversationTurn {
   id: string;
   role: "citizen" | "assistant";
   text: string;
+  discovery?: UnifiedDiscoveryResponse;
+}
+
+function resolveLocalized(map: Record<string, string>, locale: string, fallback: string): string {
+  return map[locale] || map["en-IN"] || Object.values(map)[0] || fallback;
 }
 
 export function NeedIntakePage() {
   const { t } = useTranslation();
-  const { session, guestToken, locale, initializing, startSession, updateStage } = useSession();
+  const { session, guestToken, locale, initializing, startSession } = useSession();
   const recorder = useVoiceRecorder();
 
   const [consentChecked, setConsentChecked] = useState(false);
@@ -69,7 +79,6 @@ export function NeedIntakePage() {
     recorder.clearError();
 
     if (!recorder.isRecording) {
-      // Never overlap speaker playback and microphone capture
       stopAudioPlayback();
       await recorder.startRecording();
       return;
@@ -124,40 +133,98 @@ export function NeedIntakePage() {
       audio.onerror = () => setPlayingTurnId(null);
       await audio.play();
     } catch (err) {
-      setSpeechError(
-        err instanceof Error ? err.message : "Audio playback unavailable."
-      );
+      setSpeechError(err instanceof Error ? err.message : "Audio playback unavailable.");
       setPlayingTurnId(null);
     } finally {
       setSynthesizingTurnId(null);
     }
   };
 
+  const summarizeDiscovery = (res: UnifiedDiscoveryResponse): string => {
+    if (res.status === "EMPTY_CATALOGUE") return t("needIntake.emptyCatalogueNotice");
+    if (res.status === "NEEDS_CLARIFICATION") {
+      return res.clarification_prompt ?? t("needIntake.noMatchNotice");
+    }
+    if (res.status === "NO_MATCH") return t("needIntake.noMatchNotice");
+    return t("needIntake.matchesFoundNotice", {
+      schemes: res.schemes.length,
+      services: res.services.length,
+    });
+  };
+
   const handleSubmitTurn = async (event: FormEvent) => {
     event.preventDefault();
     const trimmed = inputText.trim();
-    if (!trimmed || !session) return;
+    if (!trimmed || !session || !guestToken) return;
 
     setSubmitting(true);
     setTranscriptReady(false);
+    setSpeechError(null);
+    const userTurnId = `u_${Date.now()}`;
     const assistantTurnId = `a_${Date.now() + 1}`;
-    const assistantText = t("needIntake.speechPendingNotice");
 
-    setTurns((prev) => [
-      ...prev,
-      { id: `u_${Date.now()}`, role: "citizen", text: trimmed },
-      { id: assistantTurnId, role: "assistant", text: assistantText },
-    ]);
+    setTurns((prev) => [...prev, { id: userTurnId, role: "citizen", text: trimmed }]);
     setInputText("");
+
     try {
-      await updateStage("need_intake", trimmed);
-      if (voiceModeEnabled && guestToken) {
-        void handlePlayTurn(assistantTurnId, assistantText);
+      const result = await queryUnifiedDiscovery(session.session_id, guestToken, trimmed, locale);
+      const summaryText = summarizeDiscovery(result);
+      setTurns((prev) => [
+        ...prev,
+        { id: assistantTurnId, role: "assistant", text: summaryText, discovery: result },
+      ]);
+      if (voiceModeEnabled) {
+        void handlePlayTurn(assistantTurnId, summaryText);
       }
+    } catch (err) {
+      const errText =
+        err instanceof Error ? err.message : "Discovery service temporarily unavailable.";
+      setTurns((prev) => [...prev, { id: assistantTurnId, role: "assistant", text: errText }]);
     } finally {
       setSubmitting(false);
     }
   };
+
+  const renderMatchCard = (item: DiscoveryMatch) => (
+    <div
+      key={`${item.record_type}_${item.record_id}`}
+      className="rounded-xl border border-[#CAD9E4] bg-[#F5F9FC] p-3 text-xs text-[#1B365D]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-bold">
+          {resolveLocalized(item.title, locale, item.canonical_slug)}
+        </span>
+        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0D6862] border border-[#0D6862]/25">
+          {item.lifecycle_status} · {item.verification_status}
+        </span>
+      </div>
+      {Object.keys(item.summary).length > 0 && (
+        <p className="mt-1 text-[#475569]">
+          {resolveLocalized(item.summary, locale, "")}
+        </p>
+      )}
+      {item.relevance_reasons.length > 0 && (
+        <p className="mt-1.5 text-[11px] text-[#075A92]">
+          {item.relevance_reasons.join(" · ")}
+        </p>
+      )}
+      {item.official_urls.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap gap-2">
+          {item.official_urls.map((url) => (
+            <a
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-semibold text-[#075A92] underline"
+            >
+              {t("needIntake.officialSource")} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -212,6 +279,26 @@ export function NeedIntakePage() {
                     }`}
                   >
                     <p>{turn.text}</p>
+
+                    {turn.discovery && turn.discovery.intent.potential_facts.length > 0 && (
+                      <div className="mt-2 rounded-lg border border-[#F59E0B]/40 bg-amber-50 px-2.5 py-1.5 text-xs text-[#92400E]">
+                        <span className="font-semibold">
+                          {t("needIntake.unconfirmedFactsNotice")}{" "}
+                        </span>
+                        {turn.discovery.intent.potential_facts
+                          .map((f) => `${f.fact_key}=${String(f.value)}`)
+                          .join(", ")}
+                      </div>
+                    )}
+
+                    {turn.discovery &&
+                      (turn.discovery.schemes.length > 0 || turn.discovery.services.length > 0) && (
+                        <div className="mt-3 flex flex-col gap-2">
+                          {turn.discovery.schemes.map(renderMatchCard)}
+                          {turn.discovery.services.map(renderMatchCard)}
+                        </div>
+                      )}
+
                     {turn.role === "assistant" && (
                       <div className="mt-2 flex items-center gap-2">
                         <button

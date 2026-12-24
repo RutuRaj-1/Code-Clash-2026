@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.catalogue import router as catalogue_router
+from app.api.v1.discovery import router as discovery_router
 from app.api.v1.health import router as health_router
 from app.api.v1.sessions import router as sessions_router
 from app.api.v1.speech import router as speech_router
@@ -12,3 +13,4 @@ api_v1_router.include_router(health_router)
 api_v1_router.include_router(sessions_router)
 api_v1_router.include_router(catalogue_router)
 api_v1_router.include_router(speech_router)
+api_v1_router.include_router(discovery_router)

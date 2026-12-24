@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     speech_max_duration_seconds: int = Field(default=30, ge=1, le=30)
     speech_max_tts_chars: int = Field(default=1000, ge=10, le=2500)
 
+    # LLM Intent Extraction (server-side only)
+    gemini_api_key: str = Field(default="")
+    gemini_model: str = Field(default="gemini-2.5-flash")
+    sarvam_llm_model: str = Field(default="sarvam-105b-conversations")
+    llm_timeout_seconds: float = Field(default=10.0, ge=1.0)
+
     model_config = SettingsConfigDict(
         env_file=(str(REPO_ROOT / ".env"), ".env"),
         env_file_encoding="utf-8",
