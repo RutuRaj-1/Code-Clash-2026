@@ -9,6 +9,7 @@
 - **Frontend PWA Production Build (`tsc -b --noEmit && vite build`):** Passed (`0` errors, `0.96s`).
 - **Catalogue Validation & Dry-Run (`350` schemes, `100` services, `14` workflows, `450` sources):** Passed (`0` errors).
 - **Live AI Provider Checks:** Sarvam STT (`saaras:v4`), Sarvam TTS (`bulbul:v3`), Sarvam LLM (`sarvam-105b-conversations`), and Gemini (`gemini-3.5-flash-lite` text + multimodal) all verified with bounded live calls.
+- **Live Cloud Firestore Connectivity (`codeclash-rvb-2026`):** Verified read-only Admin SDK probe succeeded after fixing `DEF-004` (`FIRESTORE_EMULATOR_HOST=""` gRPC routing).
 - **Security & Privacy:** Cross-session isolation, PII masking, prompt-injection defense, URL grounding, `UNKNOWN`-eligibility readiness block, and private-cache exclusions verified (`0` secret leaks).
 
 ## 2. Actual Published Counts in `codeclash-rvb-2026`

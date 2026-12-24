@@ -76,6 +76,10 @@ def get_firestore_client(settings: Settings) -> Any:
                         name=app_name,
                     )
                 else:
+                    # Prevent an empty FIRESTORE_EMULATOR_HOST="" env var from
+                    # routing gRPC to 'dns:///' instead of firestore.googleapis.com.
+                    if os.environ.get("FIRESTORE_EMULATOR_HOST", "").strip() == "":
+                        os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
                     creds_path = settings.resolved_credentials_path()
                     cred = (
                         credentials.Certificate(str(creds_path))

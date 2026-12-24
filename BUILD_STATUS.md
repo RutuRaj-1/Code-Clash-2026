@@ -7,7 +7,7 @@ Tracks the locked 25-prompt implementation sequence defined in [context.md](cont
 - **Current Phase:** Prompt 25 — Final Integration, Production Deployment & Competition Release (Docs, `firebase.json` SPA hosting, `.env.production.example` finalized; blocked on human-review publication & live HTTPS deploy)
 - **Completed Prompts:** 25 / 25
 - **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services (`350` schemes & `100` services curated in `DRAFT`, `14` detailed workflows, `450` official sources; `0` published)
-- **Active Blockers:** (1) All `350` schemes and `100` services remain in `DRAFT` (`0` published) awaiting explicit human reviewer approval in `data/HUMAN_REVIEW_CHECKLIST.md`; (2) `firebase deploy` to `codeclash-rvb-2026` failed (`HTTP 401` CLI OAuth token expired + `firebasehosting.googleapis.com` / Hosting site not yet enabled); live HTTPS backend deployment has not been executed.
+- **Active Blockers:** (1) All `350` schemes and `100` services remain in `DRAFT` (`0` published) awaiting explicit human reviewer approval (`data/DEMO_REVIEW_EVIDENCE.md` prepared for 3 priority demo workflows); (2) `firebase deploy` to `codeclash-rvb-2026` requires `firebase login --reauth` and enabling `firebasehosting.googleapis.com` / Hosting site; (3) `gcloud` and `docker` are not installed locally, so HTTPS backend deployment (`backend/Dockerfile`) must be run from an authenticated cloud environment. Live Admin SDK probe to `codeclash-rvb-2026` Cloud Firestore succeeded after fixing `DEF-004`.
 
 ## Prompt Tracker
 
