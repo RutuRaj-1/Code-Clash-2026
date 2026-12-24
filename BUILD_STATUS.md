@@ -4,10 +4,10 @@ Tracks the locked 25-prompt implementation sequence defined in [context.md](cont
 
 ## Summary
 
-- **Current Phase:** Prompt 25 — Final Integration, Production Deployment & Competition Release (Docs, `firebase.json` SPA hosting, `.env.production.example` finalized; blocked on human-review publication & live HTTPS deploy)
+- **Current Phase:** POST-25A.1 — Priority 1 Live Publication & Workflow Verification Complete (Shravan Bal + 3 prerequisite services published to `codeclash-rvb-2026` by `ruturaj_bhome`; remaining `349` schemes and `97` services preserved in `DRAFT`)
 - **Completed Prompts:** 25 / 25
-- **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services (`350` schemes & `100` services curated in `DRAFT`, `14` detailed workflows, `450` official sources; `0` published)
-- **Active Blockers:** (1) All `350` schemes and `100` services remain in `DRAFT` (`0` published) awaiting explicit human reviewer approval (`data/DEMO_REVIEW_EVIDENCE.md` prepared for 3 priority demo workflows); (2) `firebase deploy` to `codeclash-rvb-2026` requires `firebase login --reauth` and enabling `firebasehosting.googleapis.com` / Hosting site; (3) `gcloud` and `docker` are not installed locally, so HTTPS backend deployment (`backend/Dockerfile`) must be run from an authenticated cloud environment. Live Admin SDK probe to `codeclash-rvb-2026` Cloud Firestore succeeded after fixing `DEF-004`.
+- **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services (`1` scheme `WORKFLOW_READY` + `3` services `REVIEWED_DISCOVERY` published in `codeclash-rvb-2026`; `349` schemes & `97` services preserved in `DRAFT`; `14` detailed workflows, `450` official sources)
+- **Active Blockers:** (1) Remaining `349` schemes and `97` services intentionally remain in `DRAFT` pending human verification; (2) `firebase deploy` to `codeclash-rvb-2026` requires `firebase login --reauth` and enabling `firebasehosting.googleapis.com` / Hosting site; (3) `gcloud` and `docker` are not installed locally, so HTTPS backend deployment (`backend/Dockerfile`) must be run from an authenticated cloud environment. Live Cloud Firestore publication (`priority1_shravan_bal_v3`) and full E2E API workflow verification (`discovery` -> `eligibility` -> `documents` -> `plans/generate` -> cleanup) succeeded against `codeclash-rvb-2026`.
 
 ## Prompt Tracker
 

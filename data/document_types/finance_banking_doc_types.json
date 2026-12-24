@@ -19,6 +19,25 @@
     "is_synthetic": false
   },
   {
+    "doc_type_id": "doc_form_60",
+    "name": {
+      "translations": {
+        "en-IN": "Form 60 (Declaration if PAN is not held)",
+        "hi-IN": "फॉर्म 60 (पैन न होने पर घोषणा)",
+        "mr-IN": "फॉर्म ६० (पॅन नसल्यास घोषणापत्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "identity",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
     "doc_type_id": "doc_ovd_alt",
     "name": {
       "translations": {

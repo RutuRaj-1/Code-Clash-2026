@@ -20,16 +20,6 @@
     "is_synthetic": false
   },
   {
-    "edge_id": "edge_pmjay_abha",
-    "source_entity_type": "scheme",
-    "source_entity_id": "sch_hc_pmjay",
-    "target_service_id": "svc_abha_health_id",
-    "required_doc_type_id": null,
-    "edge_type": "PREREQUISITE_OF",
-    "priority": 3,
-    "is_synthetic": false
-  },
-  {
     "edge_id": "edge_cmrf_income",
     "source_entity_type": "scheme",
     "source_entity_id": "sch_hc_mh_cmrf",

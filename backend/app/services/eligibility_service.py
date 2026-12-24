@@ -212,6 +212,7 @@ class EligibilityService:
     ) -> EligibilitySummaryResponse:
         citizen_ctx = AccessContext(actor_role="citizen", session_id=session.session_id)
         cat_ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
+        sys_ctx = AccessContext(actor_role="system", user_id="eligibility_service")
 
         target_ids = scheme_ids or session.candidate_scheme_ids or None
         schemes = self._load_published_schemes(target_ids, cat_ctx)
@@ -225,15 +226,23 @@ class EligibilityService:
             sid = str(scheme.get("scheme_id") or scheme.get("id") or "")
             ver_id = str(scheme.get("active_version_id") or "")
             version_doc = (
-                self._repo.get_doc("scheme_versions", ver_id, cat_ctx) if ver_id else None
+                self._repo.get_doc("scheme_versions", ver_id, sys_ctx) if ver_id else None
             )
 
             rule_node: Optional[RuleNode] = None
             if version_doc:
-                raw_rules = version_doc.get("eligibility_rules")
+                snapshot = version_doc.get("snapshot") if isinstance(version_doc.get("snapshot"), dict) else {}
+                raw_rules = version_doc.get("eligibility_rules") or snapshot.get("eligibility_rules")
+                rule_group_id = version_doc.get("rule_group_id") or snapshot.get("rule_group_id") or scheme.get("rule_group_id")
                 if isinstance(raw_rules, dict):
                     rule_node = RuleNode(**raw_rules)
-                for q_raw in version_doc.get("question_fields") or []:
+                elif rule_group_id:
+                    r_doc = self._repo.get_doc(
+                        "eligibility_rules", str(rule_group_id), sys_ctx
+                    )
+                    if isinstance(r_doc, dict):
+                        rule_node = RuleNode(**r_doc)
+                for q_raw in (version_doc.get("question_fields") or snapshot.get("question_fields") or []):
                     if isinstance(q_raw, dict):
                         qf = QuestionField(**q_raw)
                         question_catalog.setdefault(qf.fact_key, qf)

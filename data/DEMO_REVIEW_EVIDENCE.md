@@ -1,32 +1,33 @@
-# JANSETU AI 2.0 — Prioritized Demo Workflow Evidence for Human Review
+# JANSETU AI 2.0 — Final Record-Specific Approval Checklist
 
-This dossier presents field-level evidence for **3 priority demonstration workflows** (all 3 verified HTTP 200 against official government portals during Prompt 13 live checks) so an authorized human reviewer can explicitly approve them prior to transactional publication into `codeclash-rvb-2026`.
+> **Governance Gate:** All records remain in `DRAFT` (`0 / 350` schemes, `0 / 100` services published).  
+> **Competition Recommendation:** Prioritize **`sch_sw_shravan_bal`** as the single fully verified `WORKFLOW_READY` demonstration workflow, while keeping `sch_fb_pm_jan_dhan` and `sch_hc_pmjay` as `REVIEWED_DISCOVERY` (informational guidance) or in `DRAFT` until bank/NHA portal checks are completed.
 
-> **Governance Gate:** None of these records are published yet (`0 / 350` schemes, `0 / 100` services). Publication requires explicit human approval via `CataloguePublicationService`.
+---
 
-## 1. `sch_sw_shravan_bal` — Shravan Bal Seva Rajya Nivruttivetan Yojana (Maharashtra)
-- **Sector:** `social_welfare`
-- **Official Source:** `https://sjsa.maharashtra.gov.in/` (Social Justice & Special Assistance Dept, Govt of Maharashtra — HTTP 200 verified)
-- **Verified Rules (`rule_shravan_bal_elig`):**
-  - `residency_state == "MH"`
-  - `age >= 65`
-  - `annual_household_income_inr <= 21000`
-- **Benefit:** Monthly pension INR `1,500` (`cash_transfer`)
-- **Prerequisite Services (`data/services/`):** Income Certificate, Age/Domicile Proof, Bank Account Seeding
+## Priority 1 (`WORKFLOW_READY` Candidate) — `sch_sw_shravan_bal`
+- **Scheme:** Shravan Bal Seva Rajya Nivruttivetan Yojana (Maharashtra)
+- **Official Source:** `https://sjsa.maharashtra.gov.in/` (HTTP 200 verified)
+- **Verified Rules & Disputed-Boundary Safety:**
+  - `residency_state == "MH"` AND `residency_years_mh >= 15` AND `age >= 65`
+  - `is_bpl == True` OR (`family_annual_income_inr < 21000` -> `PASS`, `family_annual_income_inr == 21000` -> **`UNKNOWN`** until `disputed_income_threshold_verified` is confirmed, `> 21000` -> `FAIL`).
+- **Linked Services:**
+  - `svc_aaple_sarkar_domicile_cert` (`ISSUES`, Mandatory)
+  - `svc_aaple_sarkar_income_cert` (`ISSUES`, Conditional when `is_bpl == False`)
+  - `svc_uidai_aadhaar_update` (`CORRECTS`, Conditional **only** when `aadhaar_mismatch_or_update_needed == True`)
 
-## 2. `sch_fb_pm_jan_dhan` — Pradhan Mantri Jan Dhan Yojana (PMJDY)
-- **Sector:** `finance_banking`
-- **Official Source:** `https://pmjdy.gov.in/` (Dept of Financial Services, Govt of India — HTTP 200 verified)
-- **Verified Rules (`rule_pm_jan_dhan_elig`):**
-  - `nationality == "IN"`
-  - `age >= 10` (minors 10+ with guardian/basic BSBDA rules)
-- **Benefit:** Zero-balance Basic Savings Bank Deposit Account (BSBDA), RuPay Debit Card with INR `2,00,000` accidental cover (accounts opened post 28.08.2018), up to INR `10,000` overdraft for eligible households (informational only; bank approval applies)
-- **Prerequisite Services:** Officially Valid Document (OVD) / e-KYC
+---
 
-## 3. `sch_hc_pmjay` — Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)
-- **Sector:** `healthcare_insurance`
-- **Official Source:** `https://beneficiary.nha.gov.in/` (National Health Authority, Govt of India — HTTP 200 verified)
-- **Verified Rules (`rule_pmjay_elig`):**
-  - SECC-2011 / state-linked eligibility OR `age >= 70` (Ayushman Vaya Vandana senior citizen extension)
-- **Benefit:** Cashless secondary & tertiary hospitalization cover up to INR `5,00,000` per family per year at empanelled hospitals (informational only; no diagnosis or guaranteed claim approval)
-- **Prerequisite Services:** Ayushman Card e-KYC & Family ID Verification
+## Priority 2 (`REVIEWED_DISCOVERY` / Optional) — `sch_fb_pm_jan_dhan` & `sch_hc_pmjay`
+- **`sch_fb_pm_jan_dhan` (`https://pmjdy.gov.in/`):**
+  - Requires `residency_country == "IN"` AND `is_unbanked == True` AND (`age >= 18` adult OR `10..17` with `bank_allows_independent_minor == True` OR `< 18` with `has_guardian_kyc == True`).
+  - Includes `PAN` or `Form 60` (`dg_fb_pmjdy_pan_or_form60`) and conditional RuPay/overdraft disclosures.
+- **`sch_hc_pmjay` (`https://beneficiary.nha.gov.in/`):**
+  - Separate pathways: Standard (`in_secc_or_eligible_ration_card == True` AND `nha_beneficiary_portal_verified == True`) OR `age >= 70` (Ayushman Vaya Vandana).
+  - Mandatory ABHA dependency removed; `svc_abha_health_id` is strictly optional.
+
+---
+
+## Explicit Approval Decision (Reply to Authorize Publication)
+- **Approve Priority 1 (`sch_sw_shravan_bal` + `svc_aaple_sarkar_domicile_cert`, `svc_aaple_sarkar_income_cert`, `svc_uidai_aadhaar_update`) as `WORKFLOW_READY`?** `[ YES / NO ]`
+- **Your `reviewer_id`:** `________________`

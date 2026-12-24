@@ -20,7 +20,13 @@
       {
         "doc_type_id": "doc_ration_card_family",
         "is_mandatory": true,
-        "condition_rule": null
+        "condition_rule": {
+          "rule_id": "r_pmjay_under70_ration",
+          "operator": "LT",
+          "fact_key": "age",
+          "value": 70,
+          "children": []
+        }
       },
       {
         "doc_type_id": "doc_ayushman_card",
@@ -56,7 +62,13 @@
       {
         "doc_type_id": "doc_ration_card_family",
         "is_mandatory": true,
-        "condition_rule": null
+        "condition_rule": {
+          "rule_id": "r_pmjay_under70_ration",
+          "operator": "LT",
+          "fact_key": "age",
+          "value": 70,
+          "children": []
+        }
       },
       {
         "doc_type_id": "doc_hospital_cost_estimate",

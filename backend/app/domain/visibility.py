@@ -17,6 +17,8 @@ _STRUCTURAL_FIELDS = frozenset(
         "lifecycle_status",
         "active_version_id",
         "active_version_number",
+        "decision_id",
+        "review_hash",
         "source_version_ids",
         "source_ids",
         "last_reviewed_at",

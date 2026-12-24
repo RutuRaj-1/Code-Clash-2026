@@ -31,6 +31,32 @@
     "is_synthetic": false
   },
   {
+    "group_id": "dg_fb_pmjdy_pan_or_form60",
+    "logic": "ANY",
+    "title": {
+      "translations": {
+        "en-IN": "PAN Card or Form 60 (Alternative)"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_pan_card",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_form_60",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
     "group_id": "dg_fb_mudra_core",
     "logic": "ALL",
     "title": {

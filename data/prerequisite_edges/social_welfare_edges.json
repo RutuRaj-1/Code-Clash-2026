@@ -21,8 +21,8 @@
   },
   {
     "edge_id": "edge_sb_aadhaar_update",
-    "source_entity_type": "scheme",
-    "source_entity_id": "sch_sw_shravan_bal",
+    "source_entity_type": "document",
+    "source_entity_id": "doc_aadhaar",
     "target_service_id": "svc_uidai_aadhaar_update",
     "required_doc_type_id": "doc_aadhaar",
     "edge_type": "CORRECTS",

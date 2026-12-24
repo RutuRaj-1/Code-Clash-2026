@@ -57,6 +57,25 @@
     "is_synthetic": false
   },
   {
+    "doc_type_id": "doc_mh_residence_alt",
+    "name": {
+      "translations": {
+        "en-IN": "15-Year Maharashtra Residence Proof (Old Ration Card / Electoral Roll / Property or Utility Record)",
+        "hi-IN": "15 वर्ष महाराष्ट्र निवास प्रमाण (पुराना राशन कार्ड / मतदाता सूची / बिजली बिल)",
+        "mr-IN": "१५ वर्षे महाराष्ट्र रहिवासी पुरावा (जुने रेशन कार्ड / मतदार यादी / वीज बिल)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "residence",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
     "doc_type_id": "doc_income_cert",
     "name": {
       "translations": {

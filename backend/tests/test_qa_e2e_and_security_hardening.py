@@ -45,6 +45,102 @@ def test_all_14_curated_workflows_validate_and_evaluate_deterministically() -> N
     assert evaluated_workflows == 14
 
 
+def test_corrected_three_demo_workflow_boundaries() -> None:
+    """Verify Shravan Bal (<21000 / BPL), PMJDY (unbanked / minor), and PM-JAY (standard vs 70+ & no ABHA)."""
+    from app.schemas.session import ConfirmedFact
+
+    def _f(k: str, v: Any) -> ConfirmedFact:
+        return ConfirmedFact(
+            fact_id=f"f_{k}",
+            session_id="sess_bnd",
+            fact_key=k,
+            value=v,
+            value_type="number" if isinstance(v, (int, float)) else ("boolean" if isinstance(v, bool) else "string"),
+            provenance="user_text",
+            explicit_confirmation=True,
+            confirmed_at=datetime.now(timezone.utc),
+        )
+
+    sw_rules = json.loads((REPO_ROOT / "data/eligibility_rules/social_welfare_rules.json").read_text(encoding="utf-8"))
+    sb_ast = RuleNode(**sw_rules[0])
+    # Income exactly 21000 without BPL -> UNKNOWN (disputed boundary preserved safely!)
+    r_sb_unk = evaluate_scheme_rules(
+        scheme_id="sch_sw_shravan_bal", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=sb_ast,
+        confirmed_facts={
+            "residency_state": _f("residency_state", "MH"),
+            "residency_years_mh": _f("residency_years_mh", 15),
+            "age": _f("age", 65),
+            "is_bpl": _f("is_bpl", False),
+            "family_annual_income_inr": _f("family_annual_income_inr", 21000),
+        },
+    )
+    assert r_sb_unk.verdict.value == "UNKNOWN"
+    # Income 21001 -> FAIL; Income 20999 -> PASS
+    r_sb_fail = evaluate_scheme_rules(
+        scheme_id="sch_sw_shravan_bal", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=sb_ast,
+        confirmed_facts={
+            "residency_state": _f("residency_state", "MH"),
+            "residency_years_mh": _f("residency_years_mh", 15),
+            "age": _f("age", 65),
+            "is_bpl": _f("is_bpl", False),
+            "family_annual_income_inr": _f("family_annual_income_inr", 21001),
+        },
+    )
+    assert r_sb_fail.verdict.value == "FAIL"
+    r_sb_pass = evaluate_scheme_rules(
+        scheme_id="sch_sw_shravan_bal", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=sb_ast,
+        confirmed_facts={
+            "residency_state": _f("residency_state", "MH"),
+            "residency_years_mh": _f("residency_years_mh", 15),
+            "age": _f("age", 65),
+            "is_bpl": _f("is_bpl", False),
+            "family_annual_income_inr": _f("family_annual_income_inr", 20999),
+        },
+    )
+    assert r_sb_pass.verdict.value == "PASS"
+
+    fb_rules = json.loads((REPO_ROOT / "data/eligibility_rules/finance_banking_rules.json").read_text(encoding="utf-8"))
+    jdy_ast = RuleNode(**fb_rules[0])
+    # Minor 15 without bank_allows_independent_minor or guardian -> UNKNOWN; with guardian -> PASS
+    r_jdy_pass = evaluate_scheme_rules(
+        scheme_id="sch_fb_pm_jan_dhan", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=jdy_ast,
+        confirmed_facts={
+            "residency_country": _f("residency_country", "IN"),
+            "is_unbanked": _f("is_unbanked", True),
+            "age": _f("age", 15),
+            "has_guardian_kyc": _f("has_guardian_kyc", True),
+        },
+    )
+    assert r_jdy_pass.verdict.value == "PASS"
+
+    # PM-JAY: standard pathway requires official verification; 70+ pathway PASSes independently; no mandatory ABHA
+    hc_rules = json.loads((REPO_ROOT / "data/eligibility_rules/healthcare_rules.json").read_text(encoding="utf-8"))
+    pmjay_ast = RuleNode(**hc_rules[0])
+    r_pmjay_unk = evaluate_scheme_rules(
+        scheme_id="sch_hc_pmjay", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=pmjay_ast,
+        confirmed_facts={"age": _f("age", 45), "in_secc_or_eligible_ration_card": _f("in_secc_or_eligible_ration_card", True)},
+    )
+    assert r_pmjay_unk.verdict.value == "UNKNOWN"
+    r_pmjay_70 = evaluate_scheme_rules(
+        scheme_id="sch_hc_pmjay", scheme_version_id="v1", title={}, lifecycle_status="DRAFT",
+        rules=pmjay_ast,
+        confirmed_facts={"age": _f("age", 72)},
+    )
+    assert r_pmjay_70.verdict.value == "PASS"
+
+    # PM-JAY: no mandatory ABHA edge
+    hc_edges = json.loads((REPO_ROOT / "data/prerequisite_edges/healthcare_edges.json").read_text(encoding="utf-8"))
+    assert not any(
+        e["source_entity_id"] == "sch_hc_pmjay" and e["target_service_id"] == "svc_abha_health_id"
+        for e in hc_edges
+    )
+
+
 def test_unknown_eligibility_blocks_submission_readiness_and_pii_redacted() -> None:
     # 1. PII redaction check
     sample = "Aadhaar 1234-5678-9012 PAN ABCDE1234F Acc 987654321012"

@@ -46,7 +46,7 @@
     },
     "eligibility_summary": {
       "translations": {
-        "en-IN": "Maharashtra resident aged 65+ belonging to BPL or annual family income up to INR 21,000."
+        "en-IN": "Maharashtra resident (15+ years domicile) aged 65+ belonging to BPL or annual family income below INR 21,000."
       },
       "translation_status": {
         "en-IN": "verified"
@@ -55,8 +55,10 @@
     "rule_group_id": "rule_shravan_bal_elig",
     "document_group_ids": [
       "dg_sw_identity_age_mh",
+      "dg_sw_mh_residence_proof",
       "dg_sw_income_or_bpl",
-      "dg_sw_bank_dbt"
+      "dg_sw_bank_dbt",
+      "dg_sw_aadhaar_correction"
     ],
     "application_channels": [
       "official_portal",

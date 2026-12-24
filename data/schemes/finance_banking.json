@@ -55,7 +55,8 @@
     },
     "rule_group_id": "rule_pm_jan_dhan_elig",
     "document_group_ids": [
-      "dg_fb_pmjdy_kyc"
+      "dg_fb_pmjdy_kyc",
+      "dg_fb_pmjdy_pan_or_form60"
     ],
     "application_channels": [
       "bank",

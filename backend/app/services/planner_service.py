@@ -165,6 +165,7 @@ class ApplicationPlannerService:
 
         citizen_ctx = AccessContext(actor_role="citizen", session_id=session.session_id)
         cat_ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
+        sys_ctx = AccessContext(actor_role="system", user_id="planner_service")
 
         collection = "schemes" if target_type == "scheme" else "services"
         ver_collection = "scheme_versions" if target_type == "scheme" else "service_versions"
@@ -179,7 +180,7 @@ class ApplicationPlannerService:
 
         pub_target = to_public_view(raw_target)
         ver_id = str(pub_target.get("active_version_id") or "unversioned")
-        ver_doc = self._repo.get_doc(ver_collection, ver_id, cat_ctx) or {}
+        ver_doc = self._repo.get_doc(ver_collection, ver_id, sys_ctx) or {}
         is_discovery_only = (
             target_type == "scheme"
             and str(pub_target.get("lifecycle_status")) != "WORKFLOW_READY"

@@ -21,9 +21,30 @@
         "doc_type_id": "doc_age_proof",
         "is_mandatory": true,
         "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_sw_mh_residence_proof",
+    "logic": "ANY",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra 15-Year Residence Proof (Domicile Certificate or Verified Alternative)"
       },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
       {
         "doc_type_id": "doc_mh_domicile",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_mh_residence_alt",
         "is_mandatory": true,
         "condition_rule": null
       }
@@ -46,10 +67,49 @@
       {
         "doc_type_id": "doc_bpl_card",
         "is_mandatory": true,
-        "condition_rule": null
+        "condition_rule": {
+          "rule_id": "r_sw_has_bpl",
+          "operator": "EQ",
+          "fact_key": "is_bpl",
+          "value": true,
+          "children": []
+        }
       },
       {
         "doc_type_id": "doc_income_cert",
+        "is_mandatory": true,
+        "condition_rule": {
+          "rule_id": "r_sw_no_bpl",
+          "operator": "EQ",
+          "fact_key": "is_bpl",
+          "value": false,
+          "children": []
+        }
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_sw_aadhaar_correction",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Aadhaar Correction (Only If Mismatch/Update Needed)"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "r_sw_aadhaar_mismatch",
+      "operator": "EQ",
+      "fact_key": "aadhaar_mismatch_or_update_needed",
+      "value": true,
+      "children": []
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_aadhaar",
         "is_mandatory": true,
         "condition_rule": null
       }

@@ -95,15 +95,17 @@ class UnifiedDiscoveryService:
         ]
 
     def _load_source_urls(self, source_ids: Sequence[str], ctx: AccessContext) -> List[str]:
+        sys_ctx = AccessContext(actor_role="system", user_id="discovery_service")
         urls: List[str] = []
         for sid in source_ids[:5]:
-            doc = self._repo.get_doc("sources", sid, ctx)
+            doc = self._repo.get_doc("sources", sid, sys_ctx)
             if doc and doc.get("official_url"):
                 urls.append(str(doc["official_url"]))
         return urls
 
     def _load_scheme_service_links(self, ctx: AccessContext) -> Dict[str, List[str]]:
-        edges = self._repo.query_docs("prerequisite_edges", ctx, limit=200)
+        sys_ctx = AccessContext(actor_role="system", user_id="discovery_service")
+        edges = self._repo.query_docs("prerequisite_edges", sys_ctx, limit=200)
         mapping: Dict[str, List[str]] = {}
         for edge in edges:
             src = str(edge.get("scheme_id") or edge.get("target_scheme_id") or "")

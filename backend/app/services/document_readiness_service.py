@@ -152,7 +152,8 @@ class DocumentReadinessService:
         cat_ctx: AccessContext,
         doc_types_map: Dict[str, DocumentType],
     ) -> tuple[List[ResolutionStep], bool, List[str]]:
-        edges_raw = self._repo.query_docs("prerequisite_edges", cat_ctx, limit=300)
+        sys_ctx = AccessContext(actor_role="system", user_id="document_readiness_service")
+        edges_raw = self._repo.query_docs("prerequisite_edges", sys_ctx, limit=300)
         edges: List[PrerequisiteEdge] = []
         for e in edges_raw:
             try:
@@ -283,6 +284,7 @@ class DocumentReadinessService:
 
         citizen_ctx = AccessContext(actor_role="citizen", session_id=session.session_id)
         cat_ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
+        sys_ctx = AccessContext(actor_role="system", user_id="document_readiness_service")
 
         collection = "schemes" if resolved_type == "scheme" else "services"
         ver_collection = "scheme_versions" if resolved_type == "scheme" else "service_versions"
@@ -297,12 +299,17 @@ class DocumentReadinessService:
 
         pub_target = to_public_view(raw_target)
         ver_id = str(pub_target.get("active_version_id") or "")
-        ver_doc = self._repo.get_doc(ver_collection, ver_id, cat_ctx) if ver_id else {}
+        ver_doc = self._repo.get_doc(ver_collection, ver_id, sys_ctx) if ver_id else {}
         ver_doc = ver_doc or {}
+        snapshot = ver_doc.get("snapshot") if isinstance(ver_doc.get("snapshot"), dict) else {}
 
         group_ids = list(
             ver_doc.get("required_doc_group_ids")
+            or ver_doc.get("document_group_ids")
+            or snapshot.get("required_doc_group_ids")
+            or snapshot.get("document_group_ids")
             or pub_target.get("required_doc_group_ids")
+            or pub_target.get("document_group_ids")
             or []
         )
         confirmed_facts = self._load_confirmed_facts(session.session_id, citizen_ctx)
@@ -320,7 +327,7 @@ class DocumentReadinessService:
         }
 
         for gid in group_ids:
-            g_raw = self._repo.get_doc("document_groups", gid, cat_ctx)
+            g_raw = self._repo.get_doc("document_groups", gid, sys_ctx)
             if not g_raw:
                 continue
             group = DocumentGroup(**g_raw)
@@ -331,7 +338,7 @@ class DocumentReadinessService:
 
             member_statuses: List[DocumentMemberStatus] = []
             for member in group.members:
-                dt_raw = self._repo.get_doc("document_types", member.doc_type_id, cat_ctx)
+                dt_raw = self._repo.get_doc("document_types", member.doc_type_id, sys_ctx)
                 dt = DocumentType(**dt_raw) if dt_raw else None
                 if dt:
                     doc_types_map[member.doc_type_id] = dt

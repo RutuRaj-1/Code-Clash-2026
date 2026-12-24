@@ -158,7 +158,8 @@ class ShortlistAndDetailService:
     def _load_linked_services(
         self, scheme_id: str, ctx: AccessContext
     ) -> List[LinkedServiceSummary]:
-        edges = self._repo.query_docs("prerequisite_edges", ctx, limit=200)
+        sys_ctx = AccessContext(actor_role="system", user_id="shortlist_service")
+        edges = self._repo.query_docs("prerequisite_edges", sys_ctx, limit=200)
         svc_ids: List[str] = []
         for edge in edges:
             src = str(edge.get("scheme_id") or edge.get("target_scheme_id") or "")
@@ -185,7 +186,8 @@ class ShortlistAndDetailService:
     def build_shortlist(self, session: CitizenSession) -> ShortlistResponse:
         summary = self._elig.evaluate(session)
         cat_ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
-        edges = self._repo.query_docs("prerequisite_edges", cat_ctx, limit=200)
+        sys_ctx = AccessContext(actor_role="system", user_id="shortlist_service")
+        edges = self._repo.query_docs("prerequisite_edges", sys_ctx, limit=200)
         edge_map: Dict[str, List[str]] = {}
         for edge in edges:
             src = str(edge.get("scheme_id") or edge.get("target_scheme_id") or "")
@@ -277,8 +279,10 @@ class ShortlistAndDetailService:
 
         pub = to_public_view(raw)
         ver_id = str(pub.get("active_version_id") or "")
-        ver_doc = self._repo.get_doc("scheme_versions", ver_id, cat_ctx) if ver_id else {}
+        sys_ctx = AccessContext(actor_role="system", user_id="shortlist_service")
+        ver_doc = self._repo.get_doc("scheme_versions", ver_id, sys_ctx) if ver_id else {}
         ver_doc = ver_doc or {}
+        snapshot = ver_doc.get("snapshot") if isinstance(ver_doc.get("snapshot"), dict) else {}
 
         elig_result: Optional[SchemeEligibilityResult] = None
         if session is not None:
@@ -302,8 +306,8 @@ class ShortlistAndDetailService:
             beneficiaries=[str(b) for b in (pub.get("beneficiaries") or [])],
             benefit=pub.get("benefit"),
             application_channels=[str(c) for c in (pub.get("application_channels") or [])],
-            application_steps=list(ver_doc.get("application_steps") or pub.get("application_steps") or []),
-            required_doc_group_ids=[str(d) for d in (ver_doc.get("required_doc_group_ids") or [])],
+            application_steps=list(ver_doc.get("application_steps") or snapshot.get("application_steps") or pub.get("application_steps") or []),
+            required_doc_group_ids=[str(d) for d in (ver_doc.get("required_doc_group_ids") or ver_doc.get("document_group_ids") or snapshot.get("required_doc_group_ids") or snapshot.get("document_group_ids") or [])],
             linked_services=self._load_linked_services(scheme_id, cat_ctx),
             sources=self._load_sources(source_ids, cat_ctx),
             active_version_id=ver_id,
@@ -325,7 +329,8 @@ class ShortlistAndDetailService:
 
         pub = to_public_view(raw)
         ver_id = str(pub.get("active_version_id") or "")
-        ver_doc = self._repo.get_doc("service_versions", ver_id, cat_ctx) if ver_id else {}
+        sys_ctx = AccessContext(actor_role="system", user_id="shortlist_service")
+        ver_doc = self._repo.get_doc("service_versions", ver_id, sys_ctx) if ver_id else {}
         ver_doc = ver_doc or {}
         source_ids = [str(s) for s in (pub.get("source_ids") or [])]
 

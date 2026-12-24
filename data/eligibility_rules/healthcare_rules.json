@@ -21,15 +21,40 @@
         "description": null
       },
       {
-        "rule_id": "rule_pmjay_secc",
-        "operator": "EQ",
-        "fact_key": "in_secc_or_eligible_ration_card",
-        "value": true,
+        "rule_id": "rule_pmjay_standard_pathway",
+        "operator": "AND",
+        "fact_key": null,
+        "value": null,
         "values": null,
         "min_value": null,
         "max_value": null,
-        "children": [],
-        "evidence_source_version_id": "sv_src_sch_hc_pmjay_v1",
+        "children": [
+          {
+            "rule_id": "rule_pmjay_secc",
+            "operator": "EQ",
+            "fact_key": "in_secc_or_eligible_ration_card",
+            "value": true,
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [],
+            "evidence_source_version_id": "sv_src_sch_hc_pmjay_v1",
+            "description": null
+          },
+          {
+            "rule_id": "rule_pmjay_official_verified",
+            "operator": "EQ",
+            "fact_key": "nha_beneficiary_portal_verified",
+            "value": true,
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [],
+            "evidence_source_version_id": "sv_src_sch_hc_pmjay_v1",
+            "description": null
+          }
+        ],
+        "evidence_source_version_id": null,
         "description": null
       }
     ],
