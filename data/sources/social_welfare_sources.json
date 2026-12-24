@@ -1,0 +1,434 @@
+[
+  {
+    "source_id": "src_svc_aaple_sarkar_income_cert",
+    "authority": "Revenue Department, Government of Maharashtra",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_aaple_sarkar_domicile_cert",
+    "authority": "Revenue Department, Government of Maharashtra",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_udid_disability_card",
+    "authority": "DEPwD / State Medical Board",
+    "official_url": "https://www.swavlambancard.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_uidai_aadhaar_update",
+    "authority": "Unique Identification Authority of India (UIDAI)",
+    "official_url": "https://myaadhaar.uidai.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_shravan_bal",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_ignoaps",
+    "authority": "Ministry of Rural Development (NSAP)",
+    "official_url": "https://nsap.nic.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_atal_pension",
+    "authority": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "official_url": "https://npscra.nsdl.co.in/scheme-details.php",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pm_sym",
+    "authority": "Ministry of Labour and Employment",
+    "official_url": "https://maandhan.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_nps_traders",
+    "authority": "Ministry of Labour and Employment",
+    "official_url": "https://maandhan.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_rashtriya_vayoshri",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_atal_vayo_abhyuday",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_matoshri_vruddhashram",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_sacred_portal",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://sacred.dosje.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_elderline_14567",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://elderline.dosje.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_igndps",
+    "authority": "Ministry of Rural Development (NSAP)",
+    "official_url": "https://nsap.nic.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_udid_card",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://www.swavlambancard.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_adip_aids",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://depwd.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_niramaya_health",
+    "authority": "The National Trust (DEPwD)",
+    "official_url": "https://thenationaltrust.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_divyang_msrtc",
+    "authority": "Divyang Kalyan Vibhag / MSRTC, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_divyang_mahamandal_loan",
+    "authority": "Maharashtra State Handicapped Finance & Development Corporation",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_divyang_marriage",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_ddrs_rehab",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://depwd.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_sugamya_bharat",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://depwd.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_gharaunda_trust",
+    "authority": "The National Trust (DEPwD)",
+    "official_url": "https://thenationaltrust.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_sanjay_gandhi_niradhar",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_ignwps",
+    "authority": "Ministry of Rural Development (NSAP)",
+    "official_url": "https://nsap.nic.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_nfbs",
+    "authority": "Ministry of Rural Development (NSAP)",
+    "official_url": "https://nsap.nic.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_bal_sangopan",
+    "authority": "Women and Child Development Department, Maharashtra",
+    "official_url": "https://womenchild.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pm_cares_children",
+    "authority": "Ministry of Women and Child Development",
+    "official_url": "https://pmcaresforchildren.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mission_vatsalya",
+    "authority": "Ministry of Women and Child Development",
+    "official_url": "https://wcd.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_smile_transgender",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_namaste_sanitation",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_kanyadaan_samuhik",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_ramai_awas",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pmay_gramin",
+    "authority": "Ministry of Rural Development",
+    "official_url": "https://pmayg.nic.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pmay_urban",
+    "authority": "Ministry of Housing and Urban Affairs",
+    "official_url": "https://pmaymis.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_shabari_awas",
+    "authority": "Tribal Development Department, Maharashtra",
+    "official_url": "https://tribal.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_yashwantrao_muktavas",
+    "authority": "Other Backward Bahujan Welfare Department, Maharashtra",
+    "official_url": "https://obcwelfare.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_modi_awas",
+    "authority": "Other Backward Bahujan Welfare Department, Maharashtra",
+    "official_url": "https://obcwelfare.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_ahilyadevi_awas",
+    "authority": "Rural Development Department, Maharashtra",
+    "official_url": "https://rdd.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pm_svanidhi",
+    "authority": "Ministry of Housing and Urban Affairs",
+    "official_url": "https://pmsvanidhi.mohua.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_nfsa_pmgkay",
+    "authority": "Department of Food and Public Distribution",
+    "official_url": "https://nfsa.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_antyodaya_anna",
+    "authority": "Department of Food and Public Distribution",
+    "official_url": "https://nfsa.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_annapurna_ration",
+    "authority": "Food, Civil Supplies and Consumer Protection Department, Maharashtra",
+    "official_url": "https://mahafood.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_shiv_bhojan",
+    "authority": "Food, Civil Supplies and Consumer Protection Department, Maharashtra",
+    "official_url": "https://mahafood.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_onorc_portability",
+    "authority": "Department of Food and Public Distribution",
+    "official_url": "https://nfsa.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_rcms_ration",
+    "authority": "Food, Civil Supplies and Consumer Protection Department, Maharashtra",
+    "official_url": "https://rcms.mahafood.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_eshram_nduw",
+    "authority": "Ministry of Labour and Employment",
+    "official_url": "https://eshram.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mahabocw_welfare",
+    "authority": "Maharashtra Building and Other Construction Workers Welfare Board",
+    "official_url": "https://mahabocw.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mahabocw_safety_kit",
+    "authority": "Maharashtra Building and Other Construction Workers Welfare Board",
+    "official_url": "https://hikit.mahabocw.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_domestic_workers",
+    "authority": "Maharashtra Domestic Workers Welfare Board (MLWB)",
+    "official_url": "https://public.mlwb.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_pm_vishwakarma",
+    "authority": "Ministry of Micro, Small and Medium Enterprises",
+    "official_url": "https://pmvishwakarma.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_mh_mlwb_welfare",
+    "authority": "Maharashtra Labour Welfare Board",
+    "official_url": "https://mlwb.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_sw_ncs_unorganised",
+    "authority": "Ministry of Labour and Employment",
+    "official_url": "https://www.ncs.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  }
+]

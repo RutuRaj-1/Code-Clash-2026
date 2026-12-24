@@ -1,0 +1,112 @@
+[
+  {
+    "group_id": "dg_sw_identity_age_mh",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Identity, Age & Maharashtra Residence Proof"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_aadhaar",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_age_proof",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_mh_domicile",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_sw_income_or_bpl",
+    "logic": "ANY",
+    "title": {
+      "translations": {
+        "en-IN": "BPL Card or Tehsildar Income Certificate"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_bpl_card",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_income_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_sw_bank_dbt",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Bank Account Passbook for DBT"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_bank_passbook",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_sw_conditional_disability",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Disability Certificate (If Applying Under Divyang Category)"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "rule_cond_divyang",
+      "operator": "EQ",
+      "fact_key": "vulnerability_category",
+      "value": "divyang",
+      "values": null,
+      "min_value": null,
+      "max_value": null,
+      "children": [],
+      "evidence_source_version_id": null,
+      "description": null
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_udid_card",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  }
+]

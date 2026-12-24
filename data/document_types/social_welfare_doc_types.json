@@ -1,0 +1,135 @@
+[
+  {
+    "doc_type_id": "doc_aadhaar",
+    "name": {
+      "translations": {
+        "en-IN": "Aadhaar Card",
+        "hi-IN": "आधार कार्ड",
+        "mr-IN": "आधार कार्ड"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "identity",
+    "issuing_service_id": "svc_uidai_aadhaar_update",
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_age_proof",
+    "name": {
+      "translations": {
+        "en-IN": "Age Proof (Birth Certificate / School Leaving / Voter ID)",
+        "hi-IN": "आयु प्रमाण पत्र",
+        "mr-IN": "वयाचा पुरावा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "identity",
+    "issuing_service_id": "svc_aaple_sarkar_domicile_cert",
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_mh_domicile",
+    "name": {
+      "translations": {
+        "en-IN": "Maharashtra Residence / Domicile Certificate",
+        "hi-IN": "महाराष्ट्र अधिवास प्रमाणपत्र",
+        "mr-IN": "महाराष्ट्र अधिवास दाखला"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "residence",
+    "issuing_service_id": "svc_aaple_sarkar_domicile_cert",
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_income_cert",
+    "name": {
+      "translations": {
+        "en-IN": "Tehsildar Income Certificate",
+        "hi-IN": "तहसीलदार आय प्रमाणपत्र",
+        "mr-IN": "तहसीलदार उत्पन्नाचा दाखला"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "income",
+    "issuing_service_id": "svc_aaple_sarkar_income_cert",
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_bpl_card",
+    "name": {
+      "translations": {
+        "en-IN": "BPL Ration Card",
+        "hi-IN": "बीपीएल राशन कार्ड",
+        "mr-IN": "दारिद्र्यरेषेखालील (BPL) रेशन कार्ड"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "income",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_bank_passbook",
+    "name": {
+      "translations": {
+        "en-IN": "Bank Passbook (Aadhaar-Seeded for DBT)",
+        "hi-IN": "बैंक पासबुक",
+        "mr-IN": "बँक पासबुक"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "bank",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_udid_card",
+    "name": {
+      "translations": {
+        "en-IN": "UDID Card / Civil Surgeon Disability Certificate",
+        "hi-IN": "यूडीआईडी / दिव्यांगता प्रमाणपत्र",
+        "mr-IN": "UDID कार्ड / दिव्यांगत्व प्रमाणपत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "medical",
+    "issuing_service_id": "svc_udid_disability_card",
+    "generated_during_application": false,
+    "is_synthetic": false
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "service_id": "svc_aaple_sarkar_income_cert",
+    "canonical_slug": "aaple-sarkar-income-certificate",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Income Certificate (Aaple Sarkar)",
+        "hi-IN": "आय प्रमाणपत्र (आपले सरकार)",
+        "mr-IN": "उत्पन्नाचा दाखला (आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official annual family income certificate issued by Tehsildar / Revenue Department."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Government of Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_aaple_sarkar_income_cert_v1",
+    "source_version_ids": [
+      "sv_svc_aaple_sarkar_income_cert_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_aaple_sarkar_domicile_cert",
+    "canonical_slug": "aaple-sarkar-age-nationality-domicile",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Age, Nationality and Domicile Certificate (Aaple Sarkar)",
+        "hi-IN": "आयु, राष्ट्रीयता एवं अधिवास प्रमाणपत्र",
+        "mr-IN": "वय, राष्ट्रीयत्व व अधिवास (डोमिसाईल) दाखला"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official proof of age and Maharashtra residence/domicile for state welfare schemes."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Government of Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_aaple_sarkar_domicile_cert_v1",
+    "source_version_ids": [
+      "sv_svc_aaple_sarkar_domicile_cert_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_udid_disability_card",
+    "canonical_slug": "udid-disability-certificate-swavlamban",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "UDID Card & Disability Certificate (Swavlamban)",
+        "hi-IN": "यूडीआईडी कार्ड एवं दिव्यांगता प्रमाणपत्र",
+        "mr-IN": "UDID कार्ड व दिव्यांगत्व प्रमाणपत्र (स्वावलंबन)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Medical assessment and digital UDID card issuance for persons with benchmark disabilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "DEPwD / State Medical Board",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.swavlambancard.gov.in/",
+    "active_version_id": "svc_udid_disability_card_v1",
+    "source_version_ids": [
+      "sv_svc_udid_disability_card_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_uidai_aadhaar_update",
+    "canonical_slug": "uidai-aadhaar-demographic-update",
+    "service_category": "correction",
+    "name": {
+      "translations": {
+        "en-IN": "Aadhaar Demographic / Address Update (UIDAI)",
+        "hi-IN": "आधार जनसांख्यिकीय / पता अद्यतन",
+        "mr-IN": "आधार पत्ता / माहिती अद्ययावत (UIDAI)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Update address, date of birth, or mobile linkage on Aadhaar for DBT verification."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Unique Identification Authority of India (UIDAI)",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 50.0,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 5,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://myaadhaar.uidai.gov.in/",
+    "active_version_id": "svc_uidai_aadhaar_update_v1",
+    "source_version_ids": [
+      "sv_svc_uidai_aadhaar_update_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  }
+]
