@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "JANSETU AI 2.0",
+    "tagline": "From Voice to Entitlements",
+    "offlineBanner": "You appear to be offline. Saved session progress stays on your device until connection returns.",
+    "unreviewedLocaleNotice": "This regional interface uses machine-assisted translation and is awaiting native-speaker review.",
+    "changeLanguage": "Language",
+    "disclaimer": "Informational civic guidance only. Official decisions rest solely with government authorities."
+  },
+  "nav": {
+    "need": "Need Intake",
+    "schemes": "Schemes",
+    "services": "Services",
+    "eligibility": "Eligibility",
+    "documents": "Documents",
+    "apply": "Plan",
+    "followUp": "Follow-up"
+  },
+  "languageModal": {
+    "title": "Choose your preferred language",
+    "subtitle": "You can switch languages anytime without losing your progress.",
+    "machineAssistedTag": "Machine-assisted (unreviewed)",
+    "close": "Close"
+  },
+  "session": {
+    "consentPrompt": "I understand JANSETU AI provides informational guidance and stores my session progress temporarily.",
+    "startSession": "Accept & Start Session",
+    "activeSession": "Session active",
+    "deleteSession": "Delete Session",
+    "sessionDeleted": "Your session and saved progress have been permanently deleted.",
+    "consentRequired": "Please accept the informational notice to start a session."
+  },
+  "needIntake": {
+    "heading": "What help or government service do you need today?",
+    "subheading": "Speak or type your situation in your own words. No scheme name required.",
+    "placeholder": "Example: I need a senior citizen pension or an income certificate in Maharashtra...",
+    "send": "Send",
+    "micLabel": "Voice Dictation (coming in Speech integration)",
+    "voiceConversationLabel": "Two-Way Voice Mode (coming in Speech integration)",
+    "speechPendingNotice": "Your message was saved to your session. Automated AI matching and voice synthesis will activate in the next integration step."
+  },
+  "discovery": {
+    "schemesTitle": "Public Scheme Directory",
+    "schemesSubtitle": "Only human-reviewed, published schemes appear here. Draft records remain hidden.",
+    "servicesTitle": "Government Services Directory",
+    "servicesSubtitle": "Independent discovery of citizen certificates, identity, and portal services.",
+    "searchPlaceholder": "Search by keyword, department, or category...",
+    "allSectors": "All 7 Sectors",
+    "allCategories": "All Categories",
+    "loading": "Loading published records...",
+    "emptySchemes": "No published schemes match right now. Curated records remain in DRAFT until human review completes.",
+    "emptyServices": "No published services match right now. Curated services remain in DRAFT until human review completes.",
+    "retry": "Retry"
+  },
+  "stages": {
+    "eligibilityTitle": "Adaptive Eligibility Screening",
+    "eligibilityDesc": "Deterministic tri-state eligibility screening will evaluate your confirmed facts once published workflows are active.",
+    "documentsTitle": "Document Readiness & Prerequisites",
+    "documentsDesc": "Conditional document checklists and prerequisite service graphs will appear here.",
+    "applyTitle": "Personalized Application Plan",
+    "applyDesc": "Step-by-step official portal guidance and new-tab handoff will appear here.",
+    "followUpTitle": "Readiness Review & Follow-Up",
+    "followUpDesc": "Pre-submission review and self-reported application tracking will appear here."
+  }
+}

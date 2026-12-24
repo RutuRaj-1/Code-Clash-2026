@@ -10,8 +10,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "i18next": "^27.2.16",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-i18next": "^18.0.4",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.14",
