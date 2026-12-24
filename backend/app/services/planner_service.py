@@ -131,6 +131,10 @@ class ApplicationPlannerService:
             )
         if elig_verdict == TriStateVerdict.FAIL:
             blockers.append("Preliminary eligibility screening indicates unmet criteria.")
+        elif elig_verdict == TriStateVerdict.UNKNOWN:
+            blockers.append(
+                "Preliminary eligibility screening has unresolved criteria (UNKNOWN). Complete eligibility screening before submission."
+            )
         if missing_docs_count > 0:
             blockers.append(
                 f"{missing_docs_count} mandatory or unverified document(s) remain unresolved."
