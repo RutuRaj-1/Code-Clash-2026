@@ -1,0 +1,22 @@
+{
+  "sector": "finance_banking",
+  "generated_at": "2026-12-24T07:00:00+00:00",
+  "sector_counts": {
+    "schemes": 50,
+    "services": 4,
+    "sources": 54,
+    "source_versions": 54
+  },
+  "total_catalogue_counts": {
+    "schemes": 150,
+    "services": 12,
+    "sources": 162,
+    "source_versions": 162,
+    "document_types": 18,
+    "document_groups": 10,
+    "prerequisite_edges": 15
+  },
+  "workflow_bundles": 2,
+  "lifecycle_status": "DRAFT",
+  "source_verification_status": "PENDING_HUMAN_REVIEW"
+}

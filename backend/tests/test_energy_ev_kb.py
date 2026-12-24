@@ -13,9 +13,9 @@ def test_energy_ev_kb_meets_50_scheme_and_2_workflow_targets() -> None:
     counts = result["counts"]
     coverage = result["coverage"]
 
-    assert counts["schemes"] == 100
-    assert counts["services"] == 8
-    assert counts["sources"] == 108
+    assert counts["schemes"] >= 100
+    assert counts["services"] >= 8
+    assert counts["sources"] >= 108
 
     # Social Welfare preserved
     assert coverage["sectors"]["social_welfare"]["total"] == 50

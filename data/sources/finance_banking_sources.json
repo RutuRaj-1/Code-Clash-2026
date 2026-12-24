@@ -1,0 +1,434 @@
+[
+  {
+    "source_id": "src_svc_udyam_registration",
+    "authority": "Ministry of Micro, Small and Medium Enterprises",
+    "official_url": "https://udyamregistration.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_pan_card_nsdl_uti",
+    "authority": "Income Tax Department / Protean / UTIITSL",
+    "official_url": "https://www.incometax.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_jansamarth_credit_portal",
+    "authority": "Department of Financial Services, Ministry of Finance",
+    "official_url": "https://www.jansamarth.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_ckyc_bank_ekyc",
+    "authority": "Department of Financial Services / Participating Banks",
+    "official_url": "https://pmjdy.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pm_jan_dhan",
+    "authority": "Department of Financial Services (DFS)",
+    "official_url": "https://pmjdy.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_ippb_doorstep",
+    "authority": "Department of Posts / IPPB",
+    "official_url": "https://www.ippbonline.com/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_sukanya_samriddhi",
+    "authority": "Department of Economic Affairs / Post Office & Banks",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mahila_samman_savings",
+    "authority": "Department of Economic Affairs / Post Office & Banks",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_senior_citizens_savings",
+    "authority": "Department of Economic Affairs / NSI",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_ppf",
+    "authority": "National Savings Institute (Ministry of Finance)",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_kisan_vikas_patra",
+    "authority": "National Savings Institute / India Post",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_nsc",
+    "authority": "National Savings Institute / India Post",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_rbi_retail_direct",
+    "authority": "Reserve Bank of India (RBI)",
+    "official_url": "https://rbiretaildirect.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_post_office_mis",
+    "authority": "Department of Posts / NSI",
+    "official_url": "https://www.nsiindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pm_mudra",
+    "authority": "Micro Units Development & Refinance Agency (MUDRA)",
+    "official_url": "https://www.mudra.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_stand_up_india",
+    "authority": "Department of Financial Services / SIDBI",
+    "official_url": "https://www.standupmitra.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pmegp",
+    "authority": "Khadi and Village Industries Commission (KVIC)",
+    "official_url": "https://www.kviconline.gov.in/pmegpeportal/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_jansamarth_portal",
+    "authority": "Ministry of Finance (DFS)",
+    "official_url": "https://www.jansamarth.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_cgtmse",
+    "authority": "Ministry of MSME / SIDBI",
+    "official_url": "https://www.cgtmse.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_cgfmu",
+    "authority": "NCGTC (Ministry of Finance)",
+    "official_url": "https://www.ncgtc.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_kisan_credit_card",
+    "authority": "Ministry of Agriculture / NABARD / Banks",
+    "official_url": "https://www.nabard.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pmfme",
+    "authority": "Ministry of Food Processing Industries (MoFPI)",
+    "official_url": "https://pmfme.mofpi.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_agri_infra_fund",
+    "authority": "Ministry of Agriculture & Farmers Welfare",
+    "official_url": "https://agriinfra.dac.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_day_nulm_sep",
+    "authority": "Ministry of Housing and Urban Affairs",
+    "official_url": "https://nulm.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_day_nrlm_shg_credit",
+    "authority": "Ministry of Rural Development / MSRLM (Umed)",
+    "official_url": "https://aajeevika.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_cmegp",
+    "authority": "Directorate of Industries, Government of Maharashtra",
+    "official_url": "https://cmegp.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_annasaheb_patil",
+    "authority": "Annasaheb Patil Arthik Magas Vikas Mahamandal, Maharashtra",
+    "official_url": "https://udyog.mahaswayam.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_maulana_azad_loan",
+    "authority": "Maulana Azad Minorities Financial Development Corp., Maharashtra",
+    "official_url": "https://mamfdc.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_udyam_registration",
+    "authority": "Ministry of Micro, Small and Medium Enterprises",
+    "official_url": "https://udyamregistration.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_treds_msme",
+    "authority": "Reserve Bank of India / Ministry of MSME",
+    "official_url": "https://www.rbi.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_sri_fund",
+    "authority": "Ministry of MSME / NSIC Venture Capital Fund",
+    "official_url": "https://msme.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mse_cdp",
+    "authority": "Ministry of MSME",
+    "official_url": "https://cluster.dcmsme.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_msme_zed",
+    "authority": "Ministry of MSME",
+    "official_url": "https://zed.msme.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_ramp_msme",
+    "authority": "Ministry of MSME",
+    "official_url": "https://ramp.msme.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_sidbi_smile",
+    "authority": "Small Industries Development Bank of India (SIDBI)",
+    "official_url": "https://www.sidbi.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_startup_india_seed",
+    "authority": "DPIIT, Ministry of Commerce and Industry",
+    "official_url": "https://seedfund.startupindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_cgs_startups",
+    "authority": "DPIIT / NCGTC",
+    "official_url": "https://www.ncgtc.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_psi_incentives",
+    "authority": "Directorate of Industries, Maharashtra",
+    "official_url": "https://di.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_msins_startup",
+    "authority": "Maharashtra State Innovation Society (MSInS)",
+    "official_url": "https://msins.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_mh_sant_rohidas_loan",
+    "authority": "LIDCOM, Government of Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pmjjby",
+    "authority": "Department of Financial Services (DFS)",
+    "official_url": "https://jansuraksha.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pmsby",
+    "authority": "Department of Financial Services (DFS)",
+    "official_url": "https://jansuraksha.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_dicgc_deposit_ins",
+    "authority": "Deposit Insurance and Credit Guarantee Corporation (RBI)",
+    "official_url": "https://www.dicgc.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_ecgc_export_credit",
+    "authority": "ECGC Ltd. (Ministry of Commerce and Industry)",
+    "official_url": "https://www.ecgc.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_postal_life_ins",
+    "authority": "Department of Posts",
+    "official_url": "https://pli.indiapost.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_rural_postal_life_ins",
+    "authority": "Department of Posts",
+    "official_url": "https://pli.indiapost.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_pmfby_crop_ins",
+    "authority": "Ministry of Agriculture & Farmers Welfare",
+    "official_url": "https://pmfby.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_bima_vistaar",
+    "authority": "Insurance Regulatory and Development Authority of India (IRDAI)",
+    "official_url": "https://irdai.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_nps_all_citizen",
+    "authority": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "official_url": "https://www.npstrust.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_nps_vatsalya",
+    "authority": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "official_url": "https://www.npstrust.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_nps_swavalamban_lite",
+    "authority": "PFRDA / NPS Trust",
+    "official_url": "https://www.npstrust.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_epfo_pf_edli",
+    "authority": "Employees' Provident Fund Organisation (EPFO)",
+    "official_url": "https://www.epfindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_epfo_eps_95",
+    "authority": "Employees' Provident Fund Organisation (EPFO)",
+    "official_url": "https://www.epfindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_fb_rbi_floating_bonds",
+    "authority": "Reserve Bank of India (RBI)",
+    "official_url": "https://www.rbi.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  }
+]

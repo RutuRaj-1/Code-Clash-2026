@@ -1,0 +1,3679 @@
+[
+  {
+    "scheme_id": "sch_fb_pm_jan_dhan",
+    "canonical_slug": "pradhan-mantri-jan-dhan-yojana",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+        "hi-IN": "प्रधानमंत्री जन धन योजना",
+        "mr-IN": "प्रधानमंत्री जन धन योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Zero-balance BSBDA bank account, RuPay debit card with INR 2 lakh accidental cover (90-day usage), and conditional overdraft up to INR 10,000. Informational only; no PINs/OTPs collected."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Zero-balance BSBDA bank account, RuPay debit card with INR 2 lakh accidental cover (90-day usage), and conditional overdraft up to INR 10,000. Informational only; no PINs/OTPs collected."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any unbanked Indian citizen aged 10+ (minors with guardian); overdraft (18-65 yrs) subject to bank review."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": "rule_pm_jan_dhan_elig",
+    "document_group_ids": [
+      "dg_fb_pmjdy_kyc"
+    ],
+    "application_channels": [
+      "bank",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://pmjdy.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [
+      {
+        "step_number": 1,
+        "step_id": "step_pmjdy_1_kyc",
+        "title": {
+          "translations": {
+            "en-IN": "Prepare Any Officially Valid Document (or Simplified KYC)"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Carry Aadhaar, PAN, Voter ID, or opt for Simplified KYC Small Account at the bank/BC. Never share PINs or OTPs externally."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "bank",
+        "portal_url": "https://pmjdy.gov.in/",
+        "required_doc_group_ids": [
+          "dg_fb_pmjdy_kyc"
+        ]
+      },
+      {
+        "step_number": 2,
+        "step_id": "step_pmjdy_2_branch",
+        "title": {
+          "translations": {
+            "en-IN": "Visit Bank Branch or Bank Mitra (CSC) to Open BSBDA Account"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Complete in-person/biometric e-KYC to open zero-balance PMJDY account and request RuPay Debit Card."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "bank",
+        "portal_url": "https://pmjdy.gov.in/",
+        "required_doc_group_ids": [
+          "dg_fb_pmjdy_kyc"
+        ]
+      }
+    ],
+    "active_version_id": "sch_fb_pm_jan_dhan_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pm_jan_dhan_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_ippb_doorstep",
+    "canonical_slug": "india-post-payments-bank-doorstep-banking",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "India Post Payments Bank (IPPB) Doorstep & Digital Banking",
+        "hi-IN": "इंडिया पोस्ट पेमेंट्स बैंक डोरस्टेप बैंकिंग",
+        "mr-IN": "इंडिया पोस्ट पेमेंट्स बँक घरपोच बँकिंग"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Aadhaar-enabled savings account, DBT receipt, and doorstep AePS banking via Gramin Dak Sevaks."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Aadhaar-enabled savings account, DBT receipt, and doorstep AePS banking via Gramin Dak Sevaks."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Indian residents aged 10+ with Aadhaar and mobile number."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "bank"
+    ],
+    "official_portal_url": "https://www.ippbonline.com/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_ippb_doorstep_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_ippb_doorstep_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_sukanya_samriddhi",
+    "canonical_slug": "sukanya-samriddhi-yojana-ssy",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Sukanya Samriddhi Yojana (SSY)",
+        "hi-IN": "सुकन्या समृद्धि योजना",
+        "mr-IN": "सुकन्या समृद्धी योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Government-backed small savings account for girl child with EEE tax status; interest rate notified quarterly."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "woman"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Government-backed small savings account for girl child with EEE tax status; interest rate notified quarterly."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Parents/legal guardians of a girl child below 10 years of age (max 2 girls per family)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "offline"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_sukanya_samriddhi_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_sukanya_samriddhi_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mahila_samman_savings",
+    "canonical_slug": "mahila-samman-savings-certificate",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Mahila Samman Savings Certificate (MSSC)",
+        "hi-IN": "महिला सम्मान बचत प्रमाणपत्र",
+        "mr-IN": "महिला सन्मान बचत प्रमाणपत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Fixed-tenure 2-year small savings deposit (up to INR 2 lakh) exclusively for women and girls."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "woman",
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Fixed-tenure 2-year small savings deposit (up to INR 2 lakh) exclusively for women and girls."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any woman or guardian on behalf of a minor girl child."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "offline"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mahila_samman_savings_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mahila_samman_savings_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_senior_citizens_savings",
+    "canonical_slug": "senior-citizens-savings-scheme-scss",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Senior Citizens Savings Scheme (SCSS)",
+        "hi-IN": "वरिष्ठ नागरिक बचत योजना (एससीएसएस)",
+        "mr-IN": "ज्येष्ठ नागरिक बचत योजना (SCSS)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Quarterly interest-paying government savings scheme (5-year tenure, up to INR 30 lakh deposit)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Quarterly interest-paying government savings scheme (5-year tenure, up to INR 30 lakh deposit)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Resident Indian citizens aged 60+ (or 55-60 on superannuation/VRS)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "offline"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_senior_citizens_savings_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_senior_citizens_savings_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_ppf",
+    "canonical_slug": "public-provident-fund-ppf",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Public Provident Fund (PPF)",
+        "hi-IN": "लोक भविष्य निधि (पीपीएफ)",
+        "mr-IN": "सार्वजनिक भविष्य निर्वाह निधी (PPF)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "15-year sovereign-backed long-term savings account with Section 80C tax benefit and tax-free interest."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "15-year sovereign-backed long-term savings account with Section 80C tax benefit and tax-free interest."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Resident Indian individuals (INR 500 to INR 1.50 lakh per financial year)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "offline"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_ppf_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_ppf_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_kisan_vikas_patra",
+    "canonical_slug": "kisan-vikas-patra-kvp",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Kisan Vikas Patra (KVP)",
+        "hi-IN": "किसान विकास पत्र",
+        "mr-IN": "किसान विकास पत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Government-backed fixed-maturity savings certificate with periodic interest rate notification."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "farmer"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Government-backed fixed-maturity savings certificate with periodic interest rate notification."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Adult Indian residents (single, joint, or guardian for minor); no upper investment cap."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "bank"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_kisan_vikas_patra_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_kisan_vikas_patra_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_nsc",
+    "canonical_slug": "national-savings-certificate-nsc",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "National Savings Certificate (NSC VIII Issue)",
+        "hi-IN": "राष्ट्रीय बचत प्रमाणपत्र (एनएससी)",
+        "mr-IN": "राष्ट्रीय बचत प्रमाणपत्र (NSC)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "5-year sovereign small-savings certificate eligible for Section 80C deduction."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "5-year sovereign small-savings certificate eligible for Section 80C deduction."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Resident Indian individuals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "bank"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_nsc_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_nsc_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_rbi_retail_direct",
+    "canonical_slug": "rbi-retail-direct-gilt-account",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "RBI Retail Direct Scheme (Gilt Account)",
+        "hi-IN": "आरबीआई रिटेल डायरेक्ट योजना",
+        "mr-IN": "आरबीआय रिटेल डायरेक्ट योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Fee-free online portal for retail investors to buy Government Securities, T-Bills, and SGBs directly."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Fee-free online portal for retail investors to buy Government Securities, T-Bills, and SGBs directly."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Retail individuals with a savings bank account, PAN, and valid KYC."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://rbiretaildirect.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_rbi_retail_direct_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_rbi_retail_direct_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_post_office_mis",
+    "canonical_slug": "post-office-monthly-income-scheme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Post Office Monthly Income Scheme (POMIS)",
+        "hi-IN": "डाकघर मासिक आय योजना",
+        "mr-IN": "पोस्ट ऑफिस मासिक उत्पन्न योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "5-year government savings deposit paying monthly interest (up to INR 9L single / INR 15L joint)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "5-year government savings deposit paying monthly interest (up to INR 9L single / INR 15L joint)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Resident Indian adults or guardians on behalf of minors."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline"
+    ],
+    "official_portal_url": "https://www.nsiindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_post_office_mis_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_post_office_mis_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pm_mudra",
+    "canonical_slug": "pradhan-mantri-mudra-yojana",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri MUDRA Yojana (PMMY: Shishu to Tarun Plus)",
+        "hi-IN": "प्रधानमंत्री मुद्रा योजना (शिशु, किशोर, तरुण, तरुण प्लस)",
+        "mr-IN": "प्रधानमंत्री मुद्रा योजना (शिशु ते तरुण प्लस)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Collateral-free micro-enterprise credit guidance: Shishu (<=50k), Kishore (50k-5L), Tarun (5L-10L), Tarun Plus (10L-20L). Bank sanction subject to lender underwriting; no loan guarantee."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Collateral-free micro-enterprise credit guidance: Shishu (<=50k), Kishore (50k-5L), Tarun (5L-10L), Tarun Plus (10L-20L). Bank sanction subject to lender underwriting; no loan guarantee."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Non-corporate, non-farm micro/small enterprises; Tarun Plus requires prior Tarun loan repayment."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": "rule_pm_mudra_elig",
+    "document_group_ids": [
+      "dg_fb_mudra_core",
+      "dg_fb_mudra_tarun_plus"
+    ],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.mudra.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [
+      {
+        "step_number": 1,
+        "step_id": "step_mudra_1_udyam",
+        "title": {
+          "translations": {
+            "en-IN": "Obtain Udyam Registration & Business Plan"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Register micro-enterprise on udyamregistration.gov.in and prepare project report / quotations."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "official_portal",
+        "portal_url": "https://udyamregistration.gov.in/",
+        "required_doc_group_ids": [
+          "dg_fb_mudra_core"
+        ]
+      },
+      {
+        "step_number": 2,
+        "step_id": "step_mudra_2_jansamarth",
+        "title": {
+          "translations": {
+            "en-IN": "Check Digital Eligibility on JanSamarth / Approach MLI Bank"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Apply via JanSamarth or nearest bank/NBFC branch. Approval depends solely on lender underwriting."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "official_portal",
+        "portal_url": "https://www.jansamarth.in/",
+        "required_doc_group_ids": [
+          "dg_fb_mudra_core",
+          "dg_fb_mudra_tarun_plus"
+        ]
+      }
+    ],
+    "active_version_id": "sch_fb_pm_mudra_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pm_mudra_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_stand_up_india",
+    "canonical_slug": "stand-up-india-scheme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Stand-Up India Scheme",
+        "hi-IN": "स्टैंड-अप इंडिया योजना",
+        "mr-IN": "स्टँड-अप इंडिया योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Bank loans between INR 10 lakh and INR 1 crore for setting up greenfield enterprises."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "woman",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Bank loans between INR 10 lakh and INR 1 crore for setting up greenfield enterprises."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "SC, ST, or Woman entrepreneurs aged 18+ setting up a greenfield manufacturing/services/trading/agri-allied enterprise."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.standupmitra.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_stand_up_india_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_stand_up_india_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pmegp",
+    "canonical_slug": "prime-ministers-employment-generation-programme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Prime Minister's Employment Generation Programme (PMEGP)",
+        "hi-IN": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (पीएमईजीपी)",
+        "mr-IN": "प्रधानमंत्री रोजगार निर्मिती कार्यक्रम (PMEGP)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "15%–35% margin money subsidy on bank-financed micro-enterprise projects up to INR 50L (mfg) / INR 20L (service)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "15%–35% margin money subsidy on bank-financed micro-enterprise projects up to INR 50L (mfg) / INR 20L (service)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Individuals aged 18+ (8th pass for >10L mfg / >5L service) starting new non-farm micro-enterprises."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.kviconline.gov.in/pmegpeportal/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_pmegp_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pmegp_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_jansamarth_portal",
+    "canonical_slug": "jansamarth-national-credit-portal",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "JanSamarth National Portal for Credit-Linked Government Schemes",
+        "hi-IN": "जनसमर्थ राष्ट्रीय ऋण-लिंक्ड योजना पोर्टल",
+        "mr-IN": "जनसमर्थ राष्ट्रीय कर्ज योजना पोर्टल"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Single digital gateway linking citizens to 12+ central credit-linked subsidy schemes across education, agri, and business."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "student",
+      "farmer",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Single digital gateway linking citizens to 12+ central credit-linked subsidy schemes across education, agri, and business."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Eligibility varies by selected scheme; digital eligibility check and lender matching provided on portal."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.jansamarth.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_jansamarth_portal_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_jansamarth_portal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_cgtmse",
+    "canonical_slug": "cgtmse-credit-guarantee-fund-msme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+        "hi-IN": "सूक्ष्म एवं लघु उद्यम ऋण गारंटी निधि (सीजीटीएमएसई)",
+        "mr-IN": "सूक्ष्म व लघु उद्योग कर्ज हमी निधी (CGTMSE)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Collateral-free credit guarantee cover up to INR 5 crore for MSE loans extended by Member Lending Institutions."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Collateral-free credit guarantee cover up to INR 5 crore for MSE loans extended by Member Lending Institutions."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "New and existing Micro and Small Enterprises with valid Udyam Registration."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank"
+    ],
+    "official_portal_url": "https://www.cgtmse.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_cgtmse_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_cgtmse_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_cgfmu",
+    "canonical_slug": "cgfmu-credit-guarantee-fund-micro-units",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Credit Guarantee Fund for Micro Units (CGFMU)",
+        "hi-IN": "सूक्ष्म इकाइयों के लिए ऋण गारंटी निधि (सीजीएफएमयू)",
+        "mr-IN": "सूक्ष्म उद्योगांसाठी कर्ज हमी निधी (CGFMU)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Portfolio credit guarantee backing collateral-free MUDRA loans up to INR 20 lakh and SHG loans."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Portfolio credit guarantee backing collateral-free MUDRA loans up to INR 20 lakh and SHG loans."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Eligible micro-units financed by participating Member Lending Institutions."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank"
+    ],
+    "official_portal_url": "https://www.ncgtc.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_cgfmu_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_cgfmu_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_kisan_credit_card",
+    "canonical_slug": "kisan-credit-card-modified-interest-subvention",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Kisan Credit Card (KCC) & Modified Interest Subvention Scheme",
+        "hi-IN": "किसान क्रेडिट कार्ड (केसीसी) एवं ब्याज छूट योजना",
+        "mr-IN": "किसान क्रेडिट कार्ड (KCC) व व्याज सवलत योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Short-term crop/working capital credit with 1.5% interest subvention + 3% prompt repayment incentive (effective 4% p.a. up to INR 3L)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "farmer"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Short-term crop/working capital credit with 1.5% interest subvention + 3% prompt repayment incentive (effective 4% p.a. up to INR 3L)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Farmers, tenant farmers, sharecroppers, dairy/poultry/fisheries farmers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.nabard.org/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_kisan_credit_card_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_kisan_credit_card_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pmfme",
+    "canonical_slug": "pmfme-micro-food-processing-subsidy",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "PM Formalisation of Micro Food Processing Enterprises (PMFME)",
+        "hi-IN": "पीएम सूक्ष्म खाद्य प्रसंस्करण उद्यम औपचारिकीकरण योजना",
+        "mr-IN": "पीएम सूक्ष्म अन्न प्रक्रिया उद्योग योजना (PMFME)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "35% credit-linked capital subsidy up to INR 10 lakh per unit for micro food processing enterprises."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business",
+      "shg_collective",
+      "farmer"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": 1000000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "35% credit-linked capital subsidy up to INR 10 lakh per unit for micro food processing enterprises."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Existing or new micro food processing units, FPOs, SHGs, and cooperatives."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://pmfme.mofpi.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_pmfme_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pmfme_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_agri_infra_fund",
+    "canonical_slug": "agriculture-infrastructure-fund-aif",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Agriculture Infrastructure Fund (AIF)",
+        "hi-IN": "कृषि अवसंरचना कोष (एआईएफ)",
+        "mr-IN": "कृषी पायाभूत सुविधा निधी (AIF)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "3% per annum interest subvention on term loans up to INR 2 crore for post-harvest agri infrastructure (max 7 years) + CGTMSE cover."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "farmer",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "3% per annum interest subvention on term loans up to INR 2 crore for post-harvest agri infrastructure (max 7 years) + CGTMSE cover."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Farmers, FPOs, PACS, agri-entrepreneurs, and startups."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://agriinfra.dac.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_agri_infra_fund_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_agri_infra_fund_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_day_nulm_sep",
+    "canonical_slug": "day-nulm-self-employment-programme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "DAY-NULM Self-Employment Programme (SEP) Interest Subsidy",
+        "hi-IN": "दीनदयाल अंत्योदय योजना - एनयूएलएम स्वरोजगार कार्यक्रम",
+        "mr-IN": "दीनदयाळ अंत्योदय योजना (NULM) स्वयंरोजगार व्याज अनुदान"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Interest subvention reducing effective interest to 7% on bank loans up to INR 2 lakh (individual) / INR 10 lakh (group)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "shg_collective"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Interest subvention reducing effective interest to 7% on bank loans up to INR 2 lakh (individual) / INR 10 lakh (group)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Urban poor individuals and SHGs identified by Urban Local Bodies."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "bank"
+    ],
+    "official_portal_url": "https://nulm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_day_nulm_sep_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_day_nulm_sep_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_day_nrlm_shg_credit",
+    "canonical_slug": "day-nrlm-shg-bank-linkage-interest-subvention",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "DAY-NRLM Women SHG Bank Linkage & Interest Subvention",
+        "hi-IN": "दीनदयाल अंत्योदय योजना - एनआरएलएम महिला एसएचजी ऋण",
+        "mr-IN": "उमेद (DAY-NRLM) महिला बचत गट बँक कर्ज व व्याज सवलत"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Interest subvention to 7% (4% on prompt repayment in select categories) on collateral-free SHG bank loans."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "shg_collective",
+      "woman"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Interest subvention to 7% (4% on prompt repayment in select categories) on collateral-free SHG bank loans."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Rural women Self-Help Groups (SHGs) registered under NRLM / MSRLM."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "offline"
+    ],
+    "official_portal_url": "https://aajeevika.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_day_nrlm_shg_credit_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_day_nrlm_shg_credit_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_cmegp",
+    "canonical_slug": "maharashtra-cmegp-employment-generation",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Chief Minister's Employment Generation Programme (CMEGP)",
+        "hi-IN": "महाराष्ट्र मुख्यमंत्री रोजगार सृजन कार्यक्रम (सीएमईजीपी)",
+        "mr-IN": "मुख्यमंत्री रोजगार निर्मिती कार्यक्रम (CMEGP महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "15%–35% state margin money subsidy on bank loans up to INR 50 lakh (manufacturing) / INR 20 lakh (service)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "15%–35% state margin money subsidy on bank loans up to INR 50 lakh (manufacturing) / INR 20 lakh (service)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra domicile residents aged 18-45 (50 for special categories) starting new MSMEs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://cmegp.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_cmegp_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_cmegp_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_annasaheb_patil",
+    "canonical_slug": "annasaheb-patil-arthik-magas-vikas-loan",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Annasaheb Patil Arthik Magas Vikas Mahamandal Interest Subvention",
+        "hi-IN": "अण्णासाहेब पाटिल आर्थिक पिछड़ा विकास महामंडल ब्याज सहायता",
+        "mr-IN": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ व्याज परतावा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Interest reimbursement (up to 12% p.a. capped at INR 3L–4.5L) on bank business loans for economically weaker youth."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Interest reimbursement (up to 12% p.a. capped at INR 3L–4.5L) on bank business loans for economically weaker youth."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra domicile youth aged 18-50 (55 for women) with family income <= INR 8 lakh."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://udyog.mahaswayam.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_annasaheb_patil_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_annasaheb_patil_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_maulana_azad_loan",
+    "canonical_slug": "maulana-azad-minorities-financial-development-loan",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Maulana Azad Minorities Financial Development Corp. Loan Scheme",
+        "hi-IN": "मौलाना आज़ाद अल्पसंख्यक आर्थिक विकास महामंडल ऋण",
+        "mr-IN": "मौलाना आझाद अल्पसंख्याक आर्थिक विकास महामंडळ कर्ज"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Concessional term loans and micro-finance for self-employment and small businesses."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Concessional term loans and micro-finance for self-employment and small businesses."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra resident belonging to notified minority communities within prescribed family income limits."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://mamfdc.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_maulana_azad_loan_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_maulana_azad_loan_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_udyam_registration",
+    "canonical_slug": "udyam-registration-msme-portal",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Udyam Registration (Official MSME Recognition)",
+        "hi-IN": "उद्यम पंजीकरण (एमएसएमई पोर्टल)",
+        "mr-IN": "उद्यम नोंदणी (MSME प्रमाणपत्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free, paperless lifetime MSME Udyam Registration Certificate required for priority-sector credit and subsidies."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free, paperless lifetime MSME Udyam Registration Certificate required for priority-sector credit and subsidies."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Micro, Small, and Medium Enterprises in India with valid Aadhaar and PAN."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://udyamregistration.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_udyam_registration_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_udyam_registration_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_treds_msme",
+    "canonical_slug": "treds-trade-receivables-discounting-system",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "TReDS (Trade Receivables Discounting System for MSMEs)",
+        "hi-IN": "ट्रेड्स (एमएसएमई व्यापार प्राप्य बट्टा प्रणाली)",
+        "mr-IN": "TReDS (लघु उद्योग देयके सवलत प्रणाली)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Electronic bill discounting platform enabling MSMEs to unlock working capital against corporate/PSU invoices."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Electronic bill discounting platform enabling MSMEs to unlock working capital against corporate/PSU invoices."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Udyam-registered MSME sellers supplying to registered corporate, PSU, or government buyers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.rbi.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_treds_msme_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_treds_msme_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_sri_fund",
+    "canonical_slug": "self-reliant-india-sri-fund-msme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Self Reliant India (SRI) Fund for MSME Growth Equity",
+        "hi-IN": "आत्मनिर्भर भारत (एसआरआई) फंड",
+        "mr-IN": "आत्मनिर्भर भारत (SRI) निधी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Growth equity / quasi-equity capital infusion into viable MSMEs via SEBI-registered daughter funds."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Growth equity / quasi-equity capital infusion into viable MSMEs via SEBI-registered daughter funds."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Udyam-registered growth-oriented MSMEs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "official_portal"
+    ],
+    "official_portal_url": "https://msme.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_sri_fund_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_sri_fund_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mse_cdp",
+    "canonical_slug": "mse-cluster-development-programme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Micro and Small Enterprises Cluster Development Programme (MSE-CDP)",
+        "hi-IN": "सूक्ष्म एवं लघु उद्यम क्लस्टर विकास कार्यक्रम",
+        "mr-IN": "सूक्ष्म व लघु उद्योग समूह विकास कार्यक्रम (MSE-CDP)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "60%–80% central grant for Common Facility Centres (CFCs) and industrial infrastructure upgradation."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "60%–80% central grant for Common Facility Centres (CFCs) and industrial infrastructure upgradation."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Special Purpose Vehicles (SPVs) of MSE clusters and state industrial agencies."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://cluster.dcmsme.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mse_cdp_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mse_cdp_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_msme_zed",
+    "canonical_slug": "msme-sustainable-zed-certification",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "MSME Sustainable (ZED) Certification Financial Assistance",
+        "hi-IN": "एमएसएमई सतत (जेडईडी) प्रमाणन योजना",
+        "mr-IN": "MSME शाश्वत (ZED) प्रमाणपत्र अनुदान योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "50%–80% certification cost subsidy plus handholding financial support for Zero Defect Zero Effect manufacturing."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "50%–80% certification cost subsidy plus handholding financial support for Zero Defect Zero Effect manufacturing."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Udyam-registered manufacturing MSMEs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://zed.msme.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_msme_zed_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_msme_zed_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_ramp_msme",
+    "canonical_slug": "raising-and-accelerating-msme-performance-ramp",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Raising and Accelerating MSME Performance (RAMP)",
+        "hi-IN": "रैम्प (एमएसएमई प्रदर्शन में सुधार एवं त्वरण)",
+        "mr-IN": "RAMP (MSME कार्यक्षमता वृद्धी योजना)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "State-led MSME technology upgradation, greening, delayed-payment resolution, and market access grants."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "State-led MSME technology upgradation, greening, delayed-payment resolution, and market access grants."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Registered MSMEs participating through state RAMP programmes (Maharashtra Industries Dept)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://ramp.msme.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_ramp_msme_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_ramp_msme_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_sidbi_smile",
+    "canonical_slug": "sidbi-smile-soft-loan-msme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "SIDBI Make in India Soft Loan Fund for Micro Enterprises (SMILE)",
+        "hi-IN": "सिडबी स्माइल सॉफ्ट लोन योजना",
+        "mr-IN": "SIDBI स्माईल सॉफ्ट लोन योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Quasi-equity and soft-term loans for new MSMEs in Make in India priority sectors."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Quasi-equity and soft-term loans for new MSMEs in Make in India priority sectors."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "New manufacturing/services MSMEs meeting SIDBI project viability norms."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.sidbi.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_sidbi_smile_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_sidbi_smile_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_startup_india_seed",
+    "canonical_slug": "startup-india-seed-fund-scheme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Startup India Seed Fund Scheme (SISFS)",
+        "hi-IN": "स्टार्टअप इंडिया सीड फंड योजना",
+        "mr-IN": "स्टार्टअप इंडिया सीड फंड योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Up to INR 20 lakh grant for PoC/prototype and up to INR 50 lakh convertible debt/debenture via incubators."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Up to INR 20 lakh grant for PoC/prototype and up to INR 50 lakh convertible debt/debenture via incubators."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "DPIIT-recognised startups incorporated not more than 2 years ago."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://seedfund.startupindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_startup_india_seed_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_startup_india_seed_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_cgs_startups",
+    "canonical_slug": "credit-guarantee-scheme-for-startups-cgss",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Credit Guarantee Scheme for Startups (CGSS)",
+        "hi-IN": "स्टार्टअप्स के लिए ऋण गारंटी योजना (सीजीएसएस)",
+        "mr-IN": "स्टार्टअप्ससाठी कर्ज हमी योजना (CGSS)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Collateral-free credit guarantee up to INR 10 crore per borrower for DPIIT-recognised startups."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Collateral-free credit guarantee up to INR 10 crore per borrower for DPIIT-recognised startups."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "DPIIT-recognised startups obtaining loans from scheduled commercial banks/NBFCs/AIFs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank"
+    ],
+    "official_portal_url": "https://www.ncgtc.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_cgs_startups_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_cgs_startups_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_psi_incentives",
+    "canonical_slug": "maharashtra-package-scheme-of-incentives-psi",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Package Scheme of Incentives (PSI) for Industries & MSMEs",
+        "hi-IN": "महाराष्ट्र औद्योगिक प्रोत्साहन पैकेज योजना (पीएसआई)",
+        "mr-IN": "महाराष्ट्र सामूहिक प्रोत्साहन योजना (PSI)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "SGST industrial promotion subsidy, electricity duty exemption, stamp duty waiver, and interest subsidy by taluka zone."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "SGST industrial promotion subsidy, electricity duty exemption, stamp duty waiver, and interest subsidy by taluka zone."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Eligible new/expanding manufacturing MSMEs and large industries in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://di.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_psi_incentives_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_psi_incentives_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_msins_startup",
+    "canonical_slug": "maharashtra-msins-startup-assistance",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra State Innovation Society (MSInS) Startup Assistance",
+        "hi-IN": "महाराष्ट्र राज्य नवाचार सोसाइटी स्टार्टअप सहायता",
+        "mr-IN": "महाराष्ट्र राज्य नाविन्यता सोसायटी (MSInS) स्टार्टअप सहाय्य"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Patent reimbursement, quality-testing grant, and Maharashtra Startup Week work-order opportunities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Patent reimbursement, quality-testing grant, and Maharashtra Startup Week work-order opportunities."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Startups registered in Maharashtra with DPIIT recognition."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://msins.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_msins_startup_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_msins_startup_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_mh_sant_rohidas_loan",
+    "canonical_slug": "maharashtra-sant-rohidas-charmakar-development-loan",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Sant Rohidas Leather & Charmakar Development Corp. Loan",
+        "hi-IN": "संत रोहिदास चर्मोद्योग विकास महामंडल ऋण योजना",
+        "mr-IN": "संत रोहिदास चर्मोद्योग व चर्मकार विकास महामंडळ कर्ज"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Margin money and subsidised term loans for leather artisans and Charmakar entrepreneurs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "artisan",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "credit",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Margin money and subsidised term loans for leather artisans and Charmakar entrepreneurs."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra domicile applicants from Charmakar community aged 18-50."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "bank"
+    ],
+    "official_portal_url": "https://sjsa.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_mh_sant_rohidas_loan_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_mh_sant_rohidas_loan_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pmjjby",
+    "canonical_slug": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+        "hi-IN": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+        "mr-IN": "प्रधानमंत्री जीवन ज्योती विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "INR 2 lakh life insurance cover (death due to any cause) at INR 436 annual premium via auto-debit."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 200000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "INR 2 lakh life insurance cover (death due to any cause) at INR 436 annual premium via auto-debit."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Bank/post office savings account holders aged 18-50 with Aadhaar-linked KYC."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "official_portal"
+    ],
+    "official_portal_url": "https://jansuraksha.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_pmjjby_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pmjjby_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pmsby",
+    "canonical_slug": "pradhan-mantri-suraksha-bima-yojana",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+        "hi-IN": "प्रधानमंत्री सुरक्षा बीमा योजना",
+        "mr-IN": "प्रधानमंत्री सुरक्षा विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "INR 2 lakh accidental death/full disability cover (INR 1L partial) at INR 20 annual premium."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 200000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "INR 2 lakh accidental death/full disability cover (INR 1L partial) at INR 20 annual premium."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Bank/post office savings account holders aged 18-70."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "official_portal"
+    ],
+    "official_portal_url": "https://jansuraksha.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_pmsby_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pmsby_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_dicgc_deposit_ins",
+    "canonical_slug": "dicgc-bank-deposit-insurance-cover",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "DICGC Bank Deposit Insurance Cover (Up to INR 5 Lakh)",
+        "hi-IN": "डीआईसीजीसी बैंक जमा बीमा कवर (5 लाख रुपये तक)",
+        "mr-IN": "DICGC बँक ठेव विमा संरक्षण (५ लाखांपर्यंत)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Automatic statutory deposit insurance up to INR 5 lakh per depositor per insured bank."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 500000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Automatic statutory deposit insurance up to INR 5 lakh per depositor per insured bank."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All depositors of commercial, regional rural, and insured co-operative banks in India."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.dicgc.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_dicgc_deposit_ins_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_dicgc_deposit_ins_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_ecgc_export_credit",
+    "canonical_slug": "ecgc-export-credit-insurance-msme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "ECGC Export Credit Insurance (NIRVIK / MSME Exporter Cover)",
+        "hi-IN": "ईसीजीसी निर्यात ऋण बीमा योजना",
+        "mr-IN": "ECGC निर्यात पत विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Credit risk insurance protecting Indian exporters and banks against overseas buyer/political default."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "business"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Credit risk insurance protecting Indian exporters and banks against overseas buyer/political default."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Indian exporters and MSMEs with valid IEC and bank export credit limits."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.ecgc.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_ecgc_export_credit_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_ecgc_export_credit_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_postal_life_ins",
+    "canonical_slug": "postal-life-insurance-pli",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Postal Life Insurance (PLI)",
+        "hi-IN": "डाक जीवन बीमा (पीएलआई)",
+        "mr-IN": "टपाल जीवन विमा (PLI)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Low-premium, high-bonus government-backed life insurance policies for eligible salaried & professional employees."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Low-premium, high-bonus government-backed life insurance policies for eligible salaried & professional employees."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Central/State Govt, PSU, bank, defence, local body employees, and recognised professionals aged 19-55."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pli.indiapost.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_postal_life_ins_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_postal_life_ins_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_rural_postal_life_ins",
+    "canonical_slug": "rural-postal-life-insurance-rpli",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Rural Postal Life Insurance (RPLI)",
+        "hi-IN": "ग्रामीण डाक जीवन बीमा (आरपीएलआई)",
+        "mr-IN": "ग्रामीण टपाल जीवन विमा (RPLI)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Affordable government-backed life insurance and endowment plans for rural residents."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "farmer"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Affordable government-backed life insurance and endowment plans for rural residents."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any adult resident of rural areas in India aged 19-55."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "official_portal"
+    ],
+    "official_portal_url": "https://pli.indiapost.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_rural_postal_life_ins_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_rural_postal_life_ins_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_pmfby_crop_ins",
+    "canonical_slug": "pradhan-mantri-fasal-bima-yojana",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+        "hi-IN": "प्रधानमंत्री फसल बीमा योजना",
+        "mr-IN": "प्रधानमंत्री पीक विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Comprehensive crop yield insurance at capped farmer premiums (2% Kharif, 1.5% Rabi, 5% commercial/horticultural)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "farmer"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Comprehensive crop yield insurance at capped farmer premiums (2% Kharif, 1.5% Rabi, 5% commercial/horticultural)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Loanee and non-loanee farmers cultivating notified crops in notified areas."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "csc_assisted",
+      "bank"
+    ],
+    "official_portal_url": "https://pmfby.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_pmfby_crop_ins_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_pmfby_crop_ins_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_bima_vistaar",
+    "canonical_slug": "bima-vistaar-inclusive-micro-insurance",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "Bima Vistaar / Inclusive Composite Micro-Insurance Framework",
+        "hi-IN": "बीमा विस्तार समावेशी सूक्ष्म बीमा",
+        "mr-IN": "विमा विस्तार सर्वसमावेशक सूक्ष्म विमा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "All-in-one affordable composite policy combining life, health, personal accident, and property protection."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "All-in-one affordable composite policy combining life, health, personal accident, and property protection."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Indian households and individuals seeking bundled micro-insurance through regulated insurers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://irdai.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_bima_vistaar_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_bima_vistaar_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_nps_all_citizen",
+    "canonical_slug": "national-pension-system-all-citizen",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "National Pension System (NPS) — All Citizen Model",
+        "hi-IN": "राष्ट्रीय पेंशन प्रणाली (एनपीएस) — सभी नागरिक मॉडल",
+        "mr-IN": "राष्ट्रीय निवृत्तीवेतन प्रणाली (NPS) — सर्व नागरिक मॉडेल"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Market-linked voluntary retirement pension account (Tier I/II) with Section 80CCD tax deductions; returns are market-linked and not guaranteed."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Market-linked voluntary retirement pension account (Tier I/II) with Section 80CCD tax deductions; returns are market-linked and not guaranteed."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Indian citizens (resident or NRI) aged 18-70 complying with KYC norms."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.npstrust.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_nps_all_citizen_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_nps_all_citizen_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_nps_vatsalya",
+    "canonical_slug": "nps-vatsalya-minor-pension-scheme",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "NPS Vatsalya (Minor Pension Account Scheme)",
+        "hi-IN": "एनपीएस वात्सल्य (नाबालिग पेंशन योजना)",
+        "mr-IN": "NPS वात्सल्य (अल्पवयीन पेन्शन योजना)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Long-term retirement savings account opened by parents/guardians for minors, seamlessly converting to regular NPS at age 18."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Long-term retirement savings account opened by parents/guardians for minors, seamlessly converting to regular NPS at age 18."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Minor Indian citizens below 18 years, operated by parent or legal guardian."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "bank"
+    ],
+    "official_portal_url": "https://www.npstrust.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_nps_vatsalya_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_nps_vatsalya_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_nps_swavalamban_lite",
+    "canonical_slug": "nps-lite-swavalamban-legacy-support",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "NPS Lite / Swavalamban Legacy Account Servicing",
+        "hi-IN": "एनपीएस लाइट / स्वावलंबन खाता सेवा",
+        "mr-IN": "NPS लाईट / स्वावलंबन खाते सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Subscriber servicing, withdrawal, and optional migration to APY for existing NPS Lite/Swavalamban members."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Subscriber servicing, withdrawal, and optional migration to APY for existing NPS Lite/Swavalamban members."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Existing enrolled NPS Lite / Swavalamban subscribers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.npstrust.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_nps_swavalamban_lite_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_nps_swavalamban_lite_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_epfo_pf_edli",
+    "canonical_slug": "epfo-provident-fund-and-edli",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "EPFO Employees' Provident Fund (EPF) & EDLI Life Cover",
+        "hi-IN": "ईपीएफओ भविष्य निधि एवं ईडीएलआई बीमा",
+        "mr-IN": "EPFO भविष्य निर्वाह निधी व EDLI विमा संरक्षण"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Mandatory retirement corpus (12% employee + employer contribution) plus free EDLI life assurance up to INR 7 lakh."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Mandatory retirement corpus (12% employee + employer contribution) plus free EDLI life assurance up to INR 7 lakh."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Salaried employees working in EPFO-covered establishments."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://www.epfindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_epfo_pf_edli_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_epfo_pf_edli_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_epfo_eps_95",
+    "canonical_slug": "epfo-employees-pension-scheme-eps95",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "EPFO Employees' Pension Scheme (EPS-95)",
+        "hi-IN": "ईपीएफओ कर्मचारी पेंशन योजना (ईपीएस-95)",
+        "mr-IN": "EPFO कर्मचारी पेन्शन योजना (EPS-95)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Lifelong monthly pension from age 58 (minimum 10 years pensionable service) plus widow/orphan pension benefits."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "Lifelong monthly pension from age 58 (minimum 10 years pensionable service) plus widow/orphan pension benefits."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "EPFO members with 10+ years of eligible contributory service."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://www.epfindia.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_epfo_eps_95_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_epfo_eps_95_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_fb_rbi_floating_bonds",
+    "canonical_slug": "rbi-floating-rate-savings-bonds",
+    "sector": "finance_banking",
+    "title": {
+      "translations": {
+        "en-IN": "RBI Floating Rate Savings Bonds (Taxable)",
+        "hi-IN": "आरबीआई फ्लोटिंग रेट बचत बांड",
+        "mr-IN": "आरबीआय फ्लोटिंग रेट बचत बाँड"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "7-year sovereign-backed floating-rate bonds linked to NSC rate (+35 bps) with half-yearly interest payouts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Informational only: exact loan, interest, or maturity depends on lender terms/notified rates.",
+      "summary": {
+        "translations": {
+          "en-IN": "7-year sovereign-backed floating-rate bonds linked to NSC rate (+35 bps) with half-yearly interest payouts."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Resident Indian individuals and HUFs (premature encashment allowed for senior citizens)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "bank",
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.rbi.org.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_fb_rbi_floating_bonds_v1",
+    "source_version_ids": [
+      "sv_src_sch_fb_rbi_floating_bonds_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T07:00:00Z",
+    "is_synthetic": false
+  }
+]
