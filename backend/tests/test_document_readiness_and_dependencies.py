@@ -239,5 +239,58 @@ def test_document_readiness_all_any_cycles_and_cross_session_isolation() -> None
         )
         any_grp_s2 = [g for g in r_s2_own.json()["groups"] if g["group_id"] == "grp_any"][0]
         assert any_grp_s2["group_satisfied"] is False
+
+        # 4. ANY group satisfied by doc_ration MUST NOT count unchosen alternative as MISSING
+        any_grp_s1 = [g for g in r_pos.json()["groups"] if g["group_id"] == "grp_any"][0]
+        assert any_grp_s1["group_satisfied"] is True
+        assert r_pos.json()["summary_counts"]["NOT_APPLICABLE"] >= 1
     finally:
         app.dependency_overrides.clear()
+
+
+def test_corrects_edge_only_triggers_when_correction_needed() -> None:
+    """A CORRECTS edge (e.g. Aadhaar update) must not trigger solely because doc_aadhaar is MISSING."""
+    from app.repositories.boundary import AccessContext
+    from app.services.document_readiness_service import DocumentReadinessService
+
+    class _FakeRepo:
+        def query_docs(self, collection: str, ctx: Any, filters: Any = None, limit: int = 50) -> list[dict[str, Any]]:
+            if collection == "prerequisite_edges":
+                return [
+                    {
+                        "edge_id": "edge_aadhaar_fix",
+                        "source_entity_type": "document",
+                        "source_entity_id": "doc_aadhaar",
+                        "target_service_id": "svc_uidai_aadhaar_update",
+                        "required_doc_type_id": "doc_aadhaar",
+                        "edge_type": "CORRECTS",
+                        "priority": 1,
+                    }
+                ]
+            return []
+
+        def get_doc(self, collection: str, doc_id: str, ctx: Any) -> dict[str, Any] | None:
+            if collection == "services" and doc_id == "svc_uidai_aadhaar_update":
+                return {
+                    "service_id": "svc_uidai_aadhaar_update",
+                    "name": {"translations": {"en-IN": "Aadhaar Update"}},
+                    "lifecycle_status": "REVIEWED_DISCOVERY",
+                    "is_synthetic": False,
+                    "active_version_id": "v1",
+                    "decision_id": "d1",
+                    "review_hash": "h1",
+                    "visible_until": datetime.now(timezone.utc) + timedelta(days=30),
+                    "verified_fields": ["name"],
+                }
+            return None
+
+    svc = DocumentReadinessService(_FakeRepo(), allow_synthetic_in_tests=True)  # type: ignore[arg-type]
+    ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
+
+    # Missing doc_aadhaar without NEEDS_VERIFICATION -> no CORRECTS service
+    tl_missing, _, _ = svc._resolve_dependencies(["doc_aadhaar"], ctx, {}, docs_needing_correction=set())
+    assert tl_missing == []
+
+    # doc_aadhaar in docs_needing_correction -> CORRECTS service included
+    tl_fix, _, _ = svc._resolve_dependencies(["doc_aadhaar"], ctx, {}, docs_needing_correction={"doc_aadhaar"})
+    assert [s.service_id for s in tl_fix] == ["svc_uidai_aadhaar_update"]

@@ -197,8 +197,14 @@ class ApplicationPlannerService:
         checklist = self._docs.evaluate_readiness(
             session, target_type=target_type, target_id=resolved_id
         )
-        missing_count = checklist.summary_counts.get("MISSING", 0) + checklist.summary_counts.get(
-            "NEEDS_VERIFICATION", 0
+        missing_count = sum(
+            1
+            for g in checklist.groups
+            if not g.group_satisfied
+            and any(
+                m.status in ("MISSING", "NEEDS_VERIFICATION") and m.is_mandatory
+                for m in g.members
+            )
         )
 
         plan_id = f"{session.session_id}__{target_type}__{resolved_id}"

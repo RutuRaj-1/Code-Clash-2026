@@ -151,6 +151,7 @@ class DocumentReadinessService:
         missing_doc_ids: List[str],
         cat_ctx: AccessContext,
         doc_types_map: Dict[str, DocumentType],
+        docs_needing_correction: Optional[Set[str]] = None,
     ) -> tuple[List[ResolutionStep], bool, List[str]]:
         sys_ctx = AccessContext(actor_role="system", user_id="document_readiness_service")
         edges_raw = self._repo.query_docs("prerequisite_edges", sys_ctx, limit=300)
@@ -219,9 +220,12 @@ class DocumentReadinessService:
             visited.add(svc_id)
             ordered_services.append(svc_id)
 
+        correction_set = docs_needing_correction or set()
         for doc_id in missing_doc_ids:
             candidates = sorted(doc_to_svc.get(doc_id, []), key=lambda x: x[2])
             for svc_id, e_type, _ in candidates:
+                if e_type == "CORRECTS" and doc_id not in correction_set:
+                    continue
                 dfs(svc_id, e_type, doc_id)
 
         steps: List[ResolutionStep] = []
@@ -318,6 +322,7 @@ class DocumentReadinessService:
         doc_types_map: Dict[str, DocumentType] = {}
         group_evals: List[DocumentGroupEvaluation] = []
         missing_or_unverified_docs: List[str] = []
+        docs_needing_correction: Set[str] = set()
         counts: Dict[str, int] = {
             "AVAILABLE": 0,
             "MISSING": 0,
@@ -371,10 +376,6 @@ class DocumentReadinessService:
                             st = "MISSING"
                             reason = "Required document not yet confirmed available."
 
-                counts[st] += 1
-                if st in ("MISSING", "NEEDS_VERIFICATION"):
-                    missing_or_unverified_docs.append(member.doc_type_id)
-
                 member_statuses.append(
                     DocumentMemberStatus(
                         doc_type_id=member.doc_type_id,
@@ -400,6 +401,21 @@ class DocumentReadinessService:
                     for m in member_statuses
                 )
 
+            is_correction_group = (
+                group.condition_rule is not None
+                and group_cond == TriStateVerdict.PASS
+                and "aadhaar" in group.group_id.lower()
+            )
+            for m in member_statuses:
+                if group.logic == "ANY" and satisfied and m.status in ("MISSING", "CONDITIONAL"):
+                    counts["NOT_APPLICABLE"] += 1
+                    continue
+                counts[m.status] += 1
+                if m.status in ("MISSING", "NEEDS_VERIFICATION"):
+                    missing_or_unverified_docs.append(m.doc_type_id)
+                    if m.status == "NEEDS_VERIFICATION" or is_correction_group:
+                        docs_needing_correction.add(m.doc_type_id)
+
             group_evals.append(
                 DocumentGroupEvaluation(
                     group_id=group.group_id,
@@ -412,7 +428,10 @@ class DocumentReadinessService:
 
         # If target is an independent service with no doc groups, check service->service prerequisites
         timeline, cycle_detected, cycle_warnings = self._resolve_dependencies(
-            missing_or_unverified_docs, cat_ctx, doc_types_map
+            missing_or_unverified_docs,
+            cat_ctx,
+            doc_types_map,
+            docs_needing_correction=docs_needing_correction,
         )
 
         return DocumentChecklistResponse(
