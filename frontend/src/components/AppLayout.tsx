@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 import { SUPPORTED_LOCALE_LIST } from "../i18n/locales";
 import { useSession } from "../state/SessionContext";
+import { CopilotDrawer } from "./CopilotDrawer";
 import { LanguageSelectionModal } from "./LanguageSelectionModal";
 
 const NAV_ITEMS = [
@@ -116,6 +117,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </footer>
 
       <LanguageSelectionModal />
+      <CopilotDrawer />
     </div>
   );
 }

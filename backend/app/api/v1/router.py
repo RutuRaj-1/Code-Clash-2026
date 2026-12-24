@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.catalogue import router as catalogue_router
+from app.api.v1.copilot import router as copilot_router
 from app.api.v1.discovery import router as discovery_router
 from app.api.v1.documents import router as documents_router
 from app.api.v1.eligibility import router as eligibility_router
@@ -22,3 +23,4 @@ api_v1_router.include_router(eligibility_router)
 api_v1_router.include_router(shortlist_router)
 api_v1_router.include_router(documents_router)
 api_v1_router.include_router(plans_router)
+api_v1_router.include_router(copilot_router)

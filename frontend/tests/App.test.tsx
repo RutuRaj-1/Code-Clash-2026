@@ -929,4 +929,80 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByText(/Ref: \*\*\*\*7654/i)).toBeInTheDocument();
     });
   });
+
+  it("opens shared CopilotDrawer across stages and renders grounded reply with citations", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_cop_ui",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "eligibility",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    window.localStorage.setItem(
+      "jansetu.session.v1",
+      JSON.stringify({ session_id: mockSession.session_id, guest_token: "tok_cop_ui" })
+    );
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/v1/sessions/")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(mockSession), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/copilot/history")) {
+        return Promise.resolve(
+          new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } })
+        );
+      }
+      if (url.endsWith("/api/v1/copilot/message") && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              turn_id: "turn_1",
+              session_id: mockSession.session_id,
+              stage: "need_intake",
+              reply: "Matched Shravan Bal Seva on the official Maharashtra portal.",
+              tool_used: "unified_discovery",
+              citations: [
+                {
+                  label: "Shravan Bal Seva",
+                  record_id: "sch_1",
+                  official_url: "https://maharashtra.gov.in/",
+                },
+              ],
+              abstained: false,
+              provider_used: "sarvam",
+              disclaimer: "Grounded informational guidance only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Ask Copilot" })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Ask Copilot" }));
+
+    const input = screen.getByLabelText("Ask Copilot");
+    fireEvent.change(input, { target: { value: "Which portal should I use?" } });
+    fireEvent.submit(input.closest("form")!);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("Matched Shravan Bal Seva on the official Maharashtra portal.")
+      ).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /Shravan Bal Seva/i })).toBeInTheDocument();
+    });
+  });
 });
