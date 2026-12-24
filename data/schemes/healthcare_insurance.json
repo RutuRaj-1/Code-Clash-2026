@@ -1,0 +1,3667 @@
+[
+  {
+    "scheme_id": "sch_hc_pmjay",
+    "canonical_slug": "ayushman-bharat-pm-jay",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+        "hi-IN": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना",
+        "mr-IN": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (PM-JAY)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Cashless hospitalization cover up to INR 5 lakh per family/year (plus standalone INR 5 lakh top-up for seniors aged 70+ under Ayushman Vaya Vandana). Navigation only; no diagnosis or guaranteed treatment approval."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 500000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Cashless hospitalization cover up to INR 5 lakh per family/year (plus standalone INR 5 lakh top-up for seniors aged 70+ under Ayushman Vaya Vandana). Navigation only; no diagnosis or guaranteed treatment approval."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "SECC/eligible low-income families, Yellow/Orange ration card holders in MH (via MJPJAY convergence), or any citizen aged 70+ regardless of income."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": "rule_hc_pmjay_elig",
+    "document_group_ids": [
+      "dg_hc_pmjay_docs"
+    ],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://beneficiary.nha.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [
+      {
+        "step_number": 1,
+        "step_id": "step_pmjay_1_verify",
+        "title": {
+          "translations": {
+            "en-IN": "Verify Eligibility & Complete Aadhaar e-KYC on NHA Portal"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Check SECC/MJPJAY ration card eligibility or 70+ age status on beneficiary.nha.gov.in and download Ayushman / Vaya Vandana Card."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "official_portal",
+        "portal_url": "https://beneficiary.nha.gov.in/",
+        "required_doc_group_ids": [
+          "dg_hc_pmjay_docs"
+        ]
+      },
+      {
+        "step_number": 2,
+        "step_id": "step_pmjay_2_hospital",
+        "title": {
+          "translations": {
+            "en-IN": "Locate Empanelled Hospital & Present Card at Aarogyamitra Desk"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Search empanelled hospitals on hospitals.pmjay.gov.in and present Ayushman Card + Aadhaar at the hospital desk. Navigation only; treatment decisions rest with clinicians and NHA."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "institution",
+        "portal_url": "https://hospitals.pmjay.gov.in/",
+        "required_doc_group_ids": [
+          "dg_hc_pmjay_docs"
+        ]
+      }
+    ],
+    "active_version_id": "sch_hc_pmjay_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_pmjay_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_ayushman_vaya_vandana",
+    "canonical_slug": "ayushman-vaya-vandana-70-plus-senior-cover",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ayushman Vaya Vandana (70+ Universal Senior Citizen Health Cover)",
+        "hi-IN": "आयुष्मान वय वंदना (70+ वरिष्ठ नागरिक स्वास्थ्य कवर)",
+        "mr-IN": "आयुष्मान वय वंदना (७०+ ज्येष्ठ नागरिक आरोग्य विमा)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Universal cashless hospitalization cover up to INR 5 lakh/year for citizens aged 70+ with zero income cap."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 500000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Universal cashless hospitalization cover up to INR 5 lakh/year for citizens aged 70+ with zero income cap."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any Indian resident aged 70 years or above (verified via Aadhaar)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://beneficiary.nha.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_ayushman_vaya_vandana_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_ayushman_vaya_vandana_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_mjpjay",
+    "canonical_slug": "mahatma-jyotirao-phule-jan-arogya-yojana-mh",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY, Maharashtra)",
+        "hi-IN": "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)",
+        "mr-IN": "महात्मा जोतीराव फुले जन आरोग्य योजना (MJPJAY)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Cashless secondary & tertiary care hospitalization up to INR 5 lakh/family/year across empanelled hospitals in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 500000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Cashless secondary & tertiary care hospitalization up to INR 5 lakh/family/year across empanelled hospitals in Maharashtra."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra Yellow/Orange/Antyodaya/Annapurna ration card holders, farmers in distressed districts, and expanded state categories."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.jeevandayee.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_mjpjay_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_mjpjay_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_esic_medical",
+    "canonical_slug": "esic-employees-state-insurance-medical-benefit",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "ESIC Medical & Sickness Benefit Scheme",
+        "hi-IN": "कर्मचारी राज्य बीमा (ईएसआईसी) चिकित्सा लाभ योजना",
+        "mr-IN": "कर्मचारी राज्य विमा (ESIC) वैद्यकीय व आजारपण लाभ"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Cashless outpatient, inpatient, specialist, and maternity medical care at ESIC hospitals/dispensaries for insured workers & families."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Cashless outpatient, inpatient, specialist, and maternity medical care at ESIC hospitals/dispensaries for insured workers & families."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Employees earning up to INR 21,000/month (INR 25,000 for PwDs) in ESIC-covered establishments."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "official_portal"
+    ],
+    "official_portal_url": "https://www.esic.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_esic_medical_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_esic_medical_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_cghs_health",
+    "canonical_slug": "central-government-health-scheme-cghs",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Central Government Health Scheme (CGHS)",
+        "hi-IN": "केंद्रीय सरकार स्वास्थ्य योजना (सीजीएचएस)",
+        "mr-IN": "केंद्र सरकार आरोग्य योजना (CGHS)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Comprehensive OPD, IPD, diagnostics, and empanelled hospital cashless treatment for central govt employees & pensioners."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Comprehensive OPD, IPD, diagnostics, and empanelled hospital cashless treatment for central govt employees & pensioners."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Central Government employees, pensioners, and eligible dependent family members."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://cghs.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_cghs_health_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_cghs_health_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_balasaheb_thackeray_accident",
+    "canonical_slug": "balasaheb-thackeray-road-accident-insurance-mh",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Balasaheb Thackeray Road Accident Insurance Scheme (Maharashtra)",
+        "hi-IN": "बालासाहेब ठाकरे सड़क दुर्घटना बीमा योजना (महाराष्ट्र)",
+        "mr-IN": "बाळासाहेब ठाकरे रस्ते अपघात विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free golden-hour emergency trauma care up to INR 1,00,000 for the first 72 hours after a road accident in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 100000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Free golden-hour emergency trauma care up to INR 1,00,000 for the first 72 hours after a road accident in Maharashtra."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any road accident victim (regardless of state/nationality) admitted to empanelled hospitals in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://www.jeevandayee.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_balasaheb_thackeray_accident_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_balasaheb_thackeray_accident_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_abdm_abha",
+    "canonical_slug": "ayushman-bharat-digital-mission-abha",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ayushman Bharat Digital Mission (ABDM) & ABHA Health ID",
+        "hi-IN": "आयुष्मान भारत डिजिटल मिशन (आभा आईडी)",
+        "mr-IN": "आयुष्मान भारत डिजिटल मिशन (ABHA हेल्थ आयडी)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free 14-digit ABHA Health Account enabling consent-based sharing of lab reports & discharge summaries across hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free 14-digit ABHA Health Account enabling consent-based sharing of lab reports & discharge summaries across hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All Indian citizens."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://abha.abdm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_abdm_abha_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_abdm_abha_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_swavlamban_health_pwds",
+    "canonical_slug": "swavlamban-health-insurance-pwds",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Swavlamban Health Insurance Scheme for Persons with Disabilities",
+        "hi-IN": "स्वावलंबन दिव्यांग स्वास्थ्य बीमा योजना",
+        "mr-IN": "स्वावलंबन दिव्यांग आरोग्य विमा योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Affordable group health insurance cover up to INR 2 lakh/family/year covering pre-existing disabilities and corrective surgeries."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "disabled"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": 200000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Affordable group health insurance cover up to INR 2 lakh/family/year covering pre-existing disabilities and corrective surgeries."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Persons with 40%+ certified disability (UDID) aged 0-65 with family income <= INR 3,00,000."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://depwd.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_swavlamban_health_pwds_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_swavlamban_health_pwds_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_capf_ayushman",
+    "canonical_slug": "ayushman-capf-health-scheme",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ayushman CAPF Healthcare Scheme",
+        "hi-IN": "आयुष्मान सीएपीएफ स्वास्थ्य योजना",
+        "mr-IN": "आयुष्मान CAPF आरोग्य योजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Cashless inpatient and OPD reimbursement across PM-JAY empanelled hospitals for CAPF personnel & dependents."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Cashless inpatient and OPD reimbursement across PM-JAY empanelled hospitals for CAPF personnel & dependents."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Serving CAPF personnel and their dependent family members."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "official_portal"
+    ],
+    "official_portal_url": "https://pmjay.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_capf_ayushman_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_capf_ayushman_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_echs_exservicemen",
+    "canonical_slug": "echs-ex-servicemen-contributory-health",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ex-Servicemen Contributory Health Scheme (ECHS)",
+        "hi-IN": "पूर्व सैनिक अंशदायी स्वास्थ्य योजना (ईसीएचएस)",
+        "mr-IN": "माजी सैनिक अंशदायी आरोग्य योजना (ECHS)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Cashless medicare at ECHS polyclinics, military hospitals, and empanelled private hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "insurance",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Cashless medicare at ECHS polyclinics, military hospitals, and empanelled private hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Ex-servicemen pensioners and their eligible dependents."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://echs.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_echs_exservicemen_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_echs_exservicemen_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_cmrf",
+    "canonical_slug": "maharashtra-chief-minister-relief-fund-medical",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Chief Minister's Relief Fund (CMRF) Medical Assistance",
+        "hi-IN": "महाराष्ट्र मुख्यमंत्री सहायता निधि (चिकित्सा सहायता)",
+        "mr-IN": "मुख्यमंत्री वैद्यकीय सहाय्यता निधी (CMRF महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Financial assistance paid directly to empanelled hospitals for critical illnesses (heart, cancer, transplants, trauma, dialysis) when MJPJAY/RBSK is exhausted or unavailable."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Financial assistance paid directly to empanelled hospitals for critical illnesses (heart, cancer, transplants, trauma, dialysis) when MJPJAY/RBSK is exhausted or unavailable."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Maharashtra residents with family annual income <= INR 1,60,000 undergoing treatment at CMRF-empanelled hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": "rule_hc_mh_cmrf_elig",
+    "document_group_ids": [
+      "dg_hc_cmrf_core",
+      "dg_hc_cmrf_accident_fir"
+    ],
+    "application_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://cmrf.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [
+      {
+        "step_number": 1,
+        "step_id": "step_cmrf_1_docs",
+        "title": {
+          "translations": {
+            "en-IN": "Obtain Tehsildar Income Certificate (<=1.6L) & Hospital Estimate"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Secure current-year Tehsildar Income Certificate via Aaple Sarkar and signed/stamped cost estimate from the CMRF-empanelled hospital."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "official_portal",
+        "portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+        "required_doc_group_ids": [
+          "dg_hc_cmrf_core",
+          "dg_hc_cmrf_accident_fir"
+        ]
+      },
+      {
+        "step_number": 2,
+        "step_id": "step_cmrf_2_submit",
+        "title": {
+          "translations": {
+            "en-IN": "Submit Application via Hospital CMRF Desk / cmrf.maharashtra.gov.in"
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "description": {
+          "translations": {
+            "en-IN": "Submit application with medical reports, geo-tagged patient photo, and consent form; track approval on cmrf.maharashtra.gov.in."
+          },
+          "translation_status": {
+            "en-IN": "verified"
+          }
+        },
+        "channel": "official_portal",
+        "portal_url": "https://cmrf.maharashtra.gov.in/",
+        "required_doc_group_ids": [
+          "dg_hc_cmrf_core",
+          "dg_hc_cmrf_accident_fir"
+        ]
+      }
+    ],
+    "active_version_id": "sch_hc_mh_cmrf_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_cmrf_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_ran_rashtriya_arogya",
+    "canonical_slug": "rashtriya-arogya-nidhi-ran",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Rashtriya Arogya Nidhi (RAN) — Umbrella Scheme",
+        "hi-IN": "राष्ट्रीय आरोग्य निधि (आरएएन)",
+        "mr-IN": "राष्ट्रीय आरोग्य निधी (RAN)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "One-time financial assistance up to INR 15 lakh directly to government hospitals/institutes for life-threatening diseases."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": 1500000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "One-time financial assistance up to INR 15 lakh directly to government hospitals/institutes for life-threatening diseases."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "BPL patients suffering from major life-threatening diseases (cancer, heart, kidney, liver) treated at Govt super-specialty hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_ran_rashtriya_arogya_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_ran_rashtriya_arogya_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_hmdg_discretionary",
+    "canonical_slug": "health-ministers-discretionary-grant-hmdg",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Health Minister's Discretionary Grant (HMDG)",
+        "hi-IN": "स्वास्थ्य मंत्री विवेकाधीन अनुदान (एचएमडीजी)",
+        "mr-IN": "आरोग्य मंत्री स्वेच्छाधीन अनुदान (HMDG)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Financial grant up to INR 1,25,000 to defray part of hospitalisation expenditure at government hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": 125000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Financial grant up to INR 1,25,000 to defray part of hospitalisation expenditure at government hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Indigent patients with annual family income <= INR 1,25,000 not covered under PM-JAY."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_hmdg_discretionary_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_hmdg_discretionary_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_pm_national_dialysis",
+    "canonical_slug": "pradhan-mantri-national-dialysis-programme",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri National Dialysis Programme (PMNDP)",
+        "hi-IN": "प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम",
+        "mr-IN": "प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free haemodialysis and peritoneal dialysis services for BPL patients at District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free haemodialysis and peritoneal dialysis services for BPL patients at District Hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "BPL patients (and APL at subsidised rates) diagnosed with chronic kidney disease at public facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_pm_national_dialysis_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_pm_national_dialysis_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_jan_aushadhi_pmbjp",
+    "canonical_slug": "pradhan-mantri-bhartiya-janaushadhi-pariyojana",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+        "hi-IN": "प्रधानमंत्री भारतीय जनऔषधि परियोजना",
+        "mr-IN": "प्रधानमंत्री भारतीय जनऔषधी परियोजना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Quality generic medicines and surgicals at 50%–80% lower prices through Jan Aushadhi Kendras."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Quality generic medicines and surgicals at 50%–80% lower prices through Jan Aushadhi Kendras."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Open to all citizens presenting a valid doctor's prescription at any Jan Aushadhi Kendra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "official_portal"
+    ],
+    "official_portal_url": "https://janaushadhi.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_jan_aushadhi_pmbjp_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_jan_aushadhi_pmbjp_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_amrits_pharmacy",
+    "canonical_slug": "amrit-affordable-medicines-and-implants",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "AMRIT (Affordable Medicines and Reliable Implants for Treatment)",
+        "hi-IN": "अमृत फार्मेसी (सस्ती दवाइयां एवं इम्प्लांट)",
+        "mr-IN": "अमृत फार्मसी (परवडणारी औषधे व इम्प्लांट्स)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "50%–60% discounted cancer, cardiac, and critical-care medicines and implants at AIIMS/Govt hospital pharmacies."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "subsidy",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "50%–60% discounted cancer, cardiac, and critical-care medicines and implants at AIIMS/Govt hospital pharmacies."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All patients purchasing prescribed oncology/cardiology/implant items at AMRIT outlets."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_amrits_pharmacy_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_amrits_pharmacy_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_free_drugs_diagnostics_nhm",
+    "canonical_slug": "nhm-free-drugs-and-diagnostics-initiative",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "NHM Free Drugs & Free Diagnostics Service Initiative",
+        "hi-IN": "एनएचएम निःशुल्क दवा एवं जांच सेवा पहल",
+        "mr-IN": "राष्ट्रीय आरोग्य अभियान मोफत औषधे व निदान सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Essential medicines, X-rays, pathology, and CT/MRI diagnostics free of cost at public health facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Essential medicines, X-rays, pathology, and CT/MRI diagnostics free of cost at public health facilities."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All patients visiting Sub-Centres, PHCs, CHCs, and District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_free_drugs_diagnostics_nhm_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_free_drugs_diagnostics_nhm_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_siddhivinayak_medical_aid",
+    "canonical_slug": "maharashtra-free-blood-and-thalassemia-care",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Free Blood & Thalassemia / Haemophilia Care (SBTC)",
+        "hi-IN": "महाराष्ट्र निःशुल्क रक्त एवं थैलेसीमिया उपचार सेवा",
+        "mr-IN": "महाराष्ट्र मोफत रक्त व थॅलेसेमिया / हिमोफिलिया उपचार"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free blood transfusion, blood components, and Day Care Centre support without replacement donor requirement for Thalassemia/Haemophilia/Sickle Cell."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free blood transfusion, blood components, and Day Care Centre support without replacement donor requirement for Thalassemia/Haemophilia/Sickle Cell."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Registered Thalassemia, Haemophilia, and Sickle Cell patients in Maharashtra govt hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://arogya.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_siddhivinayak_medical_aid_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_siddhivinayak_medical_aid_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_rbsk_child_screening",
+    "canonical_slug": "rashtriya-bal-swasthya-karyakram-rbsk",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Rashtriya Bal Swasthya Karyakram (RBSK)",
+        "hi-IN": "राष्ट्रीय बाल स्वास्थ्य कार्यक्रम (आरबीएसके)",
+        "mr-IN": "राष्ट्रीय बाल स्वास्थ कार्यक्रम (RBSK)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Early screening and free surgical/medical intervention for 4Ds (Defects at birth, Diseases, Deficiencies, Developmental delays) up to age 18."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "student"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Early screening and free surgical/medical intervention for 4Ds (Defects at birth, Diseases, Deficiencies, Developmental delays) up to age 18."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All children aged 0-18 in rural/urban slums and government/aided schools."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://rbsk.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_rbsk_child_screening_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_rbsk_child_screening_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mission_indradhanush",
+    "canonical_slug": "universal-immunisation-mission-indradhanush",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Universal Immunisation Programme & Mission Indradhanush (U-WIN)",
+        "hi-IN": "सार्वभौमिक टीकाकरण एवं मिशन इंद्रधनुष",
+        "mr-IN": "सार्वत्रिक लसीकरण व मिशन इंद्रधनुष (U-WIN)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free vaccination against 12 vaccine-preventable diseases for infants, children, and pregnant women with digital U-WIN certificates."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household",
+      "woman"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free vaccination against 12 vaccine-preventable diseases for infants, children, and pregnant women with digital U-WIN certificates."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All pregnant women and children across India."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://uwin.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mission_indradhanush_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mission_indradhanush_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_suman_maternal_zero_denial",
+    "canonical_slug": "suman-surakshit-matritva-aashwasan",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "SUMAN (Surakshit Matritva Aashwasan)",
+        "hi-IN": "सुमन (सुरक्षित मातृत्व आश्वासन)",
+        "mr-IN": "सुमन (सुरक्षित मातृत्व आश्वासन सेवा)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Zero-denial, respectful, free quality maternity and newborn healthcare with grievance redressal at public facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "woman",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Zero-denial, respectful, free quality maternity and newborn healthcare with grievance redressal at public facilities."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All pregnant women, newborns, and mothers up to 6 months post-delivery."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://suman.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_suman_maternal_zero_denial_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_suman_maternal_zero_denial_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_laqshya_labour_room",
+    "canonical_slug": "laqshya-labour-room-quality-initiative",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "LaQshya (Labour Room & Maternity OT Quality Improvement)",
+        "hi-IN": "लक्ष्य (प्रसव कक्ष गुणवत्ता सुधार पहल)",
+        "mr-IN": "लक्ष्य (प्रसूती कक्ष गुणवत्ता सुधारणा कार्यक्रम)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Standardised high-quality intrapartum and immediate postpartum care in public hospital labour rooms."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "woman"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Standardised high-quality intrapartum and immediate postpartum care in public hospital labour rooms."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Pregnant women delivering in public health facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_laqshya_labour_room_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_laqshya_labour_room_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_musqaan_child_friendly",
+    "canonical_slug": "musqaan-quality-child-care-public-hospitals",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "MUSQAN (Quality Child-Friendly Services in Public Health Facilities)",
+        "hi-IN": "मुस्कान (सार्वजनिक स्वास्थ्य केंद्रों में बाल-अनुकूल सेवाएं)",
+        "mr-IN": "मुस्कान (शासकीय रुग्णालयातील बालस्नेही सेवा)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Quality-certified paediatric OPD, SNCU, and NRC care reducing preventable child morbidity in district hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Quality-certified paediatric OPD, SNCU, and NRC care reducing preventable child morbidity in district hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Newborns and children up to 12 years visiting public hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_musqaan_child_friendly_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_musqaan_child_friendly_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_rks_k_adolescent",
+    "canonical_slug": "rashtriya-kishor-swasthya-karyakram-rksk",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Rashtriya Kishor Swasthya Karyakram (RKSK - Adolescent Health)",
+        "hi-IN": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रम (आरकेएसके)",
+        "mr-IN": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रम (RKSK)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Adolescent Friendly Health Clinics (AFHCs), WIFS anaemia prevention, and peer counselling."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "student",
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Adolescent Friendly Health Clinics (AFHCs), WIFS anaemia prevention, and peer counselling."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Adolescents aged 10-19 (in-school and out-of-school)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_rks_k_adolescent_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_rks_k_adolescent_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_anemia_mukt_bharat",
+    "canonical_slug": "anemia-mukt-bharat-amb",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Anemia Mukt Bharat (AMB)",
+        "hi-IN": "एनीमिया मुक्त भारत अभियान",
+        "mr-IN": "अॅनेमिया मुक्त भारत अभियान"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Prophylactic IFA supplementation, deworming, and digital haemoglobin testing through schools/Anganwadis/HWCs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "woman",
+      "student",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Prophylactic IFA supplementation, deworming, and digital haemoglobin testing through schools/Anganwadis/HWCs."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Children (6-59 months, 5-9 yrs), adolescents (10-19 yrs), women of reproductive age, and pregnant/lactating mothers."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://anemiamuktbharat.info/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_anemia_mukt_bharat_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_anemia_mukt_bharat_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_navsanjivani_tribal",
+    "canonical_slug": "maharashtra-navsanjivani-yojana-tribal-maternal-child",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Navsanjivani Yojana (Tribal Maternal & Child Health)",
+        "hi-IN": "महाराष्ट्र नवसंजीवनी योजना (आदिवासी मातृ एवं शिशु स्वास्थ्य)",
+        "mr-IN": "महाराष्ट्र नवसंजीवनी योजना (आदिवासी माता व बाल आरोग्य)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Mobile Medical Units, Dai meetings, Matrutva Anudan, and Child Treatment Centres in 16 tribal districts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "woman",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Mobile Medical Units, Dai meetings, Matrutva Anudan, and Child Treatment Centres in 16 tribal districts."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Pregnant women and children under 6 in tribal blocks of Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "institution"
+    ],
+    "official_portal_url": "https://arogya.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_navsanjivani_tribal_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_navsanjivani_tribal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nphce_elderly",
+    "canonical_slug": "national-programme-health-care-elderly-nphce",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Programme for Health Care of the Elderly (NPHCE)",
+        "hi-IN": "राष्ट्रीय वृद्धजन स्वास्थ्य देखभाल कार्यक्रम",
+        "mr-IN": "राष्ट्रीय ज्येष्ठ नागरिक आरोग्य सेवा कार्यक्रम (NPHCE)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Dedicated weekly geriatric clinics, physiotherapy, and 10-bedded geriatric wards at District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Dedicated weekly geriatric clinics, physiotherapy, and 10-bedded geriatric wards at District Hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Senior citizens aged 60+ accessing public health facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nphce_elderly_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nphce_elderly_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_ayushman_arogya_mandir",
+    "canonical_slug": "ayushman-arogya-mandir-health-wellness-centres",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Ayushman Arogya Mandir (Health and Wellness Centres)",
+        "hi-IN": "आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)",
+        "mr-IN": "आयुष्मान आरोग्य मंदिर (आरोग्य व कल्याण केंद्रे)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Comprehensive primary healthcare near home: maternal/child care, NCD screening, essential medicines, and teleconsultation."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Comprehensive primary healthcare near home: maternal/child care, NCD screening, essential medicines, and teleconsultation."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All rural and urban residents."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://ab-hwc.nhp.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_ayushman_arogya_mandir_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_ayushman_arogya_mandir_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_esanjeevani_opd",
+    "canonical_slug": "esanjeevani-national-telemedicine-service",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "eSanjeevani National Telemedicine Service (Free Doctor OPD)",
+        "hi-IN": "ई-संजीवनी राष्ट्रीय टेलीमेडिसिन सेवा",
+        "mr-IN": "ई-संजीवनी मोफत ऑनलाइन डॉक्टर सल्लामसलत सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free online video/audio OPD teleconsultation with doctors & specialists from home or Ayushman Arogya Mandir."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free online video/audio OPD teleconsultation with doctors & specialists from home or Ayushman Arogya Mandir."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All citizens across India."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal"
+    ],
+    "official_portal_url": "https://esanjeevani.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_esanjeevani_opd_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_esanjeevani_opd_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_tele_manas_14416",
+    "canonical_slug": "tele-manas-national-mental-health-helpline",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Tele-MANAS (24x7 National Tele-Mental Health Helpline 14416)",
+        "hi-IN": "टेली-मानस (राष्ट्रीय मानसिक स्वास्थ्य हेल्पलाइन 14416)",
+        "mr-IN": "टेली-मानस (राष्ट्रीय मानसिक आरोग्य हेल्पलाईन १४४१६)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free 24x7 multilingual mental health counselling and specialist referral via toll-free 14416 / 1800-891-4416."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free 24x7 multilingual mental health counselling and specialist referral via toll-free 14416 / 1800-891-4416."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any citizen seeking confidential mental health support."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline",
+      "official_portal"
+    ],
+    "official_portal_url": "https://telemanas.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_tele_manas_14416_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_tele_manas_14416_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_108_ambulance",
+    "canonical_slug": "maharashtra-108-emergency-medical-service",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Emergency Medical Services (Dial 108 Free Ambulance)",
+        "hi-IN": "महाराष्ट्र 108 आपातकालीन एम्बुलेंस सेवा",
+        "mr-IN": "महाराष्ट्र १०८ मोफत आपत्कालीन रुग्णवाहिका सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free 24x7 ALS/BLS emergency ambulance response and hospital transfer across Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free 24x7 ALS/BLS emergency ambulance response and hospital transfer across Maharashtra."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any person experiencing a medical, trauma, or obstetric emergency in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline"
+    ],
+    "official_portal_url": "https://arogya.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_108_ambulance_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_108_ambulance_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_102_janani_express",
+    "canonical_slug": "maharashtra-102-maternal-infant-ambulance",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra 102 Free Maternal & Infant Referral Transport",
+        "hi-IN": "महाराष्ट्र 102 निःशुल्क प्रसूति एम्बुलेंस सेवा",
+        "mr-IN": "महाराष्ट्र १०२ मोफत माता व नवजात शिशु रुग्णवाहिका"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free pick-up and drop-back ambulance transport for pregnant women and sick infants up to 1 year."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "woman",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free pick-up and drop-back ambulance transport for pregnant women and sick infants up to 1 year."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Pregnant women and infants visiting public health facilities in Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline"
+    ],
+    "official_portal_url": "https://nrhm.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_102_janani_express_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_102_janani_express_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_np_ncd_screening",
+    "canonical_slug": "national-programme-ncd-diabetes-hypertension-cancer",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "NP-NCD (Free Screening for Diabetes, Hypertension & Common Cancers)",
+        "hi-IN": "राष्ट्रीय असंचारी रोग नियंत्रण कार्यक्रम (एनपी-एनसीडी)",
+        "mr-IN": "राष्ट्रीय असंसर्गजन्य रोग नियंत्रण कार्यक्रम (मधुमेह/कर्करोग तपासणी)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Population-based free screening for hypertension, diabetes, and oral/breast/cervical cancers at age 30+."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Population-based free screening for hypertension, diabetes, and oral/breast/cervical cancers at age 30+."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All adults aged 30 years and above at Ayushman Arogya Mandirs / PHCs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://ncd.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_np_ncd_screening_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_np_ncd_screening_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_npcbvi_blindness",
+    "canonical_slug": "npcbvi-national-programme-control-blindness",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Programme for Control of Blindness & Visual Impairment (NPCBVI)",
+        "hi-IN": "राष्ट्रीय अंधत्व एवं दृष्टिबाधिता नियंत्रण कार्यक्रम",
+        "mr-IN": "राष्ट्रीय अंधत्व व दृष्टीदोष नियंत्रण कार्यक्रम (मोफत मोतीबिंदू शस्त्रक्रिया)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free cataract surgery, school vision screening, and free spectacles for school children and elderly."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "senior_citizen",
+      "student"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free cataract surgery, school vision screening, and free spectacles for school children and elderly."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Citizens with cataract/refractive errors via public/NGO partner eye hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://npcbvi.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_npcbvi_blindness_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_npcbvi_blindness_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nppcd_deafness",
+    "canonical_slug": "national-programme-prevention-control-deafness",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Programme for Prevention and Control of Deafness (NPPCD)",
+        "hi-IN": "राष्ट्रीय बधिरता रोकथाम एवं नियंत्रण कार्यक्रम",
+        "mr-IN": "राष्ट्रीय कर्णबधिरता प्रतिबंध व नियंत्रण कार्यक्रम"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free ENT screening, audiometry, ear surgery, and hearing-aid referral at District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "student"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free ENT screening, audiometry, ear surgery, and hearing-aid referral at District Hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All citizens with hearing impairment accessing public ENT clinics."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nppcd_deafness_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nppcd_deafness_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nohp_oral_health",
+    "canonical_slug": "national-oral-health-programme-nohp",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Oral Health Programme (NOHP)",
+        "hi-IN": "राष्ट्रीय मुख स्वास्थ्य कार्यक्रम",
+        "mr-IN": "राष्ट्रीय मुख आरोग्य कार्यक्रम"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Preventive dental care, screening, and basic dental treatment at District Hospitals and CHCs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "student"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Preventive dental care, screening, and basic dental treatment at District Hospitals and CHCs."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All citizens visiting public dental units."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nohp_oral_health_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nohp_oral_health_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_hinduhriday_apla_dawakhana",
+    "canonical_slug": "maharashtra-apla-dawakhana-clinic",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Hinduhridaysamrat Balasaheb Thackeray Aapla Dawakhana (MH)",
+        "hi-IN": "हिंदूहृदयसम्राट बालासाहेब ठाकरे आपला दवाखाना",
+        "mr-IN": "हिंदुहृदयसम्राट बाळासाहेब ठाकरे आपला दवाखाना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free urban/semi-urban neighbourhood OPD consultations, 30+ diagnostic tests, and free essential medicines."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free urban/semi-urban neighbourhood OPD consultations, 30+ diagnostic tests, and free essential medicines."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All residents visiting Aapla Dawakhana clinics across Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline"
+    ],
+    "official_portal_url": "https://arogya.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_hinduhriday_apla_dawakhana_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_hinduhriday_apla_dawakhana_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_national_ayush_mission",
+    "canonical_slug": "national-ayush-mission-nam",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National AYUSH Mission (NAM - Ayush Wellness & Hospitals)",
+        "hi-IN": "राष्ट्रीय आयुष मिशन (एनएएम)",
+        "mr-IN": "राष्ट्रीय आयुष अभियान (NAM)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Affordable Ayurveda, Yoga, Unani, Siddha, and Homoeopathy outpatient & wellness services at AYUSH centres."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Affordable Ayurveda, Yoga, Unani, Siddha, and Homoeopathy outpatient & wellness services at AYUSH centres."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All citizens accessing AYUSH Dispensaries and Ayushman Arogya Mandirs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://namayush.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_national_ayush_mission_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_national_ayush_mission_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nikshay_poshan_tb",
+    "canonical_slug": "nikshay-poshan-yojana-tb-nutrition",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Nikshay Poshan Yojana (TB Nutritional Support)",
+        "hi-IN": "निक्षय पोषण योजना (टीबी पोषण सहायता)",
+        "mr-IN": "निक्षय पोषण योजना (क्षयरोग पोषण अनुदान)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "INR 1,000 per month DBT nutritional support for the entire duration of anti-TB treatment (plus free TB drugs/diagnostics)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": 1000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "INR 1,000 per month DBT nutritional support for the entire duration of anti-TB treatment (plus free TB drugs/diagnostics)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All notified Tuberculosis (TB) patients registered on the Ni-kshay portal."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "official_portal"
+    ],
+    "official_portal_url": "https://nikshay.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nikshay_poshan_tb_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nikshay_poshan_tb_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_sickle_cell_mission",
+    "canonical_slug": "national-sickle-cell-anaemia-elimination-mission",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Sickle Cell Anaemia Elimination Mission",
+        "hi-IN": "राष्ट्रीय सिकल सेल एनीमिया उन्मूलन मिशन",
+        "mr-IN": "राष्ट्रीय सिकल सेल अॅनिमिया निर्मूलन अभियान"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free universal screening, genetic counselling cards, and free hydroxyurea/follow-up care in tribal & high-prevalence districts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free universal screening, genetic counselling cards, and free hydroxyurea/follow-up care in tribal & high-prevalence districts."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Individuals aged 0-40 in high-prevalence/tribal districts (including 21 districts of Maharashtra)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://sickle.nhm.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_sickle_cell_mission_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_sickle_cell_mission_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nacp_hiv_art",
+    "canonical_slug": "national-aids-control-programme-free-art",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National AIDS Control Programme (NACP) Free ART & Care",
+        "hi-IN": "राष्ट्रीय एड्स नियंत्रण कार्यक्रम (निःशुल्क एआरटी)",
+        "mr-IN": "राष्ट्रीय एड्स नियंत्रण कार्यक्रम (मोफत ART उपचार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Confidential free HIV testing (ICTC), lifelong Antiretroviral Therapy (ART), and viral load monitoring."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Confidential free HIV testing (ICTC), lifelong Antiretroviral Therapy (ART), and viral load monitoring."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "People living with HIV (PLHIV) and high-risk individuals across India."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://naco.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nacp_hiv_art_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nacp_hiv_art_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nlep_leprosy",
+    "canonical_slug": "national-leprosy-eradication-programme-nlep",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Leprosy Eradication Programme (NLEP) & Reconstructive Aid",
+        "hi-IN": "राष्ट्रीय कुष्ठ रोग उन्मूलन कार्यक्रम (एनएलईपी)",
+        "mr-IN": "राष्ट्रीय कुष्ठरोग निर्मूलन कार्यक्रम (NLEP)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free Multi-Drug Therapy (MDT), MCR footwear, and INR 12,000 welfare allowance for Reconstructive Surgery (RCS)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "disabled"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "varies",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free Multi-Drug Therapy (MDT), MCR footwear, and INR 12,000 welfare allowance for Reconstructive Surgery (RCS)."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Patients diagnosed with leprosy at public health facilities."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nlep.nic.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nlep_leprosy_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nlep_leprosy_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nprd_rare_diseases",
+    "canonical_slug": "national-policy-for-rare-diseases-nprd",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Policy for Rare Diseases (NPRD) Financial Support",
+        "hi-IN": "राष्ट्रीय दुर्लभ रोग नीति (एनपीआरडी) वित्तीय सहायता",
+        "mr-IN": "राष्ट्रीय दुर्मीळ आजार धोरण (NPRD) आर्थिक सहाय्य"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Financial assistance up to INR 50 lakh per patient for treatment of notified rare diseases at Centres of Excellence."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "cash_transfer",
+      "amount_inr": 5000000.0,
+      "amount_status": "published",
+      "unknown_reason": null,
+      "summary": {
+        "translations": {
+          "en-IN": "Financial assistance up to INR 50 lakh per patient for treatment of notified rare diseases at Centres of Excellence."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Patients diagnosed with Group 1/2/3 rare diseases registered at notified Centres of Excellence (e.g., KEM Mumbai)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://rarediseases.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nprd_rare_diseases_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nprd_rare_diseases_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nvhcp_hepatitis",
+    "canonical_slug": "national-viral-hepatitis-control-programme",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Viral Hepatitis Control Programme (NVHCP)",
+        "hi-IN": "राष्ट्रीय वायरल हेपेटाइटिस नियंत्रण कार्यक्रम",
+        "mr-IN": "राष्ट्रीय विषाणूजन्य कावीळ नियंत्रण कार्यक्रम"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free screening, viral load testing, and curative drugs for Hepatitis B & C at public Model Treatment Centres."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free screening, viral load testing, and curative drugs for Hepatitis B & C at public Model Treatment Centres."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All patients with suspected or confirmed Hepatitis B/C."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://nvhcp.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nvhcp_hepatitis_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nvhcp_hepatitis_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nrcp_rabies",
+    "canonical_slug": "national-rabies-control-programme-free-arv",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Rabies Control Programme (Free Anti-Rabies Vaccine)",
+        "hi-IN": "राष्ट्रीय रेबीज नियंत्रण कार्यक्रम (निःशुल्क एआरवी)",
+        "mr-IN": "राष्ट्रीय रेबीज नियंत्रण कार्यक्रम (मोफत लसीकरण)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free Anti-Rabies Vaccine (ARV) and immunoglobulin (RIG) for animal-bite victims at public hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free Anti-Rabies Vaccine (ARV) and immunoglobulin (RIG) for animal-bite victims at public hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Any animal-bite victim visiting Government Hospitals / PHCs / CHCs."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://ncdc.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nrcp_rabies_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nrcp_rabies_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nvbdcp_vector_borne",
+    "canonical_slug": "ncvbdc-malaria-dengue-filaria-control",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Vector Borne Disease Control Programme (Malaria/Dengue/Filaria)",
+        "hi-IN": "राष्ट्रीय वेक्टर जनित रोग नियंत्रण कार्यक्रम",
+        "mr-IN": "राष्ट्रीय कीटकजन्य रोग नियंत्रण कार्यक्रम"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free rapid testing, treatment, LLIN mosquito nets in endemic zones, and filaria morbidity kits."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free rapid testing, treatment, LLIN mosquito nets in endemic zones, and filaria morbidity kits."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Residents in endemic areas and patients presenting with malaria/dengue/filaria."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution",
+      "offline"
+    ],
+    "official_portal_url": "https://ncvbdc.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nvbdcp_vector_borne_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nvbdcp_vector_borne_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nmpb_mental_hospital",
+    "canonical_slug": "district-mental-health-programme-dmhp",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "District Mental Health Programme (DMHP)",
+        "hi-IN": "जिला मानसिक स्वास्थ्य कार्यक्रम (डीएमएचपी)",
+        "mr-IN": "जिल्हा मानसिक आरोग्य कार्यक्रम (DMHP)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Free psychiatric OPD, clinical psychology counselling, and essential psychotropic medicines at District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Free psychiatric OPD, clinical psychology counselling, and essential psychotropic medicines at District Hospitals."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "All citizens seeking mental healthcare at District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nmpb_mental_hospital_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nmpb_mental_hospital_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_notto_organ_transplant",
+    "canonical_slug": "national-organ-transplant-programme-notto",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Organ Transplant Programme (NOTTO / ZTCC Maharashtra)",
+        "hi-IN": "राष्ट्रीय अंग प्रत्यारोपण कार्यक्रम (नोट्टो)",
+        "mr-IN": "राष्ट्रीय अवयव प्रत्यारोपण कार्यक्रम (NOTTO / ZTCC)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Transparent national organ waiting-list registry, donor pledging, and post-transplant support for BPL patients."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual"
+    ],
+    "benefits": {
+      "benefit_type": "unknown",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Transparent national organ waiting-list registry, donor pledging, and post-transplant support for BPL patients."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Patients requiring organ transplants registered via authorised transplant hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "official_portal",
+      "institution"
+    ],
+    "official_portal_url": "https://notto.mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_notto_organ_transplant_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_notto_organ_transplant_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_nppc_palliative_care",
+    "canonical_slug": "national-programme-for-palliative-care-nppc",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "National Programme for Palliative Care (NPPC)",
+        "hi-IN": "राष्ट्रीय प्रशामक देखभाल कार्यक्रम (एनपीपीसी)",
+        "mr-IN": "राष्ट्रीय प्रशामक काळजी कार्यक्रम (NPPC)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Pain relief, symptom support, and home-based palliative care for terminal cancer and chronic life-limiting patients."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "beneficiaries": [
+      "individual",
+      "senior_citizen"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Pain relief, symptom support, and home-based palliative care for terminal cancer and chronic life-limiting patients."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Patients with serious chronic or life-limiting illnesses at public District Hospitals."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "institution"
+    ],
+    "official_portal_url": "https://mohfw.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_nppc_palliative_care_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_nppc_palliative_care_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  },
+  {
+    "scheme_id": "sch_hc_mh_sanjivani_mobile_clinic",
+    "canonical_slug": "maharashtra-mukhymantri-mahila-swasthya-camp",
+    "sector": "healthcare_insurance",
+    "title": {
+      "translations": {
+        "en-IN": "Maharashtra Rural Mobile Medical Units & Health Check-up Camps",
+        "hi-IN": "महाराष्ट्र ग्रामीण मोबाइल मेडिकल यूनिट एवं स्वास्थ्य शिविर",
+        "mr-IN": "महाराष्ट्र ग्रामीण फिरते वैद्यकीय पथक व आरोग्य शिबिरे"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "short_description": {
+      "translations": {
+        "en-IN": "Outreach primary check-ups, lab screening, and specialist camps in remote rural & tribal habitations."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "beneficiaries": [
+      "individual",
+      "household"
+    ],
+    "benefits": {
+      "benefit_type": "in_kind",
+      "amount_inr": null,
+      "amount_status": "unknown",
+      "unknown_reason": "Navigation only: coverage/aid depends on clinical package, income, and hospital/authority approval.",
+      "summary": {
+        "translations": {
+          "en-IN": "Outreach primary check-ups, lab screening, and specialist camps in remote rural & tribal habitations."
+        },
+        "translation_status": {
+          "en-IN": "verified"
+        }
+      }
+    },
+    "eligibility_summary": {
+      "translations": {
+        "en-IN": "Rural and tribal residents of Maharashtra."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "rule_group_id": null,
+    "document_group_ids": [],
+    "application_channels": [
+      "offline"
+    ],
+    "official_portal_url": "https://arogya.maharashtra.gov.in/",
+    "deadline_status": "ongoing",
+    "deadline_date": null,
+    "application_steps": [],
+    "active_version_id": "sch_hc_mh_sanjivani_mobile_clinic_v1",
+    "source_version_ids": [
+      "sv_src_sch_hc_mh_sanjivani_mobile_clinic_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": "2026-12-24T09:00:00Z",
+    "is_synthetic": false
+  }
+]

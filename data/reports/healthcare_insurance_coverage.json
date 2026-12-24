@@ -1,0 +1,22 @@
+{
+  "sector": "healthcare_insurance",
+  "generated_at": "2026-12-24T09:00:00+00:00",
+  "sector_counts": {
+    "schemes": 50,
+    "services": 20,
+    "sources": 70,
+    "source_versions": 70
+  },
+  "total_catalogue_counts": {
+    "schemes": 350,
+    "services": 80,
+    "sources": 430,
+    "source_versions": 430,
+    "document_types": 38,
+    "document_groups": 23,
+    "prerequisite_edges": 41
+  },
+  "workflow_bundles": 2,
+  "lifecycle_status": "DRAFT",
+  "source_verification_status": "PENDING_HUMAN_REVIEW"
+}
