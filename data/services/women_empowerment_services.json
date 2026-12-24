@@ -1,0 +1,552 @@
+[
+  {
+    "service_id": "svc_ladki_bahin_portal",
+    "canonical_slug": "ladki-bahin-portal-ekyc-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "Mukhyamantri Majhi Ladki Bahin Portal & e-KYC",
+        "hi-IN": "लाडकी बहीण पोर्टल पंजीकरण एवं ई-केवाईसी",
+        "mr-IN": "लाडकी बहीण पोर्टल नोंदणी व ई-केवायसी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Online application, Aadhaar e-KYC, and bank DBT status check for Ladki Bahin Yojana."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "WCD Department, Government of Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://ladakibahin.maharashtra.gov.in/",
+    "active_version_id": "svc_ladki_bahin_portal_v1",
+    "source_version_ids": [
+      "sv_svc_ladki_bahin_portal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_pmmvy_anganwadi_reg",
+    "canonical_slug": "pmmvy-anganwadi-mcp-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "PMMVY / Anganwadi MCP Card Registration",
+        "hi-IN": "पीएमएमवीवाई / आंगनवाड़ी एमसीपी पंजीकरण",
+        "mr-IN": "PMMVY / अंगणवाडी MCP कार्ड नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register pregnancy and Mother & Child Protection (MCP) card via Anganwadi or pmmvy.wcd.gov.in."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Women and Child Development",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://pmmvy.wcd.gov.in/",
+    "active_version_id": "svc_pmmvy_anganwadi_reg_v1",
+    "source_version_ids": [
+      "sv_svc_pmmvy_anganwadi_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_mh_marriage_reg",
+    "canonical_slug": "maharashtra-marriage-registration-certificate",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Marriage Registration Certificate (Aaple Sarkar, MH)",
+        "hi-IN": "विवाह पंजीकरण प्रमाणपत्र (महाराष्ट्र)",
+        "mr-IN": "विवाह नोंदणी प्रमाणपत्र (आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official marriage certificate issued by Local Body / Marriage Registrar."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Urban/Rural Local Bodies, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_mh_marriage_reg_v1",
+    "source_version_ids": [
+      "sv_svc_mh_marriage_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_birth_cert_crs",
+    "canonical_slug": "birth-certificate-registration-crs",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Birth Certificate Issuance (CRS / Aaple Sarkar)",
+        "hi-IN": "जन्म प्रमाणपत्र (सीआरएस / आपले सरकार)",
+        "mr-IN": "जन्म दाखला (CRS / आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official birth registration certificate required for second-girl-child PMMVY & Lek Ladki."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Registrar of Births & Deaths (CRS)",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://dc.crsorgi.gov.in/",
+    "active_version_id": "svc_birth_cert_crs_v1",
+    "source_version_ids": [
+      "sv_svc_birth_cert_crs_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_widow_destitute_cert",
+    "canonical_slug": "widow-destitute-status-verification",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "Widow / Destitute Status Verification (Tehsildar / Gram Sevak)",
+        "hi-IN": "विधवा / निराधार स्थिति सत्यापन",
+        "mr-IN": "विधवा / निराधार स्थिती पडताळणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official verification of widow/destitute status for pension and women welfare schemes."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue / Gram Panchayat, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_widow_destitute_cert_v1",
+    "source_version_ids": [
+      "sv_svc_widow_destitute_cert_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_shg_umed_reg",
+    "canonical_slug": "msrlm-umed-shg-federation-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "MSRLM UMED / Women SHG Registration",
+        "hi-IN": "उमेद महिला स्वयंसहायता समूह पंजीकरण",
+        "mr-IN": "उमेद महिला बचत गट नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register rural women Self-Help Group for revolving fund, CIF, and bank linkage."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Maharashtra State Rural Livelihoods Mission (UMED)",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://www.umed.in/",
+    "active_version_id": "svc_shg_umed_reg_v1",
+    "source_version_ids": [
+      "sv_svc_shg_umed_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_one_stop_sakhi",
+    "canonical_slug": "sakhi-one-stop-centre-assistance",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Sakhi One Stop Centre (OSC) Legal, Medical & Shelter Aid",
+        "hi-IN": "सखी वन स्टॉप सेंटर सहायता",
+        "mr-IN": "सखी वन स्टॉप सेंटर मदत सेवा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "24x7 integrated emergency shelter, police, medical, and legal aid for women in distress."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Women and Child Development",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 1,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://wcd.gov.in/women/mission-shakti",
+    "active_version_id": "svc_one_stop_sakhi_v1",
+    "source_version_ids": [
+      "sv_svc_one_stop_sakhi_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_women_helpline_181",
+    "canonical_slug": "women-helpline-181-emergency-dispatch",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "Women Helpline 181 Emergency & Referral Service",
+        "hi-IN": "महिला हेल्पलाइन 181 आपातकालीन सेवा",
+        "mr-IN": "महिला हेल्पलाईन १८१ आपत्कालीन मदत"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Toll-free crisis response and referral to district authorities and One Stop Centres."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Women and Child Development",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 1,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://wcd.gov.in/women/mission-shakti",
+    "active_version_id": "svc_women_helpline_181_v1",
+    "source_version_ids": [
+      "sv_svc_women_helpline_181_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_mavim_cmrc_reg",
+    "canonical_slug": "mavim-cmrc-women-enterprise-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "MAVIM CMRC Women Enterprise & Credit Facilitation",
+        "hi-IN": "माविम सीएमआरसी महिला उद्यम पंजीकरण",
+        "mr-IN": "माविम CMRC महिला उद्योजकता नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Connect rural women with Community Managed Resource Centres for micro-enterprise support."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Mahila Arthik Vikas Mahamandal (MAVIM)",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://mavimindia.org/",
+    "active_version_id": "svc_mavim_cmrc_reg_v1",
+    "source_version_ids": [
+      "sv_svc_mavim_cmrc_reg_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_shebox_complaint",
+    "canonical_slug": "shebox-workplace-harassment-complaint",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "SHe-Box Workplace Harassment Complaint Filing",
+        "hi-IN": "शी-बॉक्स कार्यस्थल शिकायत पंजीकरण",
+        "mr-IN": "शी-बॉक्स कामाच्या ठिकाणी छळ तक्रार नोंदणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Online PoSH Act complaint registration and ICC/LCC status tracking."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Women and Child Development",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 3,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "offline"
+    ],
+    "official_portal_url": "https://shebox.wcd.gov.in/",
+    "active_version_id": "svc_shebox_complaint_v1",
+    "source_version_ids": [
+      "sv_svc_shebox_complaint_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  }
+]

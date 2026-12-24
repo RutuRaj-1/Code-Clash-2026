@@ -1,0 +1,198 @@
+[
+  {
+    "rule_id": "rule_ladki_bahin_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_lb_gender",
+        "operator": "EQ",
+        "fact_key": "gender",
+        "value": "female",
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_lb_domicile",
+        "operator": "EQ",
+        "fact_key": "domicile_state",
+        "value": "MH",
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_lb_age",
+        "operator": "BETWEEN",
+        "fact_key": "age",
+        "value": null,
+        "values": null,
+        "min_value": 21.0,
+        "max_value": 65.0,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_lb_income",
+        "operator": "LTE",
+        "fact_key": "family_annual_income_inr",
+        "value": 250000,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_lb_no_tax",
+        "operator": "EQ",
+        "fact_key": "family_income_tax_payer",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_lb_no_4w",
+        "operator": "EQ",
+        "fact_key": "family_owns_four_wheeler",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  },
+  {
+    "rule_id": "rule_pmmvy_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_pmmvy_gender",
+        "operator": "EQ",
+        "fact_key": "gender",
+        "value": "female",
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_pmmvy_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmmvy_age",
+        "operator": "GTE",
+        "fact_key": "age",
+        "value": 19,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_pmmvy_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmmvy_not_govt",
+        "operator": "EQ",
+        "fact_key": "is_regular_govt_psu_employee",
+        "value": false,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_we_pmmvy_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_pmmvy_child_check",
+        "operator": "OR",
+        "fact_key": null,
+        "value": null,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [
+          {
+            "rule_id": "rule_pmmvy_child1",
+            "operator": "EQ",
+            "fact_key": "pmmvy_child_order",
+            "value": 1,
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [],
+            "evidence_source_version_id": null,
+            "description": null
+          },
+          {
+            "rule_id": "rule_pmmvy_child2_girl",
+            "operator": "AND",
+            "fact_key": null,
+            "value": null,
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [
+              {
+                "rule_id": "rule_pmmvy_c2",
+                "operator": "EQ",
+                "fact_key": "pmmvy_child_order",
+                "value": 2,
+                "values": null,
+                "min_value": null,
+                "max_value": null,
+                "children": [],
+                "evidence_source_version_id": null,
+                "description": null
+              },
+              {
+                "rule_id": "rule_pmmvy_girl",
+                "operator": "EQ",
+                "fact_key": "second_child_gender",
+                "value": "female",
+                "values": null,
+                "min_value": null,
+                "max_value": null,
+                "children": [],
+                "evidence_source_version_id": null,
+                "description": null
+              }
+            ],
+            "evidence_source_version_id": null,
+            "description": null
+          }
+        ],
+        "evidence_source_version_id": null,
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  }
+]

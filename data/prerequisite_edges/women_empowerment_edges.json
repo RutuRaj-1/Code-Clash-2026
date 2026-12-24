@@ -1,0 +1,62 @@
+[
+  {
+    "edge_id": "edge_lb_portal",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_ladki_bahin",
+    "target_service_id": "svc_ladki_bahin_portal",
+    "required_doc_type_id": "doc_ladki_hamipatra",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_lb_domicile",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_ladki_bahin",
+    "target_service_id": "svc_aaple_sarkar_domicile_cert",
+    "required_doc_type_id": "doc_mh_domicile",
+    "edge_type": "ISSUES",
+    "priority": 2,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_lb_income",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_ladki_bahin",
+    "target_service_id": "svc_aaple_sarkar_income_cert",
+    "required_doc_type_id": "doc_income_cert",
+    "edge_type": "ISSUES",
+    "priority": 3,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmmvy_mcp",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_pmmvy",
+    "target_service_id": "svc_pmmvy_anganwadi_reg",
+    "required_doc_type_id": "doc_mcp_card",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmmvy_birth",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_pmmvy",
+    "target_service_id": "svc_birth_cert_crs",
+    "required_doc_type_id": "doc_child_birth_cert",
+    "edge_type": "ISSUES",
+    "priority": 2,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_pmmvy_npci",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_we_pmmvy",
+    "target_service_id": "svc_npci_aadhaar_mapper",
+    "required_doc_type_id": null,
+    "edge_type": "PREREQUISITE_OF",
+    "priority": 3,
+    "is_synthetic": false
+  }
+]

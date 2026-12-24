@@ -1,0 +1,602 @@
+[
+  {
+    "source_version_id": "sv_svc_ladki_bahin_portal_v1",
+    "source_id": "src_svc_ladki_bahin_portal",
+    "content_sha256": "97e0e7ee97553a5f4a0f6f2209edad3c5b83b37ed8ddb024bc68e605b528e472",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_pmmvy_anganwadi_reg_v1",
+    "source_id": "src_svc_pmmvy_anganwadi_reg",
+    "content_sha256": "8a89e4cf02afd8fa3c11d8f9f5f255638506e89b508bb2551cdbeeb19b698bad",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_mh_marriage_reg_v1",
+    "source_id": "src_svc_mh_marriage_reg",
+    "content_sha256": "a00ea1919bf414006fb86ddf4b4905c2a5dc1e38bb85ced7992abcad36e660e6",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_birth_cert_crs_v1",
+    "source_id": "src_svc_birth_cert_crs",
+    "content_sha256": "67810be83e5f0c9f2dc07153364f40ff4a2a2a4e6610b961e61711a24f0cd1c5",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_widow_destitute_cert_v1",
+    "source_id": "src_svc_widow_destitute_cert",
+    "content_sha256": "17cd990187a4bfc8f5843e14530716f4101d64de2042443237ad0463f2b09fc5",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_shg_umed_reg_v1",
+    "source_id": "src_svc_shg_umed_reg",
+    "content_sha256": "2a1deeefe52680c424dc65dbecd3e57ae61da8b3fa5dfc33356336bced344ede",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_one_stop_sakhi_v1",
+    "source_id": "src_svc_one_stop_sakhi",
+    "content_sha256": "43e3dd3a1e79e56c0a105acaa46d09ab3c1b76cb3267d65d6273bfbe9f744c6f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_women_helpline_181_v1",
+    "source_id": "src_svc_women_helpline_181",
+    "content_sha256": "0c9bf69299307ff02e6ad41ba094a90eb9f2002861a62aa9d4729407900c667a",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_mavim_cmrc_reg_v1",
+    "source_id": "src_svc_mavim_cmrc_reg",
+    "content_sha256": "7a1aa2ee256db8cdd7796c88623c50b6a02b3be5e71e38bdeb7b0fb4217648fe",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_shebox_complaint_v1",
+    "source_id": "src_svc_shebox_complaint",
+    "content_sha256": "204433d35cd7e49ba98040e2c15412f0e63ddf8e98fff1fd2c6b839c365b8587",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_ladki_bahin_v1",
+    "source_id": "src_sch_we_ladki_bahin",
+    "content_sha256": "b3c9b0049999f4ccde2c6cd93f84f6a9484bc2ad42b7f6cca0dd69925d2a9f3f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_lek_ladki_v1",
+    "source_id": "src_sch_we_mh_lek_ladki",
+    "content_sha256": "cdec1572129a27f8e92308b77078101c2fee52ff728b3d8b45da00594d3f5b57",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_shubhmangal_vivah_v1",
+    "source_id": "src_sch_we_mh_shubhmangal_vivah",
+    "content_sha256": "7a27343308cbb00c6ce686a687885131388af2ba2436f4fe20e2ce8f86e5a488",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_lic_bima_sakhi_v1",
+    "source_id": "src_sch_we_lic_bima_sakhi",
+    "content_sha256": "c05b45ddfd9269e46c49aee9450ea662ff226b77c3b38705cacb34af94ce4c54",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_widow_rehabilitation_v1",
+    "source_id": "src_sch_we_mh_widow_rehabilitation",
+    "content_sha256": "d4c8f4c926b96e4fb23f32699589418768465e8feada51e7c226545c184984f7",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_tejaswini_micro_grant_v1",
+    "source_id": "src_sch_we_mh_tejaswini_micro_grant",
+    "content_sha256": "6eb05ff27352ded66231cfb1e8fca3f012609f61ec77ea6959d120a4db4a9b09",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_lakhpati_didi_v1",
+    "source_id": "src_sch_we_lakhpati_didi",
+    "content_sha256": "b2e5fea5d18d4907351d4b11d9f6af0727722b4f7afdba8f89f35f65c1d30f7f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_namo_drone_didi_v1",
+    "source_id": "src_sch_we_namo_drone_didi",
+    "content_sha256": "3dbefa557d5baca6dc308b61a467d3b1417c30e304a3cf7cd933b0cfc7ea39bb",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_umed_msrlm_v1",
+    "source_id": "src_sch_we_mh_umed_msrlm",
+    "content_sha256": "924540d98c6f247009d616bdc139326639c2e5138b8341e40a1af1f860a07f32",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_panchayat_mahila_shakti_v1",
+    "source_id": "src_sch_we_mh_panchayat_mahila_shakti",
+    "content_sha256": "480992ec01af23b028caf056757a477a086f422d4944c11d80c9982a0a783121",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_aai_tourism_v1",
+    "source_id": "src_sch_we_mh_aai_tourism",
+    "content_sha256": "ee37a48f87395eac67e0a8bab6e9abd551bf7d87e3af95826e614bd9a0813700",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_udyamini_she_startup_v1",
+    "source_id": "src_sch_we_mh_udyamini_she_startup",
+    "content_sha256": "d9a75e614de490afe6657065f6b8e1de995ba4e94a42795ab6472234a05c6a54",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mahila_coir_yojana_v1",
+    "source_id": "src_sch_we_mahila_coir_yojana",
+    "content_sha256": "cfdba4c5605a1b9f09c8409973b9de9e0e6f51a9a5603c3e0e3d805564439379",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_wep_niti_v1",
+    "source_id": "src_sch_we_wep_niti",
+    "content_sha256": "fc65fed1c6d389878f6d61354a3c0e5bf0f944c0f963c794f8d65fac7758dd73",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mahila_samriddhi_nbcfdc_v1",
+    "source_id": "src_sch_we_mahila_samriddhi_nbcfdc",
+    "content_sha256": "4fc2dc4679367e7f39aabe551b68bed3d1619a02c0a0e48831bb0d7fdee5e76b",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_nstfdc_adivasi_mahila_v1",
+    "source_id": "src_sch_we_nstfdc_adivasi_mahila",
+    "content_sha256": "0ba45daef54a142a3c00fb0fc1b7c5468a9cadaf79a15f3cc6486ae0e3637245",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_tread_women_trade_v1",
+    "source_id": "src_sch_we_tread_women_trade",
+    "content_sha256": "ee1285d346b0ee95f47094ba7389f76cb01a0b8ef19e86a488fb46ef30651c3c",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_dst_wos_kiran_v1",
+    "source_id": "src_sch_we_dst_wos_kiran",
+    "content_sha256": "32110f816553c6a5af1d886d321315fd4f6d67ec61d3df7e342d0bfb28dc7672",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_biotech_biocare_v1",
+    "source_id": "src_sch_we_biotech_biocare",
+    "content_sha256": "a89c9161e3ef7392a61f285cf5f6bfa775af6b8301bc5fad11c57378c84ff97a",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_hirkani_navoudyojika_v1",
+    "source_id": "src_sch_we_mh_hirkani_navoudyojika",
+    "content_sha256": "36a734b707bccc41c96db1f3d06eaf79a459f0d8fe96b32b5fcebed0b5cc111e",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_pmmvy_v1",
+    "source_id": "src_sch_we_pmmvy",
+    "content_sha256": "e534146a20887783d710ea33ab9ca2f0d14747b4be1f278769a0e762c11857c5",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_jsy_maternal_v1",
+    "source_id": "src_sch_we_jsy_maternal",
+    "content_sha256": "74a43a89d01f3f1ce58a5b25cd9182ed3ae093af658c997d726fcc783fbaa449",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_jssk_maternal_v1",
+    "source_id": "src_sch_we_jssk_maternal",
+    "content_sha256": "11ed1fad1765352c58e38c5473fd5834ef44707bae431921845ed73cc65a6fdf",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_poshan_2_saksham_v1",
+    "source_id": "src_sch_we_poshan_2_saksham",
+    "content_sha256": "f650edab12ce42763abefd58983144f7433759cc99155341d718e8fc161a72c5",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_sag_adolescent_girls_v1",
+    "source_id": "src_sch_we_sag_adolescent_girls",
+    "content_sha256": "a8e214c4b6bfa76b130bd26c367cd5395ef131e97db1da4580631cdf0acf9b7f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_beti_bachao_bbbp_v1",
+    "source_id": "src_sch_we_beti_bachao_bbbp",
+    "content_sha256": "3c51c563426d5d28913762d0e60f7f82b1502fe8dfc110b8c0dac266caaa5e1e",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_matrutva_anudan_tribal_v1",
+    "source_id": "src_sch_we_mh_matrutva_anudan_tribal",
+    "content_sha256": "d028e819295dc7dc68258500398c70c4ba1ead33d4c2247025fd5b39b5ceeebd",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_asmita_sanitary_v1",
+    "source_id": "src_sch_we_mh_asmita_sanitary",
+    "content_sha256": "ddbe2f316e87412c2786064a783ad2baddfe55e8700e14fbcc11e24ffb9ed283",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_palna_creche_v1",
+    "source_id": "src_sch_we_palna_creche",
+    "content_sha256": "9f9a385a5ccabc0c2a6cb7bd8526246d69d6a6cf4da4f0313b003c5d07b173c1",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_pmsma_maternal_checkup_v1",
+    "source_id": "src_sch_we_pmsma_maternal_checkup",
+    "content_sha256": "c6a93637edc342b9e7c7859a9aa1ce63eb82244292d2f6c61f55527b828d3506",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mission_shakti_sambal_v1",
+    "source_id": "src_sch_we_mission_shakti_sambal",
+    "content_sha256": "37de500784e2dd2a56ec4a01f30915cbbbb0981f9fc6a2cf193a6a25f664c97a",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_women_helpline_181_v1",
+    "source_id": "src_sch_we_women_helpline_181",
+    "content_sha256": "aa43a0e0405faf07132c961f20c1147c70e1215c2f8f2099760a8c169c4cb677",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_shakti_sadan_shelter_v1",
+    "source_id": "src_sch_we_shakti_sadan_shelter",
+    "content_sha256": "dfc8778c52a28ca497e793b6c7485e8e8e578d55f81bb469142c3b123b729a7f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_sakhi_niwas_hostel_v1",
+    "source_id": "src_sch_we_sakhi_niwas_hostel",
+    "content_sha256": "f732e105fc30d86e6f3641696d083fe524b673d75520d0e7e4b277ec5e0e37fe",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_manodhairya_v1",
+    "source_id": "src_sch_we_mh_manodhairya",
+    "content_sha256": "2d3123b1ef0147cd4ce34add3283df4c8a479ca17ce48df7994b644b93a474e3",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_she_box_portal_v1",
+    "source_id": "src_sch_we_she_box_portal",
+    "content_sha256": "e9b1184e6850d379779ac90002b518744ac7fecccbdac0ee038d9d190bd891c6",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_nari_adalat_v1",
+    "source_id": "src_sch_we_nari_adalat",
+    "content_sha256": "390fcbe0ca25757c71c8a8000b4f4f7e5c645d14c13a3aa72e831e0a0f240a80",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_hub_empowerment_heew_v1",
+    "source_id": "src_sch_we_hub_empowerment_heew",
+    "content_sha256": "26e42ad7e073e7d9613e5d5f93954830e3d40c3038f7d7534892f567b2fb3287",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_nalasa_women_legal_aid_v1",
+    "source_id": "src_sch_we_nalasa_women_legal_aid",
+    "content_sha256": "c8778f6cb707bb46de1c4794b32b39290b99b723e3d4dce27dc45b8d43d4f35e",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_police_damini_v1",
+    "source_id": "src_sch_we_mh_police_damini",
+    "content_sha256": "8a083de6bb61a6585f22bfb58e1207ae3debcb09d5c04fd1c627486e4d3c3b5f",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_kasturba_gandhi_kgbv_v1",
+    "source_id": "src_sch_we_kasturba_gandhi_kgbv",
+    "content_sha256": "5aad194fc83f56d494a6b36e49dd159382456c930b165e796820fe7643a78920",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mahila_shakti_kendra_skill_v1",
+    "source_id": "src_sch_we_mahila_shakti_kendra_skill",
+    "content_sha256": "858840a939b96ff93f270540e27d7eb92d72854a08ff7d4e2fd2b9c7714cb1ab",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_free_higher_edu_girls_v1",
+    "source_id": "src_sch_we_mh_free_higher_edu_girls",
+    "content_sha256": "6f2ca77bc53e864378aa039856577cab6a87acd3270d48540b349c57d2b19877",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_ahilyabai_holkar_bus_v1",
+    "source_id": "src_sch_we_mh_ahilyabai_holkar_bus",
+    "content_sha256": "d92707493244a2e803eb6dc2fe547d91bb6e513c0d097ce0ec9d115e602594bd",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_pmgdisha_women_digital_v1",
+    "source_id": "src_sch_we_pmgdisha_women_digital",
+    "content_sha256": "5ea69d14a1274c5cc633d6d6120cbf5a70a65628e34512a9bb28c8e64ead6abf",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_aicte_techsaksham_v1",
+    "source_id": "src_sch_we_aicte_techsaksham",
+    "content_sha256": "959a7eed2d9829b8fa74e2bcf3732f79bb316e793336432abf6878f68fb29ddc",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_khelo_india_women_v1",
+    "source_id": "src_sch_we_khelo_india_women",
+    "content_sha256": "5ba97f9b88bd137be5f82e8ef422aff74d6f00877277fce47811c2c99e87d832",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_savitribai_girl_cycle_v1",
+    "source_id": "src_sch_we_mh_savitribai_girl_cycle",
+    "content_sha256": "7c34083fd17da2e561816aee9ce38585992d483e8c0029c6fd568f682e4dc274",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mahila_e_haat_gem_v1",
+    "source_id": "src_sch_we_mahila_e_haat_gem",
+    "content_sha256": "0181ce9be6a02e9b8bb3efb4676de64e70f6056ce445f6081e4a203df3918751",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_we_mh_mahila_gramin_udyog_v1",
+    "source_id": "src_sch_we_mh_mahila_gramin_udyog",
+    "content_sha256": "098a0ccbccc25920310eb9f3d8f944d012866aeba2befa7d0d6a2ffe4f0432f6",
+    "retrieved_at": "2026-12-24T08:00:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  }
+]
