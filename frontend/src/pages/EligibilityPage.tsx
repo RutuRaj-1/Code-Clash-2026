@@ -141,11 +141,14 @@ export function EligibilityPage() {
             className="rounded-xl border border-[#CAD9E4] bg-white p-4 text-sm text-[#1B365D]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold">
+              <Link
+                to={`/schemes/${item.scheme_id}`}
+                className="font-bold text-[#075A92] underline"
+              >
                 {resolveMap(item.title, locale, item.scheme_id)}
-              </span>
+              </Link>
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}>
-                {item.is_discovery_only ? "Discovery Only" : item.verdict}
+                {item.is_discovery_only ? "DISCOVERY_ONLY" : item.verdict}
               </span>
             </div>
             {item.is_discovery_only ? (

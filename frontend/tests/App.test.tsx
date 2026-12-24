@@ -540,4 +540,114 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByText("Synthetic Pension")).toBeInTheDocument();
     });
   });
+
+  it("navigates to scheme detail view, displays linked service, and persists scheme selection", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_det_1",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "scheme_details",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    window.localStorage.setItem(
+      "jansetu.session.v1",
+      JSON.stringify({ session_id: mockSession.session_id, guest_token: "tok_det_1" })
+    );
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/v1/sessions/")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(mockSession), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/catalogue/schemes?") || url.endsWith("/api/v1/catalogue/schemes")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              items: [
+                {
+                  id: "sch_1",
+                  scheme_id: "sch_1",
+                  canonical_slug: "shravan-bal",
+                  sector: "social_welfare",
+                  lifecycle_status: "WORKFLOW_READY",
+                  title: { translations: { "en-IN": "Shravan Bal Seva" } },
+                  short_description: { translations: { "en-IN": "Monthly pension." } },
+                },
+              ],
+              total_returned: 1,
+              published_only: true,
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.includes("/api/v1/catalogue/schemes/sch_1") || (url.endsWith("/api/v1/shortlist/select") && init?.method === "POST")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              scheme_id: "sch_1",
+              canonical_slug: "shravan-bal",
+              sector: "social_welfare",
+              title: { "en-IN": "Shravan Bal Seva" },
+              short_description: { "en-IN": "Monthly pension for senior citizens." },
+              jurisdiction: { level: "state", state_code: "MH" },
+              beneficiaries: ["senior_citizen"],
+              benefit: { amount_status: "published", amount_inr: 1500 },
+              application_channels: ["official_portal"],
+              application_steps: [],
+              required_doc_group_ids: [],
+              linked_services: [
+                {
+                  service_id: "svc_inc_1",
+                  canonical_slug: "income-cert",
+                  title: { "en-IN": "Income Certificate" },
+                  service_category: "certificates",
+                  lifecycle_status: "REVIEWED_DISCOVERY",
+                },
+              ],
+              sources: [
+                {
+                  source_id: "src_1",
+                  authority: "Govt of Maharashtra",
+                  official_url: "https://maharashtra.gov.in/",
+                  verification_status: "APPROVED",
+                },
+              ],
+              active_version_id: "ver_1",
+              lifecycle_status: "WORKFLOW_READY",
+              is_discovery_only: false,
+              disclaimer: "Informational civic guidance only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Schemes" }));
+    await waitFor(() => {
+      expect(screen.getByRole("link", { name: "View Details" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("link", { name: "View Details" }));
+    await waitFor(() => {
+      expect(screen.getByText("INR 1500 (published)")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Income Certificate" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Select This Scheme" }));
+    await waitFor(() => {
+      expect(screen.getByText(/Saved "Shravan Bal Seva" to your session/i)).toBeInTheDocument();
+    });
+  });
 });

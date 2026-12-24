@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { fetchPublicServices, type PublicCatalogueItem } from "../api/catalogue";
 import { useSession } from "../state/SessionContext";
 
@@ -129,6 +130,14 @@ export function ServicesDiscoveryPage() {
                   </span>
                 </div>
                 {purpose && <p className="mt-1.5 text-sm text-[#475569]">{purpose}</p>}
+                <div className="mt-2.5 flex items-center gap-3">
+                  <Link
+                    to={`/services/${item.id}`}
+                    className="text-xs font-semibold text-[#075A92] underline"
+                  >
+                    View Details
+                  </Link>
+                </div>
               </li>
             );
           })}

@@ -51,7 +51,7 @@ class Settings(BaseSettings):
 
     # LLM Intent Extraction (server-side only)
     gemini_api_key: str = Field(default="")
-    gemini_model: str = Field(default="gemini-2.5-flash")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite")
     sarvam_llm_model: str = Field(default="sarvam-105b-conversations")
     llm_timeout_seconds: float = Field(default=10.0, ge=1.0)
 

@@ -2,7 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
 import { EligibilityPage } from "./pages/EligibilityPage";
 import { NeedIntakePage } from "./pages/NeedIntakePage";
+import { SchemeDetailPage } from "./pages/SchemeDetailPage";
 import { SchemesDiscoveryPage } from "./pages/SchemesDiscoveryPage";
+import { ServiceDetailPage } from "./pages/ServiceDetailPage";
 import { ServicesDiscoveryPage } from "./pages/ServicesDiscoveryPage";
 import { StagePlaceholderPage } from "./pages/StagePlaceholderPage";
 import { SessionProvider } from "./state/SessionContext";
@@ -14,7 +16,9 @@ export function AppRoutes() {
         <Route path="/" element={<NeedIntakePage />} />
         <Route path="/need" element={<NeedIntakePage />} />
         <Route path="/schemes" element={<SchemesDiscoveryPage />} />
+        <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
         <Route path="/services" element={<ServicesDiscoveryPage />} />
+        <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
         <Route path="/eligibility" element={<EligibilityPage />} />
         <Route
           path="/documents"
