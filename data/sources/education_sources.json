@@ -1,0 +1,546 @@
+[
+  {
+    "source_id": "src_svc_nsp_otr_registration",
+    "authority": "Ministry of Electronics & IT / NSP",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_mahadbt_profile_reg",
+    "authority": "Government of Maharashtra (MahaDBT)",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_aaple_sarkar_caste_cert",
+    "authority": "Revenue Department, Maharashtra",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_barti_caste_validity",
+    "authority": "SJSA / Tribal / OBC Welfare, Maharashtra",
+    "official_url": "https://barti.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_aaple_sarkar_ncl",
+    "authority": "Revenue Department, Maharashtra",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_aaple_sarkar_ews_cert",
+    "authority": "Revenue Department, Maharashtra",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_npci_aadhaar_mapper",
+    "authority": "NPCI / Participating Banks",
+    "official_url": "https://www.npci.org.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_digilocker_marksheet",
+    "authority": "Ministry of Electronics & IT (DigiLocker)",
+    "official_url": "https://www.digilocker.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_apaar_id_generation",
+    "authority": "Ministry of Education",
+    "official_url": "https://apaar.education.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_cet_cell_cap_allotment",
+    "authority": "State Common Entrance Test Cell, Maharashtra",
+    "official_url": "https://cetcell.mahacet.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_gap_affidavit_tehsil",
+    "authority": "Revenue / Tehsil Executive Magistrate",
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_bonafide_institute_verify",
+    "authority": "Respective School / College / University",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_msbshse_migration",
+    "authority": "Maharashtra State Board (MSBSHSE)",
+    "official_url": "https://www.mahahsscboard.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_nad_degree_verify",
+    "authority": "Ministry of Education / UGC",
+    "official_url": "https://www.abc.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_skill_india_digital_reg",
+    "authority": "Ministry of Skill Development & Entrepreneurship",
+    "official_url": "https://www.skillindiadigital.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_nats_naps_reg",
+    "authority": "MSDE / Ministry of Education",
+    "official_url": "https://nats.education.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_pm_vidyalaxmi_portal",
+    "authority": "Department of Higher Education / DFS",
+    "official_url": "https://pmvidyalaxmi.co.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_minority_self_decl",
+    "authority": "Minorities Development Department",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_rcsm",
+    "authority": "Directorate of Higher / Technical Education, Maharashtra (MahaDBT)",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_punjab_deshmukh",
+    "authority": "Directorate of Higher / Technical Education, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_post_matric_sc",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_freeship_sc",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_post_matric_st",
+    "authority": "Tribal Development Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_freeship_st",
+    "authority": "Tribal Development Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_post_matric_obc",
+    "authority": "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_freeship_obc",
+    "authority": "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_post_matric_vjnt",
+    "authority": "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_post_matric_sbc",
+    "authority": "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_minority_tech",
+    "authority": "Minorities Development Department / DTE, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_eklavya_pg",
+    "authority": "Directorate of Higher Education (DHE), Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mahadbt_vocational_training",
+    "authority": "Skill Development / SJSA / OBC Welfare, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_rajarshi_shahu_foreign",
+    "authority": "SJSA / Tribal / OBC Welfare, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_usp_csss",
+    "authority": "Department of Higher Education, Ministry of Education",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_usp_csis",
+    "authority": "Department of Higher Education, Ministry of Education",
+    "official_url": "https://www.jansamarth.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_usp_jk_ladakh",
+    "authority": "AICTE / Ministry of Education",
+    "official_url": "https://www.aicte-india.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_vidyalaxmi",
+    "authority": "Department of Higher Education / DFS",
+    "official_url": "https://pmvidyalaxmi.co.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_aicte_pragati",
+    "authority": "All India Council for Technical Education (AICTE)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_aicte_saksham",
+    "authority": "All India Council for Technical Education (AICTE)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_aicte_swanath",
+    "authority": "All India Council for Technical Education (AICTE)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_ishan_uday_ner",
+    "authority": "University Grants Commission (UGC)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_ugc_pg_single_girl",
+    "authority": "University Grants Commission (UGC)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_yasasvi_top_class",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_top_class_sc",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_top_class_st",
+    "authority": "Ministry of Tribal Affairs (MoTA)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_nmmss",
+    "authority": "Department of School Education and Literacy (MoE)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pre_matric_sc",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pre_matric_st",
+    "authority": "Ministry of Tribal Affairs (MoTA)",
+    "official_url": "https://tribal.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pm_yasasvi_pre_matric",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pre_matric_disability",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_post_matric_disability",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_top_class_disability",
+    "authority": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+    "official_url": "https://scholarships.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_savitribai_phule_girls",
+    "authority": "SJSA / OBC Welfare, Maharashtra",
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_swadhar_hostel",
+    "authority": "Social Justice and Special Assistance Department, Maharashtra",
+    "official_url": "https://sjsa.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_pandit_dindayal_swayam",
+    "authority": "Tribal Development Department, Maharashtra",
+    "official_url": "https://swayam.mahaonline.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_gyanjyoti_aadhar",
+    "authority": "OBC, SEBC, VJNT & SBC Welfare Department, Maharashtra",
+    "official_url": "https://obcwelfare.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_rte_25_maharashtra",
+    "authority": "School Education and Sports Department, Maharashtra",
+    "official_url": "https://student.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pmrf_research",
+    "authority": "Ministry of Education",
+    "official_url": "https://www.pmrf.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_national_overseas_sc",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://nosmsje.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_national_overseas_st",
+    "authority": "Ministry of Tribal Affairs (MoTA)",
+    "official_url": "https://overseas.tribal.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_nf_sc_fellowship",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_nf_obc_fellowship",
+    "authority": "Ministry of Social Justice and Empowerment",
+    "official_url": "https://socialjustice.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_inspire_she",
+    "authority": "Department of Science and Technology (DST)",
+    "official_url": "https://online-inspire.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_pmkvy_4",
+    "authority": "Ministry of Skill Development and Entrepreneurship (MSDE)",
+    "official_url": "https://www.skillindiadigital.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_naps_apprenticeship",
+    "authority": "Ministry of Skill Development and Entrepreneurship (MSDE)",
+    "official_url": "https://www.apprenticeshipindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_nats_apprenticeship",
+    "authority": "Ministry of Education (BOAT)",
+    "official_url": "https://nats.education.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_barti_sarthi_coaching",
+    "authority": "BARTI / SARTHI / MAHAJYOTI, Government of Maharashtra",
+    "official_url": "https://barti.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_mh_pmkuva_skill",
+    "authority": "Maharashtra State Skill Development Society (MSSDS)",
+    "official_url": "https://kaushalya.mahaswayam.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_edu_ugc_savitribai_phd",
+    "authority": "University Grants Commission (UGC)",
+    "official_url": "https://www.ugc.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  }
+]

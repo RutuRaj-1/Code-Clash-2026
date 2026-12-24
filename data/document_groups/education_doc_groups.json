@@ -1,0 +1,189 @@
+[
+  {
+    "group_id": "dg_edu_rcsm_fresh",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "MahaDBT RCSM Fresh Application Documents"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "rule_cond_rcsm_fresh",
+      "operator": "EQ",
+      "fact_key": "application_type",
+      "value": "fresh",
+      "values": null,
+      "min_value": null,
+      "max_value": null,
+      "children": [],
+      "evidence_source_version_id": null,
+      "description": null
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_aadhaar",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_mh_domicile",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_income_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_cap_allotment",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_fee_receipt",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_marksheet_10_12",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_leaving_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_ration_card_family",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_bank_passbook",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_edu_rcsm_renewal",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "MahaDBT RCSM Renewal Documents"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "rule_cond_rcsm_renewal",
+      "operator": "EQ",
+      "fact_key": "application_type",
+      "value": "renewal",
+      "values": null,
+      "min_value": null,
+      "max_value": null,
+      "children": [],
+      "evidence_source_version_id": null,
+      "description": null
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_prev_year_marksheet",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_income_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_fee_receipt",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_edu_rcsm_gap",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Gap Affidavit (If Academic Gap Exists)"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "rule_cond_has_gap",
+      "operator": "EQ",
+      "fact_key": "has_academic_gap",
+      "value": true,
+      "values": null,
+      "min_value": null,
+      "max_value": null,
+      "children": [],
+      "evidence_source_version_id": null,
+      "description": null
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_gap_affidavit",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_edu_csss_docs",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "PM-USP CSSS NSP OTR, Academic, Income & NPCI Bank Documents"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_nsp_otr",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_aadhaar",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_marksheet_10_12",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_income_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_bank_passbook",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  }
+]
