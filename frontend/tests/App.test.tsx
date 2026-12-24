@@ -400,4 +400,144 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
     });
     expect(fetchMock).toHaveBeenCalled();
   });
+
+  it("renders /eligibility adaptive questionnaire, confirms MCQ fact, and shows tri-state shortlist", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_elig_ui",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "eligibility",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    window.localStorage.setItem(
+      "jansetu.session.v1",
+      JSON.stringify({ session_id: mockSession.session_id, guest_token: "tok_elig_ui" })
+    );
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/v1/sessions/")) {
+        return Promise.resolve(
+          new Response(JSON.stringify(mockSession), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.includes("/api/v1/eligibility/questionnaire")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              session_id: mockSession.session_id,
+              eligible: [],
+              needs_info: [
+                {
+                  scheme_id: "sch_1",
+                  scheme_version_id: "v1",
+                  title: { "en-IN": "Synthetic Pension" },
+                  lifecycle_status: "WORKFLOW_READY",
+                  verdict: "UNKNOWN",
+                  is_discovery_only: false,
+                  satisfied_rules: [],
+                  unmet_rules: [],
+                  unknown_rules: [{ rule_id: "r1", operator: "EQ", verdict: "UNKNOWN", fact_key: "state_of_residence", explanation: "Missing state" }],
+                  disclaimer: "Preliminary screening only.",
+                },
+              ],
+              unmet: [],
+              discovery_only: [
+                {
+                  scheme_id: "sch_disc",
+                  scheme_version_id: "v2",
+                  title: { "en-IN": "Discovery Only Program" },
+                  lifecycle_status: "REVIEWED_DISCOVERY",
+                  verdict: "UNKNOWN",
+                  is_discovery_only: true,
+                  satisfied_rules: [],
+                  unmet_rules: [],
+                  unknown_rules: [],
+                  disclaimer: "Preliminary screening only.",
+                },
+              ],
+              next_questions: [
+                {
+                  fact_key: "state_of_residence",
+                  input_type: "multiple_choice",
+                  prompt: { "en-IN": "Which state do you live in?" },
+                  help_text: {},
+                  options: [{ value: "MH", label: { "en-IN": "Maharashtra" } }],
+                  high_impact_confirmation: true,
+                  used_by_scheme_ids: ["sch_1"],
+                },
+              ],
+              confirmed_facts: [],
+              skipped_fact_keys: [],
+              disclaimer: "Preliminary screening only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.endsWith("/api/v1/eligibility/facts") && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              session_id: mockSession.session_id,
+              eligible: [
+                {
+                  scheme_id: "sch_1",
+                  scheme_version_id: "v1",
+                  title: { "en-IN": "Synthetic Pension" },
+                  lifecycle_status: "WORKFLOW_READY",
+                  verdict: "PASS",
+                  is_discovery_only: false,
+                  satisfied_rules: [{ rule_id: "r1", operator: "EQ", verdict: "PASS", fact_key: "state_of_residence", explanation: "Observed MH -> PASS" }],
+                  unmet_rules: [],
+                  unknown_rules: [],
+                  disclaimer: "Preliminary screening only.",
+                },
+              ],
+              needs_info: [],
+              unmet: [],
+              discovery_only: [],
+              next_questions: [],
+              confirmed_facts: [
+                {
+                  fact_id: "f1",
+                  session_id: mockSession.session_id,
+                  fact_key: "state_of_residence",
+                  value: "MH",
+                  value_type: "string",
+                  provenance: "user_mcq",
+                  explicit_confirmation: true,
+                  confirmed_at: new Date().toISOString(),
+                },
+              ],
+              skipped_fact_keys: [],
+              disclaimer: "Preliminary screening only.",
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Eligibility" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Which state do you live in?")).toBeInTheDocument();
+      expect(screen.getByText("Discovery Only Program")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Maharashtra" }));
+    await waitFor(() => {
+      expect(screen.getByText(/Potentially Eligible \(Preliminary Screening\)/i)).toBeInTheDocument();
+      expect(screen.getByText("Synthetic Pension")).toBeInTheDocument();
+    });
+  });
 });
