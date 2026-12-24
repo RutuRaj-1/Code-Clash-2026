@@ -1,0 +1,22 @@
+{
+  "sector": "energy_ev",
+  "generated_at": "2026-12-24T06:30:00+00:00",
+  "sector_counts": {
+    "schemes": 50,
+    "services": 4,
+    "sources": 54,
+    "source_versions": 54
+  },
+  "total_catalogue_counts": {
+    "schemes": 100,
+    "services": 8,
+    "sources": 108,
+    "source_versions": 108,
+    "document_types": 13,
+    "document_groups": 7,
+    "prerequisite_edges": 10
+  },
+  "workflow_bundles": 2,
+  "lifecycle_status": "DRAFT",
+  "source_verification_status": "PENDING_HUMAN_REVIEW"
+}

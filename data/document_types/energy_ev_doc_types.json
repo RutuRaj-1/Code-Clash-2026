@@ -1,0 +1,116 @@
+[
+  {
+    "doc_type_id": "doc_electricity_bill",
+    "name": {
+      "translations": {
+        "en-IN": "Latest Electricity Bill (with Consumer Number)",
+        "hi-IN": "बिजली बिल",
+        "mr-IN": "वीज बिल (ग्राहक क्रमांकासह)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "residence",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_property_ownership",
+    "name": {
+      "translations": {
+        "en-IN": "Residential Roof / Property Ownership Proof",
+        "hi-IN": "संपत्ति स्वामित्व प्रमाण",
+        "mr-IN": "मालमत्ता मालकी पुरावा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "land",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_almm_dcr_cert",
+    "name": {
+      "translations": {
+        "en-IN": "ALMM / DCR Solar Module Certificate & Net Meter Report",
+        "hi-IN": "एएलएमएम / डीसीआर प्रमाणपत्र",
+        "mr-IN": "ALMM / DCR सौर पॅनेल प्रमाणपत्र"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "other",
+    "issuing_service_id": "svc_msedcl_net_metering",
+    "generated_during_application": true,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_ev_invoice",
+    "name": {
+      "translations": {
+        "en-IN": "EV Dealer Proforma / Tax Invoice",
+        "hi-IN": "ईवी डीलर चालान",
+        "mr-IN": "ईव्ही डीलर इनव्हॉइस"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "other",
+    "issuing_service_id": null,
+    "generated_during_application": false,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_vahan_rc",
+    "name": {
+      "translations": {
+        "en-IN": "Vahan Registration Certificate (RC) & e-Voucher",
+        "hi-IN": "वाहन पंजीकरण प्रमाणपत्र (RC)",
+        "mr-IN": "वाहन नोंदणी प्रमाणपत्र (RC)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "other",
+    "issuing_service_id": "svc_vahan_ev_registration",
+    "generated_during_application": true,
+    "is_synthetic": false
+  },
+  {
+    "doc_type_id": "doc_commercial_permit",
+    "name": {
+      "translations": {
+        "en-IN": "Commercial Vehicle Permit / Fleet Registration",
+        "hi-IN": "वाणिज्यिक वाहन परमिट",
+        "mr-IN": "व्यावसायिक वाहन परवाना"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "category": "other",
+    "issuing_service_id": "svc_vahan_ev_registration",
+    "generated_during_application": false,
+    "is_synthetic": false
+  }
+]

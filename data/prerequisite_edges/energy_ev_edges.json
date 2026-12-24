@@ -1,0 +1,42 @@
+[
+  {
+    "edge_id": "edge_surya_msedcl_net_meter",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ev_pm_surya_ghar",
+    "target_service_id": "svc_msedcl_net_metering",
+    "required_doc_type_id": "doc_almm_dcr_cert",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_surya_aadhaar_update",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ev_pm_surya_ghar",
+    "target_service_id": "svc_uidai_aadhaar_update",
+    "required_doc_type_id": "doc_aadhaar",
+    "edge_type": "CORRECTS",
+    "priority": 2,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_edrive_vahan_reg",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ev_pm_e_drive",
+    "target_service_id": "svc_vahan_ev_registration",
+    "required_doc_type_id": "doc_vahan_rc",
+    "edge_type": "ISSUES",
+    "priority": 1,
+    "is_synthetic": false
+  },
+  {
+    "edge_id": "edge_edrive_aadhaar_update",
+    "source_entity_type": "scheme",
+    "source_entity_id": "sch_ev_pm_e_drive",
+    "target_service_id": "svc_uidai_aadhaar_update",
+    "required_doc_type_id": "doc_aadhaar",
+    "edge_type": "CORRECTS",
+    "priority": 2,
+    "is_synthetic": false
+  }
+]

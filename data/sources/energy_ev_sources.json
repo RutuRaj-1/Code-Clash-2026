@@ -1,0 +1,434 @@
+[
+  {
+    "source_id": "src_svc_msedcl_net_metering",
+    "authority": "MSEDCL (Maharashtra State Electricity Distribution Co. Ltd.)",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_vahan_ev_registration",
+    "authority": "Ministry of Road Transport and Highways / State RTO",
+    "official_url": "https://vahan.parivahan.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_msedcl_agri_solar_pump",
+    "authority": "MSEDCL / MEDA, Government of Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_svc_lpg_ekyc_ujjwala",
+    "authority": "Ministry of Petroleum & Natural Gas / OMCs",
+    "official_url": "https://www.pmuy.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_surya_ghar",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://www.pmsuryaghar.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_surya_ghar_rwa",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://www.pmsuryaghar.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_msedcl_net_metering",
+    "authority": "Maharashtra State Electricity Distribution Co. Ltd. (MSEDCL)",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mahaurja_grid_solar_inst",
+    "authority": "Maharashtra Energy Development Agency (MEDA)",
+    "official_url": "https://www.mahaurja.com/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mnre_offgrid_solar",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_janman_solar",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_solar_park_scheme",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_national_green_hydrogen",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://nghm.mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mahaurja_wind_solar_hybrid",
+    "authority": "Maharashtra Energy Development Agency (MEDA)",
+    "official_url": "https://www.mahaurja.com/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mnre_small_hydro",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_kusum_a",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://pmkusum.mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_kusum_b",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://pmkusum.mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_kusum_c",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://pmkusum.mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_magel_tyala_solar",
+    "authority": "MSEDCL / Government of Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_mskv_2",
+    "authority": "MSEB Solar Agro Power Ltd. / MSEDCL",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_atal_solar_pump",
+    "authority": "MSEDCL / MEDA, Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_baliraja_free_power",
+    "authority": "Energy Department, Government of Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mnre_solar_cold_storage",
+    "authority": "MNRE / Ministry of Agriculture & Farmers Welfare",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mnre_solar_dryer",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_eesl_agdsm",
+    "authority": "Energy Efficiency Services Limited (EESL)",
+    "official_url": "https://www.eeslindia.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_e_drive",
+    "authority": "Ministry of Heavy Industries (MHI)",
+    "official_url": "https://pmedrive.heavyindustries.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_ebus_sewa",
+    "authority": "Ministry of Housing and Urban Affairs (MoHUA)",
+    "official_url": "https://mohua.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_ebus_sewa_psm",
+    "authority": "Ministry of Heavy Industries (MHI)",
+    "official_url": "https://heavyindustries.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_ev_policy",
+    "authority": "Transport Department, Government of Maharashtra",
+    "official_url": "https://transport.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_ev_charging",
+    "authority": "Industries & Energy Department, Maharashtra",
+    "official_url": "https://www.mahaurja.com/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_pink_erickshaw",
+    "authority": "Women and Child Development Department, Maharashtra",
+    "official_url": "https://womenchild.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_msrtc_e_bus",
+    "authority": "Maharashtra State Road Transport Corporation (MSRTC)",
+    "official_url": "https://msrtc.maharashtra.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pli_acc_battery",
+    "authority": "Ministry of Heavy Industries (MHI)",
+    "official_url": "https://heavyindustries.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pli_auto_ev",
+    "authority": "Ministry of Heavy Industries (MHI)",
+    "official_url": "https://heavyindustries.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_spmei_e_passenger",
+    "authority": "Ministry of Heavy Industries (MHI)",
+    "official_url": "https://heavyindustries.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_ujjwala_2",
+    "authority": "Ministry of Petroleum and Natural Gas (MoPNG)",
+    "official_url": "https://www.pmuy.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pmuy_refill_subsidy",
+    "authority": "Ministry of Petroleum and Natural Gas (MoPNG)",
+    "official_url": "https://www.pmuy.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_gobardhan",
+    "authority": "Department of Drinking Water and Sanitation / MNRE",
+    "official_url": "https://gobardhan.co.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_satat_cbg",
+    "authority": "Ministry of Petroleum and Natural Gas (MoPNG)",
+    "official_url": "https://satat.co.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_national_bioenergy_biogas",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://biogas.mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_national_bioenergy_biomass",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_national_bioenergy_wte",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mnre_improved_cookstove",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://mnre.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_powerloom_subsidy",
+    "authority": "Textiles & Energy Department, Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_industrial_power_concession",
+    "authority": "Industries & Energy Department, Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_rdss_grid_modernisation",
+    "authority": "Ministry of Power",
+    "official_url": "https://powermin.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_saubhagya_last_mile",
+    "authority": "Ministry of Power / REC",
+    "official_url": "https://powermin.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mh_kutir_jyoti",
+    "authority": "MSEDCL / Energy Department, Maharashtra",
+    "official_url": "https://www.mahadiscom.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_pm_surya_ghar_model_village",
+    "authority": "Ministry of New and Renewable Energy (MNRE)",
+    "official_url": "https://www.pmsuryaghar.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_ujala_led",
+    "authority": "Energy Efficiency Services Limited (EESL)",
+    "official_url": "https://www.eeslindia.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_slnp_street_light",
+    "authority": "Energy Efficiency Services Limited (EESL)",
+    "official_url": "https://www.eeslindia.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_bee_msme_efficiency",
+    "authority": "Bureau of Energy Efficiency (BEE)",
+    "official_url": "https://beeindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_bee_ecbc_buildings",
+    "authority": "Bureau of Energy Efficiency (BEE)",
+    "official_url": "https://beeindia.gov.in/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_eesl_beep",
+    "authority": "Energy Efficiency Services Limited (EESL)",
+    "official_url": "https://www.eeslindia.org/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  },
+  {
+    "source_id": "src_sch_ev_mahaurja_energy_audit",
+    "authority": "Maharashtra Energy Development Agency (MEDA)",
+    "official_url": "https://www.mahaurja.com/",
+    "source_type": "portal",
+    "verification_status": "PENDING",
+    "is_synthetic": false
+  }
+]

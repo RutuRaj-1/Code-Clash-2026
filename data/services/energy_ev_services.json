@@ -1,0 +1,222 @@
+[
+  {
+    "service_id": "svc_msedcl_net_metering",
+    "canonical_slug": "msedcl-rooftop-solar-net-metering-service",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "MSEDCL Rooftop Solar Technical Feasibility & Net Metering",
+        "hi-IN": "महावितरण रूफटॉप सोलर नेट मीटरिंग सेवा",
+        "mr-IN": "महावितरण रूफटॉप सोलर नेट मीटरिंग व तांत्रिक मान्यता"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "DISCOM technical feasibility approval, inspection, and bi-directional net meter installation."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "MSEDCL (Maharashtra State Electricity Distribution Co. Ltd.)",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.mahadiscom.in/",
+    "active_version_id": "svc_msedcl_net_metering_v1",
+    "source_version_ids": [
+      "sv_svc_msedcl_net_metering_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_vahan_ev_registration",
+    "canonical_slug": "vahan-rto-ev-registration-and-tax-exemption",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "Parivahan / Vahan EV Registration & Road Tax Exemption",
+        "hi-IN": "वाहन पोर्टल ईवी पंजीकरण एवं कर छूट",
+        "mr-IN": "वाहन पोर्टल ईव्ही नोंदणी व रोड टॅक्स सवलत"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "RTO registration of electric vehicles on Vahan 4.0 and Aadhaar e-voucher validation."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Road Transport and Highways / State RTO",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 3,
+      "max_days": 10,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://vahan.parivahan.gov.in/",
+    "active_version_id": "svc_vahan_ev_registration_v1",
+    "source_version_ids": [
+      "sv_svc_vahan_ev_registration_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_msedcl_agri_solar_pump",
+    "canonical_slug": "msedcl-agricultural-solar-pump-survey",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "MSEDCL / MEDA Agricultural Solar Pump Application & Survey",
+        "hi-IN": "महावितरण सौर कृषि पंप आवेदन एवं सर्वेक्षण",
+        "mr-IN": "महावितरण सौर कृषी पंप अर्ज व सर्वेक्षण"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Site survey, pump capacity allocation, and vendor assignment for agricultural solar pumps."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "MSEDCL / MEDA, Government of Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 45,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.mahadiscom.in/",
+    "active_version_id": "svc_msedcl_agri_solar_pump_v1",
+    "source_version_ids": [
+      "sv_svc_msedcl_agri_solar_pump_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_lpg_ekyc_ujjwala",
+    "canonical_slug": "pmuy-lpg-aadhaar-ekyc-verification",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "PMUY / OMC Aadhaar e-KYC & LPG Connection Verification",
+        "hi-IN": "पीएमयूवाई एलपीजी आधार ई-केवाईसी सत्यापन",
+        "mr-IN": "पीएमयूवाय एलपीजी आधार ई-केवायसी पडताळणी"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Biometric/OTP Aadhaar e-KYC and de-duplication check at LPG distributor/portal."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of Petroleum & Natural Gas / OMCs",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 3,
+      "max_days": 7,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.pmuy.gov.in/",
+    "active_version_id": "svc_lpg_ekyc_ujjwala_v1",
+    "source_version_ids": [
+      "sv_svc_lpg_ekyc_ujjwala_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "source_version_id": "sv_svc_msedcl_net_metering_v1",
+    "source_id": "src_svc_msedcl_net_metering",
+    "content_sha256": "73ede1ae08112e0dfc5bb9a44f2d8359d0a65a17c3f08f24787feb957ea9d4bd",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_vahan_ev_registration_v1",
+    "source_id": "src_svc_vahan_ev_registration",
+    "content_sha256": "426aff79af348608f0bd93194b37a3959a0528824da0a3286d55f8af1bf8d581",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_msedcl_agri_solar_pump_v1",
+    "source_id": "src_svc_msedcl_agri_solar_pump",
+    "content_sha256": "5513cbe66d091bc0f447791beb15b43e8d8cf71480b919cc35425e552e81dda2",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_svc_lpg_ekyc_ujjwala_v1",
+    "source_id": "src_svc_lpg_ekyc_ujjwala",
+    "content_sha256": "ae3a4231d3c17889edce9e290754561ee7219d226c95593bb75066cd00de188e",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_surya_ghar_v1",
+    "source_id": "src_sch_ev_pm_surya_ghar",
+    "content_sha256": "c96142ee4d19dbfc8374e06c89a336efa86b52feaab1d38cb1f3075d64632e95",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_surya_ghar_rwa_v1",
+    "source_id": "src_sch_ev_pm_surya_ghar_rwa",
+    "content_sha256": "78cdc6335c937ae22853557604b493bf4fec18435cf54e4a164e6abed8ef946a",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_msedcl_net_metering_v1",
+    "source_id": "src_sch_ev_msedcl_net_metering",
+    "content_sha256": "7459c4ba536bc741d28bddbc82ae3d1dc8826d4596edc4454508155aa01c42d8",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mahaurja_grid_solar_inst_v1",
+    "source_id": "src_sch_ev_mahaurja_grid_solar_inst",
+    "content_sha256": "fbf7dbc621e4558759b08b9610773336db5ff5ae751b40377431b983c15a5d91",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mnre_offgrid_solar_v1",
+    "source_id": "src_sch_ev_mnre_offgrid_solar",
+    "content_sha256": "e2c39d40e1654fd9a466324273899c2ddc3dc910eddca25817f1d30d60898f04",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_janman_solar_v1",
+    "source_id": "src_sch_ev_pm_janman_solar",
+    "content_sha256": "44b89f9db06d9d28afb6406e067764c2dcb1f06ceb9f78c8841a2831843c4a8a",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_solar_park_scheme_v1",
+    "source_id": "src_sch_ev_solar_park_scheme",
+    "content_sha256": "22f18d3ab5fde148f07b5e623bc0b9443c69627ca7829f3db6caf871fa8adb6a",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_national_green_hydrogen_v1",
+    "source_id": "src_sch_ev_national_green_hydrogen",
+    "content_sha256": "d43b403d17774e60acce7ee9a378004e2178cd9938832c3e6edfd13f73590176",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mahaurja_wind_solar_hybrid_v1",
+    "source_id": "src_sch_ev_mahaurja_wind_solar_hybrid",
+    "content_sha256": "1ef67417b0422ed02b306cc2bbb51b4c54f1167e9632152fd5849914ee2482d8",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mnre_small_hydro_v1",
+    "source_id": "src_sch_ev_mnre_small_hydro",
+    "content_sha256": "f26dc9973f6e42ac7440d5645250589e71ba290c8d6129e02dce0a5dbdfdca58",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_kusum_a_v1",
+    "source_id": "src_sch_ev_pm_kusum_a",
+    "content_sha256": "46687622245ae8c08c2c5528417137912e6c99d119f8b07ba2772536f9a282fa",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_kusum_b_v1",
+    "source_id": "src_sch_ev_pm_kusum_b",
+    "content_sha256": "ccfcb6ab590958660ef6c19b4b289782b000411f37c0634940de980658d61fbd",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_kusum_c_v1",
+    "source_id": "src_sch_ev_pm_kusum_c",
+    "content_sha256": "3181cab6cd98f5187197b741b041031e7ebdba69a01efaa6e8c4fceb3ade87b7",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_magel_tyala_solar_v1",
+    "source_id": "src_sch_ev_mh_magel_tyala_solar",
+    "content_sha256": "633ae51165b50d760fc8c4820340bdcb186428ff80e2433158526ae6f4587a7d",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_mskv_2_v1",
+    "source_id": "src_sch_ev_mh_mskv_2",
+    "content_sha256": "d5759a931291409f5d66c20a6ecfc951eb9c658478ce80357236cfe38157d861",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_atal_solar_pump_v1",
+    "source_id": "src_sch_ev_mh_atal_solar_pump",
+    "content_sha256": "767b8f14991c32ffb45b4d9557838780a9e522988c988d6bc6f825119ff07c54",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_baliraja_free_power_v1",
+    "source_id": "src_sch_ev_mh_baliraja_free_power",
+    "content_sha256": "98329307f0fa9bce476bb9a00b807fd141b858ebb82256febb3331d699bf2ef7",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mnre_solar_cold_storage_v1",
+    "source_id": "src_sch_ev_mnre_solar_cold_storage",
+    "content_sha256": "00d9d231a4509dc549f4e2e9e8612c3b4d03b167e0e5a503ca01eba51323fc4f",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mnre_solar_dryer_v1",
+    "source_id": "src_sch_ev_mnre_solar_dryer",
+    "content_sha256": "51c642e16eacfbc7a789097672f4e99398f7d712aad6d88631915a72138ed7cd",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_eesl_agdsm_v1",
+    "source_id": "src_sch_ev_eesl_agdsm",
+    "content_sha256": "0a6f986deb612fdda446f421be3aa1374aeec694bdad267dcafd961cf3709879",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_e_drive_v1",
+    "source_id": "src_sch_ev_pm_e_drive",
+    "content_sha256": "39c4d678867c95e641d54695967c275afd97298c70ff8c20e3a21b3b44b8c111",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_ebus_sewa_v1",
+    "source_id": "src_sch_ev_pm_ebus_sewa",
+    "content_sha256": "1defb9c3958a31fd71a00db5f2b4f334af4af61b1e4e5d178e29f8adaee6b3e3",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_ebus_sewa_psm_v1",
+    "source_id": "src_sch_ev_pm_ebus_sewa_psm",
+    "content_sha256": "300f1e89b6a7f313420d955871f101f59d34bc2f62bc4a09a4536c7dcf59a83e",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_ev_policy_v1",
+    "source_id": "src_sch_ev_mh_ev_policy",
+    "content_sha256": "07c72395556512f4cf4b59524869f8176dcc43e4b0679c74643cacec7304d143",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_ev_charging_v1",
+    "source_id": "src_sch_ev_mh_ev_charging",
+    "content_sha256": "9c7da67d954f9046745a4844bfaef530c049ffc326405cc3df3712c900dfcfec",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_pink_erickshaw_v1",
+    "source_id": "src_sch_ev_mh_pink_erickshaw",
+    "content_sha256": "ba1501f15600795eb29a230d8d7cb96b1abdf088f13acfd3296426cd71876c4c",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_msrtc_e_bus_v1",
+    "source_id": "src_sch_ev_mh_msrtc_e_bus",
+    "content_sha256": "0080abf5db883ebb8dcff19e03ee21011fc5e7d1ad229fa899f6df581481205d",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pli_acc_battery_v1",
+    "source_id": "src_sch_ev_pli_acc_battery",
+    "content_sha256": "b4e9742fa1ba73a74f234da72eb4aecaefa5105be032046efcf8c45010d977e7",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pli_auto_ev_v1",
+    "source_id": "src_sch_ev_pli_auto_ev",
+    "content_sha256": "3f098fd1fbc3bdbff6597318bf0e4747683a24de244f0c385b0a077d88172344",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_spmei_e_passenger_v1",
+    "source_id": "src_sch_ev_spmei_e_passenger",
+    "content_sha256": "a6313dd8f0d074305d676b07d458fc78858a151e18a7fbbc576ed173ce8ad924",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_ujjwala_2_v1",
+    "source_id": "src_sch_ev_pm_ujjwala_2",
+    "content_sha256": "44a935a60baf3247a8fe2aa4ab9dac6326075938bff0c0ea22d549d8e80eb846",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pmuy_refill_subsidy_v1",
+    "source_id": "src_sch_ev_pmuy_refill_subsidy",
+    "content_sha256": "20f1765a47082392f71747c36c269128856a3a73849dc39b8b3036bf042add10",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_gobardhan_v1",
+    "source_id": "src_sch_ev_gobardhan",
+    "content_sha256": "c1664f619d3a4301474637e899e8a76865dccc55b638f8a6133d2f269f20f2e1",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_satat_cbg_v1",
+    "source_id": "src_sch_ev_satat_cbg",
+    "content_sha256": "6768877c30cf5e2227aca90e2f7b3991d212ff6c2342df9675191cd69d8ae70c",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_national_bioenergy_biogas_v1",
+    "source_id": "src_sch_ev_national_bioenergy_biogas",
+    "content_sha256": "a4e81703075e236de5ad031be0696d95d73b9c199b51ea559139489fe00398e1",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_national_bioenergy_biomass_v1",
+    "source_id": "src_sch_ev_national_bioenergy_biomass",
+    "content_sha256": "f83dfa12ad9e13f0e529d673f440b01b7e156f5825d236e169fa04c67093f21b",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_national_bioenergy_wte_v1",
+    "source_id": "src_sch_ev_national_bioenergy_wte",
+    "content_sha256": "7b962e9b10085f1fec379ae64c23e6aa3eb6ab6c6ba9a28bd6e557e3c123c18a",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mnre_improved_cookstove_v1",
+    "source_id": "src_sch_ev_mnre_improved_cookstove",
+    "content_sha256": "17d7f69bd7e15bda2391be0d36a2f4aaa61dd854714db3dbcbef9ae1c3601506",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_powerloom_subsidy_v1",
+    "source_id": "src_sch_ev_mh_powerloom_subsidy",
+    "content_sha256": "748858b0d8e4bf7f0da555577600039f44b1e69dc0154bb3c374ff3fc5dbc500",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_industrial_power_concession_v1",
+    "source_id": "src_sch_ev_mh_industrial_power_concession",
+    "content_sha256": "6220c8e77cfaf36db83a1ab05752a19140521ea247df3b3373744c279db7bd92",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_rdss_grid_modernisation_v1",
+    "source_id": "src_sch_ev_rdss_grid_modernisation",
+    "content_sha256": "9b21d91aafed5dbf909079a1f814d10f5a43d2f7a17c8d9174386e131abeafa3",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_saubhagya_last_mile_v1",
+    "source_id": "src_sch_ev_saubhagya_last_mile",
+    "content_sha256": "72a0415ef8d55d651d452bdc21162472f47522dba300f9bcc2b4b7a927de4b20",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mh_kutir_jyoti_v1",
+    "source_id": "src_sch_ev_mh_kutir_jyoti",
+    "content_sha256": "5da2251c1dd427d9124f400e2ed3905a3f5cf1af03ebaa31f83044288f7e1eb3",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_pm_surya_ghar_model_village_v1",
+    "source_id": "src_sch_ev_pm_surya_ghar_model_village",
+    "content_sha256": "ec70b96d657984e30471283c81dcf66e23c034cd6840bdd809d73ba8085dab7c",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_ujala_led_v1",
+    "source_id": "src_sch_ev_ujala_led",
+    "content_sha256": "ade5d15e6dbe2af718f0924f6c533c0f75863eb50806d783d5fdaea97c2a9781",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_slnp_street_light_v1",
+    "source_id": "src_sch_ev_slnp_street_light",
+    "content_sha256": "75fa65de5b92eba08320dcfdb220ea45635988966558883c90e35599529a2d23",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_bee_msme_efficiency_v1",
+    "source_id": "src_sch_ev_bee_msme_efficiency",
+    "content_sha256": "020b09ae6ceaddb67d97103ee50776d238dacd8c46f5929dcf7bfebaf1119e17",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_bee_ecbc_buildings_v1",
+    "source_id": "src_sch_ev_bee_ecbc_buildings",
+    "content_sha256": "bcd8684afed191b649e5f55707e9f84338f469508a741d227a722ef7521202c2",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_eesl_beep_v1",
+    "source_id": "src_sch_ev_eesl_beep",
+    "content_sha256": "daf524f569683a9359bfe5ef8b52501872d4dcb7ae5bc5f070e3fb2a8d68ac55",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  },
+  {
+    "source_version_id": "sv_src_sch_ev_mahaurja_energy_audit_v1",
+    "source_id": "src_sch_ev_mahaurja_energy_audit",
+    "content_sha256": "cf903b1ed500b2a0ece8d4534f4fbea391d7e0d0ba47ae7e45d67852f4921749",
+    "retrieved_at": "2026-12-24T06:30:00Z",
+    "effective_from": null,
+    "effective_until": null,
+    "snapshot_status": "curated_checksum_pending_live_snapshot",
+    "is_synthetic": false
+  }
+]

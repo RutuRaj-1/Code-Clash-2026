@@ -1,0 +1,109 @@
+[
+  {
+    "group_id": "dg_ev_surya_ghar_docs",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "PM Surya Ghar Household, Electricity & Bank Documents"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_aadhaar",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_electricity_bill",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_property_ownership",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_bank_passbook",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_almm_dcr_cert",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_ev_pm_edrive_core",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "PM E-DRIVE Buyer Aadhaar, Invoice & Vahan RC"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": null,
+    "members": [
+      {
+        "doc_type_id": "doc_aadhaar",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_ev_invoice",
+        "is_mandatory": true,
+        "condition_rule": null
+      },
+      {
+        "doc_type_id": "doc_vahan_rc",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  },
+  {
+    "group_id": "dg_ev_pm_edrive_commercial",
+    "logic": "ALL",
+    "title": {
+      "translations": {
+        "en-IN": "Commercial Permit (Required for e-3W / e-Trucks)"
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "condition_rule": {
+      "rule_id": "rule_cond_ev_commercial",
+      "operator": "IN",
+      "fact_key": "ev_vehicle_category",
+      "value": null,
+      "values": [
+        "e_3w_commercial",
+        "e_truck_n2_n3"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "children": [],
+      "evidence_source_version_id": null,
+      "description": null
+    },
+    "members": [
+      {
+        "doc_type_id": "doc_commercial_permit",
+        "is_mandatory": true,
+        "condition_rule": null
+      }
+    ],
+    "is_synthetic": false
+  }
+]

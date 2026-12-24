@@ -1,0 +1,130 @@
+[
+  {
+    "rule_id": "rule_pm_surya_ghar_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_sg_res_household",
+        "operator": "EQ",
+        "fact_key": "applicant_category",
+        "value": "household",
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ev_pm_surya_ghar_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_sg_owns_roof",
+        "operator": "EQ",
+        "fact_key": "owns_residential_roof",
+        "value": true,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ev_pm_surya_ghar_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_sg_grid_conn",
+        "operator": "EQ",
+        "fact_key": "has_domestic_electricity_connection",
+        "value": true,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ev_pm_surya_ghar_v1",
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  },
+  {
+    "rule_id": "rule_pm_e_drive_elig",
+    "operator": "AND",
+    "fact_key": null,
+    "value": null,
+    "values": null,
+    "min_value": null,
+    "max_value": null,
+    "children": [
+      {
+        "rule_id": "rule_ed_vehicle_cat",
+        "operator": "IN",
+        "fact_key": "ev_vehicle_category",
+        "value": null,
+        "values": [
+          "e_2w",
+          "e_3w_commercial",
+          "e_truck_n2_n3",
+          "e_ambulance"
+        ],
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ev_pm_e_drive_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_ed_adv_battery",
+        "operator": "EQ",
+        "fact_key": "is_cmvr_advanced_battery",
+        "value": true,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [],
+        "evidence_source_version_id": "sv_src_sch_ev_pm_e_drive_v1",
+        "description": null
+      },
+      {
+        "rule_id": "rule_ed_commercial_gate",
+        "operator": "OR",
+        "fact_key": null,
+        "value": null,
+        "values": null,
+        "min_value": null,
+        "max_value": null,
+        "children": [
+          {
+            "rule_id": "rule_ed_is_e2w",
+            "operator": "EQ",
+            "fact_key": "ev_vehicle_category",
+            "value": "e_2w",
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [],
+            "evidence_source_version_id": null,
+            "description": null
+          },
+          {
+            "rule_id": "rule_ed_is_commercial_reg",
+            "operator": "EQ",
+            "fact_key": "commercial_registration",
+            "value": true,
+            "values": null,
+            "min_value": null,
+            "max_value": null,
+            "children": [],
+            "evidence_source_version_id": null,
+            "description": null
+          }
+        ],
+        "evidence_source_version_id": null,
+        "description": null
+      }
+    ],
+    "evidence_source_version_id": null,
+    "description": null
+  }
+]
