@@ -1,14 +1,21 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   analyzeDocumentUpload,
   confirmDocumentFacts,
+  fetchDocumentChecklist,
+  updateDocumentPossession,
   type CandidateDocumentFact,
   type DocumentAnalysisResponse,
+  type DocumentChecklistResponse,
 } from "../api/documents";
 import { synthesizeSpeech } from "../api/speech";
 import { useSession } from "../state/SessionContext";
+
+function resolveMap(map: Record<string, string>, locale: string, fallback = ""): string {
+  return map[locale] || map["en-IN"] || Object.values(map)[0] || fallback;
+}
 
 export function DocumentsPage() {
   const { t } = useTranslation();
@@ -21,8 +28,41 @@ export function DocumentsPage() {
   const [analysis, setAnalysis] = useState<DocumentAnalysisResponse | null>(null);
   const [editableFacts, setEditableFacts] = useState<CandidateDocumentFact[]>([]);
   const [confirmNotice, setConfirmNotice] = useState<string | null>(null);
+  const [checklist, setChecklist] = useState<DocumentChecklistResponse | null>(null);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const loadChecklist = useCallback(async () => {
+    if (!session || !guestToken) return;
+    try {
+      const res = await fetchDocumentChecklist(session.session_id, guestToken);
+      setChecklist(res);
+    } catch {
+      // No selected scheme or checklist unavailable yet
+    }
+  }, [session, guestToken]);
+
+  useEffect(() => {
+    void loadChecklist();
+  }, [loadChecklist]);
+
+  const handlePossession = async (
+    docTypeId: string,
+    status: "AVAILABLE" | "MISSING" | "NEEDS_VERIFICATION"
+  ) => {
+    if (!session || !guestToken || !checklist) return;
+    try {
+      const updated = await updateDocumentPossession(session.session_id, guestToken, {
+        doc_type_id: docTypeId,
+        possession_status: status,
+        target_type: checklist.target_type,
+        target_id: checklist.target_id || undefined,
+      });
+      setChecklist(updated);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update document status.");
+    }
+  };
 
   useEffect(() => {
     return () => {
@@ -278,6 +318,83 @@ export function DocumentsPage() {
             )}
 
             <p className="text-[11px] text-[#475569]">{analysis.notice}</p>
+          </div>
+        )}
+
+        {checklist && (checklist.groups?.length ?? 0) > 0 && (
+          <div className="mt-6 flex flex-col gap-4 rounded-xl border border-[#CAD9E4] bg-white p-4">
+            <h2 className="text-base font-bold text-[#1B365D]">
+              Document Readiness Checklist:{" "}
+              {resolveMap(checklist.target_title, locale, checklist.target_id)}
+            </h2>
+            {checklist.groups.map((grp) => (
+              <div key={grp.group_id} className="rounded-xl border border-[#CAD9E4] bg-[#F5F9FC] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-[#1B365D]">
+                    {resolveMap(grp.title, locale, grp.group_id)}
+                  </span>
+                  <span className="text-xs font-semibold text-[#0D6862]">
+                    {grp.logic === "ANY" ? "Any ONE alternative" : "ALL required"} ·{" "}
+                    {grp.group_satisfied ? "Satisfied" : "Pending"}
+                  </span>
+                </div>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {grp.members.map((m) => (
+                    <li
+                      key={m.doc_type_id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-2.5 text-xs"
+                    >
+                      <div>
+                        <span className="font-semibold text-[#1B365D]">
+                          {resolveMap(m.title, locale, m.doc_type_id)}
+                        </span>{" "}
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                          {m.status}
+                        </span>
+                      </div>
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => void handlePossession(m.doc_type_id, "AVAILABLE")}
+                          className="min-h-[32px] cursor-pointer rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 font-semibold text-emerald-800"
+                        >
+                          I Have This
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handlePossession(m.doc_type_id, "MISSING")}
+                          className="min-h-[32px] cursor-pointer rounded-lg border border-red-200 bg-red-50 px-2.5 font-semibold text-red-700"
+                        >
+                          Missing
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {checklist.resolution_timeline.length > 0 && (
+              <div className="rounded-xl border border-[#075A92]/30 bg-[#E3F2FD]/40 p-3">
+                <h3 className="text-sm font-bold text-[#1B365D]">
+                  Next-Step Resolution Timeline
+                </h3>
+                <ol className="mt-2 flex flex-col gap-2 text-xs text-[#1B365D]">
+                  {checklist.resolution_timeline.map((step) => (
+                    <li key={step.service_id} className="rounded-lg bg-white p-2.5">
+                      <strong>
+                        Step {step.step_order}:{" "}
+                        {resolveMap(step.title, locale, step.service_id)}
+                      </strong>{" "}
+                      ({step.edge_type})
+                      {!step.service_available && (
+                        <p className="mt-1 text-[#B91C1C]">{step.unavailable_reason}</p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         )}
       </section>

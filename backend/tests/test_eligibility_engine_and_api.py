@@ -108,6 +108,11 @@ def test_eligibility_apis_adaptive_questionnaire_invalidation_and_skip() -> None
     assert r_sess.status_code == 201
     session_id = r_sess.json()["session"]["session_id"]
     token = r_sess.json()["guest_token"]
+    client.patch(
+        f"/api/v1/sessions/{session_id}",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"candidate_scheme_ids": ["sch_syn_elig_1", "sch_syn_elig_2"]},
+    )
 
     repo = FirestoreRepository()
     db = repo._client()

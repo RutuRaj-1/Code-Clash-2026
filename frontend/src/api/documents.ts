@@ -118,3 +118,102 @@ export async function confirmDocumentFacts(
   }
   return (await resp.json()) as EligibilitySummaryResponse;
 }
+
+export type DocStatus =
+  | "AVAILABLE"
+  | "MISSING"
+  | "CONDITIONAL"
+  | "NEEDS_VERIFICATION"
+  | "NOT_APPLICABLE";
+
+export interface DocumentMemberStatus {
+  doc_type_id: string;
+  title: Record<string, string>;
+  category: string;
+  is_mandatory: boolean;
+  status: DocStatus;
+  issuing_service_id?: string | null;
+  generated_during_application: boolean;
+  reason: string;
+}
+
+export interface DocumentGroupEvaluation {
+  group_id: string;
+  logic: "ALL" | "ANY";
+  title: Record<string, string>;
+  group_satisfied: boolean;
+  members: DocumentMemberStatus[];
+}
+
+export interface ResolutionStep {
+  step_order: number;
+  service_id: string;
+  title: Record<string, string>;
+  edge_type: string;
+  resolves_doc_type_ids: string[];
+  service_available: boolean;
+  official_channels: string[];
+  requirements: string[];
+  fees?: Record<string, unknown> | null;
+  processing_time?: Record<string, unknown> | null;
+  unavailable_reason?: string | null;
+}
+
+export interface DocumentChecklistResponse {
+  session_id: string;
+  target_type: "scheme" | "service";
+  target_id: string;
+  target_title: Record<string, string>;
+  groups: DocumentGroupEvaluation[];
+  summary_counts: Record<string, number>;
+  resolution_timeline: ResolutionStep[];
+  cycle_detected: boolean;
+  cycle_warnings: string[];
+  notice: string;
+}
+
+export async function fetchDocumentChecklist(
+  sessionId: string,
+  guestToken: string,
+  targetType?: "scheme" | "service",
+  targetId?: string
+): Promise<DocumentChecklistResponse> {
+  const params = new URLSearchParams({ session_id: sessionId });
+  if (targetType) params.set("target_type", targetType);
+  if (targetId) params.set("target_id", targetId);
+  const resp = await fetch(`${API_BASE}/api/v1/documents/checklist?${params.toString()}`, {
+    headers: {
+      Authorization: `Bearer ${guestToken}`,
+      "X-Session-Id": sessionId,
+    },
+  });
+  if (!resp.ok) {
+    throw new Error(`Failed to load document checklist (${resp.status})`);
+  }
+  return (await resp.json()) as DocumentChecklistResponse;
+}
+
+export async function updateDocumentPossession(
+  sessionId: string,
+  guestToken: string,
+  payload: {
+    doc_type_id: string;
+    possession_status: "AVAILABLE" | "MISSING" | "NEEDS_VERIFICATION";
+    target_type?: "scheme" | "service";
+    target_id?: string;
+  }
+): Promise<DocumentChecklistResponse> {
+  const resp = await fetch(`${API_BASE}/api/v1/documents/possession`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${guestToken}`,
+      "X-Session-Id": sessionId,
+    },
+    body: JSON.stringify({ session_id: sessionId, ...payload }),
+  });
+  if (!resp.ok) {
+    throw new Error(`Failed to update document status (${resp.status})`);
+  }
+  return (await resp.json()) as DocumentChecklistResponse;
+}

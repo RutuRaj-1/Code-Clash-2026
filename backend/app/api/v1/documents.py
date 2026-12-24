@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, List, Literal, Optional
 
-from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile, status
 from pydantic import BaseModel, Field
 
 from app.config import get_settings
@@ -12,6 +12,10 @@ from app.repositories.firestore_repo import FirestoreRepository
 from app.services.document_intelligence_service import (
     DocumentAnalysisResponse,
     DocumentIntelligenceService,
+)
+from app.services.document_readiness_service import (
+    DocumentChecklistResponse,
+    DocumentReadinessService,
 )
 from app.services.eligibility_service import (
     EligibilityService,
@@ -45,6 +49,18 @@ def _get_doc_service() -> DocumentIntelligenceService:
 
 def _get_elig_service() -> EligibilityService:
     return EligibilityService(FirestoreRepository(), allow_synthetic_in_tests=False)
+
+
+def _get_readiness_service() -> DocumentReadinessService:
+    return DocumentReadinessService(FirestoreRepository(), allow_synthetic_in_tests=False)
+
+
+class PossessionUpdateRequest(BaseModel):
+    session_id: Optional[str] = None
+    doc_type_id: str = Field(..., min_length=2, max_length=100)
+    possession_status: Literal["AVAILABLE", "MISSING", "NEEDS_VERIFICATION"]
+    target_type: Optional[Literal["scheme", "service"]] = None
+    target_id: Optional[str] = None
 
 
 def _extract_bearer(authorization: Optional[str]) -> Optional[str]:
@@ -123,3 +139,41 @@ def confirm_document_extractions(
         )
     assert latest is not None
     return latest
+
+
+@router.get("/checklist", response_model=DocumentChecklistResponse)
+def get_document_checklist(
+    session_id: Optional[str] = Query(default=None),
+    target_type: Optional[Literal["scheme", "service"]] = Query(default=None),
+    target_id: Optional[str] = Query(default=None),
+    x_session_id: Optional[str] = Header(default=None),
+    authorization: Optional[str] = Header(default=None),
+    session_svc: GuestSessionService = Depends(_get_session_service),
+    readiness_svc: DocumentReadinessService = Depends(_get_readiness_service),
+) -> DocumentChecklistResponse:
+    """Evaluate conditional ALL/ANY document checklist and ordered service dependencies."""
+    sid = _require_sid(session_id, x_session_id)
+    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
+    return readiness_svc.evaluate_readiness(
+        session, target_type=target_type, target_id=target_id
+    )
+
+
+@router.post("/possession", response_model=DocumentChecklistResponse)
+def update_document_possession(
+    req: PossessionUpdateRequest,
+    x_session_id: Optional[str] = Header(default=None),
+    authorization: Optional[str] = Header(default=None),
+    session_svc: GuestSessionService = Depends(_get_session_service),
+    readiness_svc: DocumentReadinessService = Depends(_get_readiness_service),
+) -> DocumentChecklistResponse:
+    """Confirm or update document availability for the session and recompute dependencies."""
+    sid = _require_sid(req.session_id, x_session_id)
+    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
+    return readiness_svc.set_possession(
+        session,
+        doc_type_id=req.doc_type_id,
+        possession_status=req.possession_status,
+        target_type=req.target_type,
+        target_id=req.target_id,
+    )
