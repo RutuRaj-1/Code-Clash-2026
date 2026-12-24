@@ -4,10 +4,10 @@ Tracks the locked 25-prompt implementation sequence defined in [context.md](cont
 
 ## Summary
 
-- **Current Phase:** Prompt 03 — Unified Knowledge Base Schemas
-- **Completed Prompts:** 3 / 25
+- **Current Phase:** Prompt 04 — Knowledge Base Ingestion & Source Verification Pipeline
+- **Completed Prompts:** 4 / 25
 - **Target Architecture:** 350 government schemes across 7 sectors + 100 distinct government services
-- **Active Blockers:** None for Prompt 03 (verified in isolated Firestore Emulator `demo-codeclash-2026`; live Cloud Firestore deployment remains deferred until catalogue/service data is ready).
+- **Active Blockers:** None for Prompt 04 (verified with isolated fixtures, mock transport, live sample fetch check, and Firestore Emulator `demo-codeclash-2026`). Bulk catalogue curation/ingestion begins in Prompt 06.
 
 ## Prompt Tracker
 
@@ -16,7 +16,7 @@ Tracks the locked 25-prompt implementation sequence defined in [context.md](cont
 | 01 | Monorepo foundation: React + TS + Vite + Tailwind shell, FastAPI + Pydantic `/api/v1/health`, 7-sector/350-scheme/100-service taxonomy, connectivity test, docs & deny-by-default Firestore config | `COMPLETED` | Backend `pytest` (`2 passed` in `0.66s`), frontend `vitest run` (`2 passed`), `tsc -b --noEmit && vite build` (`1.58s`, 0 errors), live `/api/v1/health` CORS probe (`HTTP 200`, `350` schemes / `7` sectors / `100` services) |
 | 02 | Firebase Admin SDK lazy connection, local emulator config, repository interface, access boundary & connection test | `COMPLETED` | `firebase-admin` lazy client + `FirestoreRepository` + `AccessContext` boundaries + `BoundedCatalogueCache` (public catalogue only); backend `pytest` inside isolated Firestore Emulator (`demo-codeclash-2026`: `10 passed in 1.49s`, including CRUD, cache hit/invalidation, cross-session block, `/api/v1/health?probe=true`, and deny-by-default `403` rules check); frontend `vitest run` (`2 passed`) & `tsc -b --noEmit && vite build` (`1.38s`) |
 | 03 | Pydantic & TypeScript schemas, Firestore collections, typed rule/doc/service/task models, indexes & validation fixtures | `COMPLETED` | Strict Pydantic v2 (`catalogue`, `rules`, `documents`, `session`, `integrity`) & TypeScript (`catalogue`, `rules`, `documents`, `session`) contracts supporting 7×50 schemes, 100 services, 5 lifecycle states (`DRAFT`..`ARCHIVED`), explicit unknown fields, 10 compound indexes in `firestore.indexes.json`, and `is_synthetic=True` fixtures; backend `pytest` inside Firestore Emulator (`15 passed in 2.13s`), frontend `vitest` (`2 passed`) & `tsc -b --noEmit && vite build` (`796ms`) |
-| 04 | Controlled data ingestion pipeline, source manifest, extraction/validation, deduplication & CLI import dry run | `PENDING` | — |
+| 04 | Controlled data ingestion pipeline, source manifest, extraction/validation, deduplication & CLI import dry run | `COMPLETED` | Implemented `backend/app/ingestion/` (`manifest.py`, `fetcher.py` with allowlist/rate-limit/`robots.txt`/CAPTCHA respect, `extractors.py` for HTML/PDF/JSON with `FieldEvidence`, `normalizer.py` with `DRAFT`-only normalization & cross-sector dedup, `pipeline.py` with 7-sector/100-service coverage report) and `scripts/` (`ingest_sources.py`, `validate_catalogue.py`, `import_catalogue.py --dry-run --report-coverage`); backend `pytest` inside Firestore Emulator (`20 passed in 4.79s`), CLIs passed (`0` errors), frontend `vitest` (`2 passed`) & `vite build` (`1.41s`) |
 | 05 | Reviewer publishing workflow, transactional Firestore import, immutable versions, stale/conflict checks & coverage counters | `PENDING` | — |
 | 06 | Curate Sector 1 (Social Welfare & Senior Citizen Support, up to 50 schemes) & priority workflow | `PENDING` | — |
 | 07 | Curate Sector 2 (Energy & Electric Mobility, up to 50 schemes) & citizen vs business distinction | `PENDING` | — |
