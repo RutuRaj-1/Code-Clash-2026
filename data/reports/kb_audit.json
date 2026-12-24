@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-24T09:30:00+00:00",
+  "counts": {
+    "schemes": 350,
+    "services": 100,
+    "sources": 450,
+    "source_versions": 450,
+    "document_types": 38,
+    "document_groups": 23,
+    "prerequisite_edges": 41
+  },
+  "workflow_bundles_audited": 14,
+  "workflow_scheme_ids": [
+    "sch_ag_pm_kisan",
+    "sch_ag_rwbcis_pmfby",
+    "sch_edu_mahadbt_rcsm",
+    "sch_edu_pm_usp_csss",
+    "sch_ev_pm_surya_ghar",
+    "sch_ev_pm_e_drive",
+    "sch_fb_pm_jan_dhan",
+    "sch_fb_pm_mudra",
+    "sch_hc_pmjay",
+    "sch_hc_mh_cmrf",
+    "sch_sw_shravan_bal",
+    "sch_sw_sanjay_gandhi_niradhar",
+    "sch_we_ladki_bahin",
+    "sch_we_pmmvy"
+  ],
+  "cycles_detected": 0,
+  "duplicates_detected": 0,
+  "referential_integrity_passed": true
+}

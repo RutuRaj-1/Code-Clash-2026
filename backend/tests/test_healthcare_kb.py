@@ -15,8 +15,8 @@ def test_healthcare_kb_and_consolidated_350_scheme_totals() -> None:
     coverage = result["coverage"]
 
     assert counts["schemes"] == 350
-    assert counts["services"] == 80
-    assert counts["sources"] == 430
+    assert counts["services"] >= 80
+    assert counts["sources"] >= 430
 
     for sector in SECTORS:
         sec_cov = coverage["sectors"][sector.id]

@@ -1,0 +1,1102 @@
+[
+  {
+    "service_id": "svc_passport_seva",
+    "canonical_slug": "passport-seva-fresh-renewal",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Passport Seva (Fresh / Re-issue Application)",
+        "hi-IN": "पासपोर्ट सेवा (नया / नवीनीकरण)",
+        "mr-IN": "पासपोर्ट सेवा (नवीन / नूतनीकरण)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply for fresh Indian passport or re-issue via Passport Seva Kendra (PSK)."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Ministry of External Affairs",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 1500.0,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://www.passportindia.gov.in/",
+    "active_version_id": "svc_passport_seva_v1",
+    "source_version_ids": [
+      "sv_svc_passport_seva_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_voter_id_epic",
+    "canonical_slug": "voter-id-epic-new-correction-eci",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Voter ID (EPIC) Registration & Correction (Form 6/8)",
+        "hi-IN": "मतदाता पहचान पत्र (ईपीआईसी) पंजीकरण",
+        "mr-IN": "मतदार ओळखपत्र (EPIC) नोंदणी व दुरुस्ती"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "New voter enrolment, address transfer, and EPIC download via ECI Voters' Portal."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Election Commission of India",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://voters.eci.gov.in/",
+    "active_version_id": "svc_voter_id_epic_v1",
+    "source_version_ids": [
+      "sv_svc_voter_id_epic_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_driving_licence_sarathi",
+    "canonical_slug": "sarathi-parivahan-driving-licence",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Learner's & Permanent Driving Licence (Sarathi Parivahan)",
+        "hi-IN": "लर्निंग एवं स्थायी ड्राइविंग लाइसेंस (सारथी)",
+        "mr-IN": "शिकाऊ व पक्का वाहन परवाना (सारथी परिवहन)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply for LL, DL, renewal, or address change via Parivahan Sarathi."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "MoRTH / Maharashtra Motor Vehicles Dept",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://sarathi.parivahan.gov.in/",
+    "active_version_id": "svc_driving_licence_sarathi_v1",
+    "source_version_ids": [
+      "sv_svc_driving_licence_sarathi_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_senior_citizen_card_mh",
+    "canonical_slug": "maharashtra-senior-citizen-identity-card",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Senior Citizen Identity Card (Aaple Sarkar, MH)",
+        "hi-IN": "वरिष्ठ नागरिक पहचान पत्र (महाराष्ट्र)",
+        "mr-IN": "ज्येष्ठ नागरिक ओळखपत्र (आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official senior citizen ID card (60+) for travel, banking, and state concessions."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "SJSA / Revenue Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 15,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_senior_citizen_card_mh_v1",
+    "source_version_ids": [
+      "sv_svc_senior_citizen_card_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_death_cert_crs",
+    "canonical_slug": "death-certificate-registration-crs",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Death Certificate Registration & Issuance (CRS / MH)",
+        "hi-IN": "मृत्यु प्रमाणपत्र पंजीकरण",
+        "mr-IN": "मृत्यू नोंदणी दाखला (CRS / आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register death and download certified Death Certificate for pension/inheritance claims."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Registrar of Births & Deaths (CRS)",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://dc.crsorgi.gov.in/",
+    "active_version_id": "svc_death_cert_crs_v1",
+    "source_version_ids": [
+      "sv_svc_death_cert_crs_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_legal_heir_varas_mh",
+    "canonical_slug": "maharashtra-legal-heir-varas-certificate",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Legal Heir / Varas Certificate (Aaple Sarkar, MH)",
+        "hi-IN": "वारिस प्रमाणपत्र (आपले सरकार)",
+        "mr-IN": "वारस दाखला (आपले सरकार, महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Tehsildar-issued legal heir certificate for land mutation, pension, and bank claims."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_legal_heir_varas_mh_v1",
+    "source_version_ids": [
+      "sv_svc_legal_heir_varas_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_gazette_name_change_mh",
+    "canonical_slug": "maharashtra-rajpatra-gazette-name-change",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Maharashtra Government Gazette (Rajpatra) Name / DOB Change",
+        "hi-IN": "महाराष्ट्र राजपत्र नाम परिवर्तन सेवा",
+        "mr-IN": "महाराष्ट्र शासन राजपत्र (नावात बदल नोंदणी)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official gazette publication for legal name, surname, or religion change."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Directorate of Government Printing, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://dgps.maharashtra.gov.in/",
+    "active_version_id": "svc_gazette_name_change_mh_v1",
+    "source_version_ids": [
+      "sv_svc_gazette_name_change_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_solvency_cert_mh",
+    "canonical_slug": "maharashtra-solvency-certificate",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Solvency Certificate (Aaple Sarkar, MH)",
+        "hi-IN": "सॉल्वेंसी (शोधन क्षमता) प्रमाणपत्र",
+        "mr-IN": "पत / सॉल्व्हन्सी प्रमाणपत्र (आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official solvency certificate issued by Tehsildar/Collector for tenders and surety."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Revenue Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_solvency_cert_mh_v1",
+    "source_version_ids": [
+      "sv_svc_solvency_cert_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_namuna_8_gram_panchayat",
+    "canonical_slug": "maharashtra-gram-panchayat-namuna-8-extract",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Gram Panchayat Property Tax Assessment (Namuna 8 Extract)",
+        "hi-IN": "ग्राम पंचायत नमूना 8 संपत्ति उतारा",
+        "mr-IN": "ग्रामपंचायत मालमत्ता कर आकारणी (नमुना ८ उतारा)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Official village residential property assessment extract via Aaple Sarkar."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Rural Development Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 33.6,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 3,
+      "max_days": 10,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_namuna_8_gram_panchayat_v1",
+    "source_version_ids": [
+      "sv_svc_namuna_8_gram_panchayat_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_rent_agreement_igr_mh",
+    "canonical_slug": "maharashtra-igr-online-leave-and-license",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "e-Registration of Leave & License / Rent Agreement (IGR MH)",
+        "hi-IN": "ऑनलाइन किराया समझौता पंजीकरण (आईजीआर महाराष्ट्र)",
+        "mr-IN": "ऑनलाईन भाडेकरार नोंदणी (IGR महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Biometric e-registration of residential/commercial rent agreements without visiting Sub-Registrar."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Dept of Registration & Stamps (IGR), Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 3,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://efilingigr.maharashtra.gov.in/",
+    "active_version_id": "svc_rent_agreement_igr_mh_v1",
+    "source_version_ids": [
+      "sv_svc_rent_agreement_igr_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_igr_index_2_search",
+    "canonical_slug": "maharashtra-igr-index-2-encumbrance-search",
+    "service_category": "verification",
+    "name": {
+      "translations": {
+        "en-IN": "IGR Property Index-II & Encumbrance Search (MH)",
+        "hi-IN": "संपत्ति इंडेक्स-II एवं भार खोज (महाराष्ट्र)",
+        "mr-IN": "मालमत्ता इंडेक्स-२ व बोजा तपासणी (IGR)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Verify registered property sale deeds, mortgages, and Index-II records online."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Dept of Registration & Stamps (IGR), Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 1,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://freesearchigrservice.maharashtra.gov.in/",
+    "active_version_id": "svc_igr_index_2_search_v1",
+    "source_version_ids": [
+      "sv_svc_igr_index_2_search_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_vahan_rc_transfer",
+    "canonical_slug": "parivahan-vehicle-rc-transfer-noc",
+    "service_category": "correction",
+    "name": {
+      "translations": {
+        "en-IN": "Vehicle Ownership Transfer & Hypothecation Termination (Vahan)",
+        "hi-IN": "वाहन स्वामित्व हस्तांतरण एवं एचपी समाप्ति",
+        "mr-IN": "वाहन मालकी हक्क हस्तांतरण व बोजा कमी (वाहन)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Transfer vehicle RC ownership, terminate bank hypothecation, or apply for interstate NOC."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "MoRTH / State RTO (Vahan 4.0)",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 7,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://vahan.parivahan.gov.in/",
+    "active_version_id": "svc_vahan_rc_transfer_v1",
+    "source_version_ids": [
+      "sv_svc_vahan_rc_transfer_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_ration_card_update_mh",
+    "canonical_slug": "maharashtra-rcms-ration-card-transfer-update",
+    "service_category": "correction",
+    "name": {
+      "translations": {
+        "en-IN": "Ration Card Member Addition / Surrender / Transfer (MH RCMS)",
+        "hi-IN": "राशन कार्ड सदस्य जोड़ना / स्थानांतरण",
+        "mr-IN": "रेशन कार्ड नाव समाविष्ट / स्थलांतर सेवा (RCMS)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Add/remove family members, surrender, or transfer ration card across districts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Food & Civil Supplies Dept, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://rcms.mahafood.gov.in/",
+    "active_version_id": "svc_ration_card_update_mh_v1",
+    "source_version_ids": [
+      "sv_svc_ration_card_update_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_water_connection_mh",
+    "canonical_slug": "maharashtra-urban-new-water-connection",
+    "service_category": "issuance",
+    "name": {
+      "translations": {
+        "en-IN": "Municipal New Domestic Water Connection (Aaple Sarkar)",
+        "hi-IN": "नया घरेलू नल कनेक्शन (आपले सरकार)",
+        "mr-IN": "नवीन घरगुती नळ जोडणी (आपले सरकार)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply for new domestic tap water connection in Municipal Corporations/Councils."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Urban Development Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_water_connection_mh_v1",
+    "source_version_ids": [
+      "sv_svc_water_connection_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_mahaswayam_employment",
+    "canonical_slug": "mahaswayam-employment-exchange-registration",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "Mahaswayam Employment Exchange & Rojgar Melava Registration",
+        "hi-IN": "महास्वयं रोजगार पंजीकरण पोर्टल",
+        "mr-IN": "महास्वयं रोजगार नोंदणी व नोकरी मेळावा"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Register educational/skill profile on Mahaswayam for state job fairs and placements."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Commissioner of Skill Development, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 2,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://rojgar.mahaswayam.gov.in/",
+    "active_version_id": "svc_mahaswayam_employment_v1",
+    "source_version_ids": [
+      "sv_svc_mahaswayam_employment_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_police_clearance_pcc_mh",
+    "canonical_slug": "maharashtra-police-clearance-character-cert",
+    "service_category": "certificate",
+    "name": {
+      "translations": {
+        "en-IN": "Police Clearance / Character Verification Certificate (PCS MH)",
+        "hi-IN": "पुलिस चरित्र सत्यापन प्रमाणपत्र (महाराष्ट्र)",
+        "mr-IN": "पोलीस चारित्र्य पडताळणी दाखला (PCS महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Apply online for Police Clearance Certificate for employment, tender, or passport."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Maharashtra Police (PCS Portal)",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "varies",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://pcs.mahaonline.gov.in/",
+    "active_version_id": "svc_police_clearance_pcc_mh_v1",
+    "source_version_ids": [
+      "sv_svc_police_clearance_pcc_mh_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_cpgrams_grievance",
+    "canonical_slug": "cpgrams-central-public-grievance-portal",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "CPGRAMS Central Public Grievance Redress & Monitoring",
+        "hi-IN": "सीपीग्राम्स केंद्रीय लोक शिकायत पोर्टल",
+        "mr-IN": "CPGRAMS केंद्रीय सार्वजनिक तक्रार निवारण पोर्टल"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Lodge and track official grievances against Central Government ministries and departments."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "DARPG, Government of India",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://pgportal.gov.in/",
+    "active_version_id": "svc_cpgrams_grievance_v1",
+    "source_version_ids": [
+      "sv_svc_cpgrams_grievance_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_aaple_sarkar_grievance",
+    "canonical_slug": "aaple-sarkar-maharashtra-public-grievance",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "Aaple Sarkar Maharashtra Public Grievance Redressal",
+        "hi-IN": "आपले सरकार लोक शिकायत पोर्टल (महाराष्ट्र)",
+        "mr-IN": "आपले सरकार तक्रार निवारण प्रणाली (महाराष्ट्र)"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Submit and track citizen grievances across Maharashtra state departments and districts."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "General Administration Department, Maharashtra",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 21,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://grievances.maharashtra.gov.in/",
+    "active_version_id": "svc_aaple_sarkar_grievance_v1",
+    "source_version_ids": [
+      "sv_svc_aaple_sarkar_grievance_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_rti_online_portal",
+    "canonical_slug": "rti-online-central-and-maharashtra-portal",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "RTI Online Information Request & First Appeal",
+        "hi-IN": "आरटीआई ऑनलाइन सूचना अनुरोध पोर्टल",
+        "mr-IN": "माहितीचा अधिकार (RTI) ऑनलाईन अर्ज पोर्टल"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "File Right to Information (RTI) applications and first appeals online."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "DoPT / Government of Maharashtra",
+    "jurisdiction": {
+      "level": "central",
+      "state_code": "ALL"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": 10.0,
+      "fee_status": "published",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 1,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://rtionline.gov.in/",
+    "active_version_id": "svc_rti_online_portal_v1",
+    "source_version_ids": [
+      "sv_svc_rti_online_portal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  },
+  {
+    "service_id": "svc_rts_maharashtra_appeal",
+    "canonical_slug": "maharashtra-right-to-public-services-rts",
+    "service_category": "portal_registration",
+    "name": {
+      "translations": {
+        "en-IN": "Maharashtra Right to Public Services (Aaple Sarkar RTS) Appeal",
+        "hi-IN": "महाराष्ट्र लोक सेवा अधिकार अधिनियम अपील",
+        "mr-IN": "महाराष्ट्र लोकसेवा हक्क कायदा (RTS) अपील"
+      },
+      "translation_status": {
+        "en-IN": "verified",
+        "hi-IN": "machine_translated",
+        "mr-IN": "machine_translated"
+      }
+    },
+    "purpose": {
+      "translations": {
+        "en-IN": "Track notified service timelines and file 1st/2nd appeal if a citizen service is delayed."
+      },
+      "translation_status": {
+        "en-IN": "verified"
+      }
+    },
+    "department": "Maharashtra State Commission for Right to Services",
+    "jurisdiction": {
+      "level": "state",
+      "state_code": "MH"
+    },
+    "required_doc_group_ids": [],
+    "prerequisite_fact_keys": [],
+    "fees": {
+      "fee_inr": null,
+      "fee_status": "free",
+      "unknown_reason": null
+    },
+    "processing_time": {
+      "min_days": 15,
+      "max_days": 30,
+      "timeline_status": "published",
+      "unknown_reason": null
+    },
+    "official_channels": [
+      "official_portal",
+      "csc_assisted"
+    ],
+    "official_portal_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "active_version_id": "svc_rts_maharashtra_appeal_v1",
+    "source_version_ids": [
+      "sv_svc_rts_maharashtra_appeal_v1"
+    ],
+    "lifecycle_status": "DRAFT",
+    "last_reviewed_at": null,
+    "is_synthetic": false
+  }
+]
