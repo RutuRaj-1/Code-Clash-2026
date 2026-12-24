@@ -39,8 +39,18 @@ class Settings(BaseSettings):
     authorized_reviewer_ids: str = Field(default="")
     source_max_age_days: int = Field(default=90, ge=1)
 
+    # Sarvam AI Speech (server-side only; never exposed to frontend)
+    sarvam_api_key: str = Field(default="")
+    sarvam_base_url: str = Field(default="https://api.sarvam.ai")
+    sarvam_stt_model: str = Field(default="saaras:v4")
+    sarvam_tts_model: str = Field(default="bulbul:v3")
+    sarvam_timeout_seconds: float = Field(default=15.0, ge=1.0)
+    speech_max_audio_bytes: int = Field(default=2_097_152, ge=1024)
+    speech_max_duration_seconds: int = Field(default=30, ge=1, le=30)
+    speech_max_tts_chars: int = Field(default=1000, ge=10, le=2500)
+
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(REPO_ROOT / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )

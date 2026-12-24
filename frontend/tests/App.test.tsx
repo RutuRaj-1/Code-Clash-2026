@@ -116,4 +116,194 @@ describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
       expect(screen.getByText(/No published services match right now/i)).toBeInTheDocument();
     });
   });
+
+  it("handles microphone permission denial with accessible alert and working text fallback", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_voice_1",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "need_intake",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.endsWith("/api/v1/sessions")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ session: mockSession, guest_token: "tok_voice_1" }), {
+            status: 201,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(mockSession), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      );
+    });
+
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockRejectedValue(Object.assign(new Error("denied"), { name: "NotAllowedError" })),
+      },
+    });
+    vi.stubGlobal("MediaRecorder", class {} as unknown as typeof MediaRecorder);
+
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: /Accept & Start Session/i }));
+    await waitFor(() => {
+      expect(screen.getByText("Session active")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Speak \(Voice Dictation\)/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/Microphone access was denied/i);
+    });
+
+    // Text fallback still works
+    const textarea = screen.getByRole("textbox");
+    fireEvent.change(textarea, { target: { value: "Need senior citizen pension" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => {
+      expect(screen.getByText("Need senior citizen pension")).toBeInTheDocument();
+    });
+  });
+
+  it("records voice dictation into editable transcript and supports TTS audio playback", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en-IN");
+    const mockSession = {
+      session_id: "sess_voice_2",
+      locale: "en-IN",
+      consent_accepted: true,
+      current_stage: "need_intake",
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 86400_000).toISOString(),
+    };
+
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.endsWith("/api/v1/sessions")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ session: mockSession, guest_token: "tok_voice_2" }), {
+            status: 201,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      if (url.endsWith("/api/v1/speech/transcribe")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              transcript: "Mujhe PM Surya Ghar subsidy chahiye",
+              language_code: "hi-IN",
+              mode: "codemix",
+              provider: "sarvam",
+              model: "saaras:v4",
+              empty_audio_or_noise: false,
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      if (url.endsWith("/api/v1/speech/synthesize")) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              audio_base64: "SUQz",
+              mime_type: "audio/mpeg",
+              language_code: "en-IN",
+              provider: "sarvam",
+              model: "bulbul:v3",
+              text_char_count: 25,
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify(mockSession), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      );
+    });
+
+    const stopTrack = vi.fn();
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [{ stop: stopTrack }],
+        }),
+      },
+    });
+
+    class FakeMediaRecorder {
+      static isTypeSupported = () => true;
+      state: "inactive" | "recording" = "inactive";
+      mimeType = "audio/webm;codecs=opus";
+      ondataavailable: ((e: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      start() {
+        this.state = "recording";
+      }
+      stop() {
+        this.state = "inactive";
+        this.ondataavailable?.({ data: new Blob(["fake-opus"], { type: "audio/webm" }) });
+        this.onstop?.();
+      }
+    }
+    vi.stubGlobal("MediaRecorder", FakeMediaRecorder);
+
+    const playMock = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal(
+      "Audio",
+      class {
+        play = playMock;
+        pause = vi.fn();
+        src = "";
+        onended: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+      }
+    );
+
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: /Accept & Start Session/i }));
+    await waitFor(() => {
+      expect(screen.getByText("Session active")).toBeInTheDocument();
+    });
+
+    // Start & stop mic recording
+    fireEvent.click(screen.getByRole("button", { name: /Speak \(Voice Dictation\)/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Stop \(/i })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Stop \(/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("textbox")).toHaveValue("Mujhe PM Surya Ghar subsidy chahiye");
+    });
+    expect(stopTrack).toHaveBeenCalled();
+
+    // Submit & play assistant audio
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Listen" })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
+    await waitFor(() => {
+      expect(playMock).toHaveBeenCalled();
+    });
+    expect(fetchMock).toHaveBeenCalled();
+  });
 });

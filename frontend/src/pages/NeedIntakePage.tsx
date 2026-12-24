@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { synthesizeSpeech, transcribeAudio } from "../api/speech";
+import { useVoiceRecorder } from "../hooks/useVoiceRecorder";
 import { useSession } from "../state/SessionContext";
 
 interface ConversationTurn {
@@ -10,12 +12,42 @@ interface ConversationTurn {
 
 export function NeedIntakePage() {
   const { t } = useTranslation();
-  const { session, initializing, startSession, updateStage } = useSession();
+  const { session, guestToken, locale, initializing, startSession, updateStage } = useSession();
+  const recorder = useVoiceRecorder();
+
   const [consentChecked, setConsentChecked] = useState(false);
   const [consentError, setConsentError] = useState<string | null>(null);
   const [inputText, setInputText] = useState("");
   const [turns, setTurns] = useState<ConversationTurn[]>([]);
   const [submitting, setSubmitting] = useState(false);
+
+  const [transcribing, setTranscribing] = useState(false);
+  const [transcriptReady, setTranscriptReady] = useState(false);
+  const [voiceModeEnabled, setVoiceModeEnabled] = useState(false);
+  const [speechError, setSpeechError] = useState<string | null>(null);
+  const [playingTurnId, setPlayingTurnId] = useState<string | null>(null);
+  const [synthesizingTurnId, setSynthesizingTurnId] = useState<string | null>(null);
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const stopAudioPlayback = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current = null;
+    }
+    setPlayingTurnId(null);
+  };
+
+  useEffect(() => stopAudioPlayback, []);
+
+  const recorderAlertMessage = (() => {
+    if (!recorder.errorCode) return null;
+    if (recorder.errorCode === "mic_denied") return t("needIntake.micDenied");
+    if (recorder.errorCode === "mic_not_found") return t("needIntake.micNotFound");
+    if (recorder.errorCode === "unsupported_browser") return t("needIntake.micUnsupported");
+    return t("needIntake.noiseOrEmpty");
+  })();
 
   const handleStartSession = async () => {
     setConsentError(null);
@@ -30,20 +62,98 @@ export function NeedIntakePage() {
     }
   };
 
+  const handleMicToggle = async () => {
+    if (!session || !guestToken) return;
+    setSpeechError(null);
+    setTranscriptReady(false);
+    recorder.clearError();
+
+    if (!recorder.isRecording) {
+      // Never overlap speaker playback and microphone capture
+      stopAudioPlayback();
+      await recorder.startRecording();
+      return;
+    }
+
+    const recorded = await recorder.stopRecording();
+    if (!recorded) return;
+
+    setTranscribing(true);
+    try {
+      const result = await transcribeAudio(session.session_id, guestToken, recorded.blob, {
+        languageCode: locale,
+        mode: "codemix",
+        durationSeconds: recorded.durationSeconds,
+      });
+      if (result.empty_audio_or_noise || !result.transcript.trim()) {
+        setSpeechError(t("needIntake.noiseOrEmpty"));
+        return;
+      }
+      setInputText((prev) =>
+        prev.trim() ? `${prev.trim()} ${result.transcript.trim()}` : result.transcript.trim()
+      );
+      setTranscriptReady(true);
+    } catch (err) {
+      setSpeechError(
+        err instanceof Error ? err.message : "Voice transcription failed. Please type below."
+      );
+    } finally {
+      setTranscribing(false);
+    }
+  };
+
+  const handlePlayTurn = async (turnId: string, text: string) => {
+    if (!session || !guestToken) return;
+    if (playingTurnId === turnId) {
+      stopAudioPlayback();
+      return;
+    }
+
+    stopAudioPlayback();
+    setSpeechError(null);
+    setSynthesizingTurnId(turnId);
+    try {
+      const synth = await synthesizeSpeech(session.session_id, guestToken, text, {
+        languageCode: locale,
+        outputAudioCodec: "mp3",
+      });
+      const audio = new Audio(`data:${synth.mime_type};base64,${synth.audio_base64}`);
+      audioRef.current = audio;
+      setPlayingTurnId(turnId);
+      audio.onended = () => setPlayingTurnId(null);
+      audio.onerror = () => setPlayingTurnId(null);
+      await audio.play();
+    } catch (err) {
+      setSpeechError(
+        err instanceof Error ? err.message : "Audio playback unavailable."
+      );
+      setPlayingTurnId(null);
+    } finally {
+      setSynthesizingTurnId(null);
+    }
+  };
+
   const handleSubmitTurn = async (event: FormEvent) => {
     event.preventDefault();
     const trimmed = inputText.trim();
     if (!trimmed || !session) return;
 
     setSubmitting(true);
+    setTranscriptReady(false);
+    const assistantTurnId = `a_${Date.now() + 1}`;
+    const assistantText = t("needIntake.speechPendingNotice");
+
     setTurns((prev) => [
       ...prev,
       { id: `u_${Date.now()}`, role: "citizen", text: trimmed },
-      { id: `a_${Date.now() + 1}`, role: "assistant", text: t("needIntake.speechPendingNotice") },
+      { id: assistantTurnId, role: "assistant", text: assistantText },
     ]);
     setInputText("");
     try {
       await updateStage("need_intake", trimmed);
+      if (voiceModeEnabled && guestToken) {
+        void handlePlayTurn(assistantTurnId, assistantText);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -101,9 +211,34 @@ export function NeedIntakePage() {
                         : "mr-6 border border-[#CAD9E4] bg-white text-[#1B365D]"
                     }`}
                   >
-                    {turn.text}
+                    <p>{turn.text}</p>
+                    {turn.role === "assistant" && (
+                      <div className="mt-2 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handlePlayTurn(turn.id, turn.text)}
+                          disabled={synthesizingTurnId === turn.id}
+                          className="min-h-[36px] cursor-pointer rounded-lg border border-[#0D6862]/30 bg-[#F5F9FC] px-3 text-xs font-semibold text-[#0D6862] hover:bg-[#E3F2FD] disabled:opacity-60"
+                        >
+                          {synthesizingTurnId === turn.id
+                            ? t("needIntake.synthesizing")
+                            : playingTurnId === turn.id
+                              ? t("needIntake.stopAudio")
+                              : t("needIntake.playAudio")}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
+              </div>
+            )}
+
+            {(recorderAlertMessage || speechError) && (
+              <div
+                role="alert"
+                className="rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C]"
+              >
+                {recorderAlertMessage ?? speechError}
               </div>
             )}
 
@@ -111,31 +246,57 @@ export function NeedIntakePage() {
               <textarea
                 rows={3}
                 value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
+                onChange={(e) => {
+                  setInputText(e.target.value);
+                  setTranscriptReady(false);
+                }}
                 placeholder={t("needIntake.placeholder")}
                 aria-label={t("needIntake.heading")}
                 className="w-full rounded-xl border border-[#CAD9E4] bg-white p-3 text-sm text-[#1B365D] placeholder:text-[#475569]/70 focus:border-[#075A92] focus:outline-none"
               />
+              {transcriptReady && (
+                <p className="text-xs font-medium text-[#0D6862]">
+                  {t("needIntake.transcriptReady")}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  disabled
-                  title={t("needIntake.micLabel")}
-                  className="min-h-[48px] rounded-xl border border-[#0D6862]/30 bg-white px-3.5 text-xs font-semibold text-[#0D6862] opacity-70"
+                  onClick={() => void handleMicToggle()}
+                  disabled={transcribing}
+                  aria-pressed={recorder.isRecording}
+                  className={`min-h-[48px] cursor-pointer rounded-xl border px-3.5 text-xs font-semibold transition ${
+                    recorder.isRecording
+                      ? "border-[#B91C1C] bg-red-50 text-[#B91C1C]"
+                      : "border-[#0D6862]/40 bg-white text-[#0D6862] hover:bg-[#E3F2FD]"
+                  } disabled:opacity-60`}
                 >
-                  {t("needIntake.micLabel")}
+                  {transcribing
+                    ? t("needIntake.transcribing")
+                    : recorder.isRecording
+                      ? t("needIntake.micStopLabel", {
+                          seconds: recorder.elapsedSeconds,
+                          max: recorder.maxSeconds,
+                        })
+                      : t("needIntake.micLabel")}
                 </button>
                 <button
                   type="button"
-                  disabled
-                  title={t("needIntake.voiceConversationLabel")}
-                  className="min-h-[48px] rounded-xl border border-[#0D6862]/30 bg-white px-3.5 text-xs font-semibold text-[#0D6862] opacity-70"
+                  onClick={() => setVoiceModeEnabled((v) => !v)}
+                  aria-pressed={voiceModeEnabled}
+                  className={`min-h-[48px] cursor-pointer rounded-xl border px-3.5 text-xs font-semibold transition ${
+                    voiceModeEnabled
+                      ? "border-[#0D6862] bg-[#0D6862] text-white"
+                      : "border-[#0D6862]/30 bg-white text-[#0D6862] hover:bg-[#E3F2FD]"
+                  }`}
                 >
-                  {t("needIntake.voiceConversationLabel")}
+                  {t("needIntake.voiceConversationLabel", {
+                    state: voiceModeEnabled ? t("needIntake.voiceOn") : t("needIntake.voiceOff"),
+                  })}
                 </button>
                 <button
                   type="submit"
-                  disabled={submitting || !inputText.trim()}
+                  disabled={submitting || transcribing || !inputText.trim()}
                   className="ml-auto min-h-[48px] cursor-pointer rounded-xl bg-[#075A92] px-5 text-sm font-semibold text-white hover:bg-[#054673] disabled:opacity-50"
                 >
                   {t("needIntake.send")}
