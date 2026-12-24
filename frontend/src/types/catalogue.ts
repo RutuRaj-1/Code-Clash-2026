@@ -176,7 +176,9 @@ export interface GovernmentService {
   processing_time: ProcessingTimeInfo;
   official_channels: ApplicationChannel[];
   official_portal_url?: string | null;
+  active_version_id?: string | null;
   source_version_ids: string[];
   lifecycle_status: LifecycleStatus;
+  last_reviewed_at?: string | null;
   is_synthetic: boolean;
 }

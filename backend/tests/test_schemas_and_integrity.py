@@ -170,8 +170,12 @@ def test_all_five_lifecycle_states_and_session_models_validate() -> None:
 )
 def test_synthetic_schema_roundtrip_and_boundary_in_emulator() -> None:
     bundle = build_synthetic_knowledge_bundle()
-    scheme: Scheme = bundle["schemes"][0]
-    service = bundle["services"][0]
+    scheme: Scheme = bundle["schemes"][0].model_copy(
+        update={"lifecycle_status": LifecycleStatus.DRAFT}
+    )
+    service = bundle["services"][0].model_copy(
+        update={"lifecycle_status": LifecycleStatus.DRAFT}
+    )
 
     settings = Settings(
         firebase_project_id=os.environ.get("FIREBASE_PROJECT_ID", "demo-codeclash-2026"),
@@ -185,12 +189,13 @@ def test_synthetic_schema_roundtrip_and_boundary_in_emulator() -> None:
     with pytest.raises(AccessDeniedError):
         repo.set_doc("schemes", scheme.scheme_id, scheme.model_dump(mode="json"), citizen)
 
-    # Reviewer persists validated synthetic scheme & service
+    # Reviewer persists validated DRAFT synthetic scheme & service; citizen cannot see DRAFT/synthetic
     repo.set_doc("schemes", scheme.scheme_id, scheme.model_dump(mode="json"), reviewer)
     repo.set_doc("services", service.service_id, service.model_dump(mode="json"), reviewer)
 
-    loaded_scheme = repo.get_doc("schemes", scheme.scheme_id, citizen)
-    loaded_service = repo.get_doc("services", service.service_id, citizen)
+    assert repo.get_doc("schemes", scheme.scheme_id, citizen) is None
+    loaded_scheme = repo.get_doc("schemes", scheme.scheme_id, reviewer)
+    loaded_service = repo.get_doc("services", service.service_id, reviewer)
     assert loaded_scheme is not None and Scheme(**loaded_scheme).is_synthetic is True
     assert loaded_service is not None and loaded_service["service_category"] == "issuance"
 

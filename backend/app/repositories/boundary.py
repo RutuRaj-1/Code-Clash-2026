@@ -12,12 +12,28 @@ CATALOGUE_COLLECTIONS: FrozenSet[str] = frozenset(
         "schemes",
         "scheme_versions",
         "services",
+        "service_versions",
         "sources",
         "source_versions",
         "document_types",
         "document_groups",
         "prerequisite_edges",
+        "eligibility_rules",
     }
+)
+
+# Citizens may only reach the canonical heads (visibility-filtered by the repository).
+# Versions and supporting records reach them solely through PublicCatalogueService.
+CITIZEN_READABLE_CATALOGUE: FrozenSet[str] = frozenset({"schemes", "services"})
+
+# Editorial workflow records (never cached, never citizen-readable)
+GOVERNANCE_COLLECTIONS: FrozenSet[str] = frozenset(
+    {"catalogue_drafts", "catalogue_guards", "review_decisions", "import_batches"}
+)
+
+# Mutated only inside CataloguePublicationService transactions, for every role.
+SERVICE_MANAGED_COLLECTIONS: FrozenSet[str] = GOVERNANCE_COLLECTIONS | frozenset(
+    {"scheme_versions", "service_versions", "sources", "source_versions"}
 )
 
 # Private citizen / session-scoped collections (NEVER globally cached)
@@ -38,7 +54,10 @@ CITIZEN_COLLECTIONS: FrozenSet[str] = frozenset(
 AUDIT_COLLECTIONS: FrozenSet[str] = frozenset({"audit_logs"})
 
 ALL_KNOWN_COLLECTIONS: FrozenSet[str] = (
-    CATALOGUE_COLLECTIONS | CITIZEN_COLLECTIONS | AUDIT_COLLECTIONS
+    CATALOGUE_COLLECTIONS
+    | CITIZEN_COLLECTIONS
+    | AUDIT_COLLECTIONS
+    | GOVERNANCE_COLLECTIONS
 )
 
 
@@ -73,8 +92,23 @@ class AccessContext:
 
         self.require_valid()
 
+        if collection in GOVERNANCE_COLLECTIONS:
+            if self.actor_role in ("reviewer", "admin", "system"):
+                return
+            raise AccessDeniedError(
+                f"Role '{self.actor_role}' cannot access governance collection '{collection}'."
+            )
+
         if collection in CATALOGUE_COLLECTIONS:
             if action in ("read", "query"):
+                if (
+                    self.actor_role == "citizen"
+                    and collection not in CITIZEN_READABLE_CATALOGUE
+                ):
+                    raise AccessDeniedError(
+                        f"'{collection}' is only available to citizens through "
+                        "published catalogue versions."
+                    )
                 return
             if self.actor_role in ("reviewer", "admin", "system"):
                 return

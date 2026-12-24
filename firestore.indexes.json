@@ -36,6 +36,14 @@
       ]
     },
     {
+      "collectionGroup": "service_versions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "service_id", "order": "ASCENDING" },
+        { "fieldPath": "version_number", "order": "DESCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "facts",
       "queryScope": "COLLECTION",
       "fields": [

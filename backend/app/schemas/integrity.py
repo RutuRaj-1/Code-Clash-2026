@@ -1,7 +1,7 @@
 """Referential integrity, deduplication, and capacity validation for the knowledge base."""
 
 from collections import Counter
-from typing import Dict, Iterable, List
+from typing import AbstractSet, Dict, Iterable, List, Mapping, Optional
 
 from app.domain.taxonomy import (
     SECTORS,
@@ -32,8 +32,14 @@ def validate_knowledge_base_integrity(
     document_types: Iterable[DocumentType],
     document_groups: Iterable[DocumentGroup],
     prerequisite_edges: Iterable[PrerequisiteEdge],
+    known_external_ids: Optional[Mapping[str, AbstractSet[str]]] = None,
 ) -> Dict[str, int]:
-    """Validate unique IDs, slug dedup, sector/service capacity, and foreign-key refs."""
+    """Validate unique IDs, slug dedup, sector/service capacity, and foreign-key refs.
+
+    known_external_ids maps collection names to IDs already persisted elsewhere, so an
+    incremental batch may reference them without repeating the records.
+    """
+    external = known_external_ids or {}
     scheme_list = list(schemes)
     service_list = list(services)
     source_list = list(sources)
@@ -63,7 +69,7 @@ def validate_knowledge_base_integrity(
         if sv.source_version_id in sv_map:
             errors.append(f"Duplicate source_version_id: '{sv.source_version_id}'.")
         sv_map[sv.source_version_id] = sv
-        if sv.source_id not in source_ids:
+        if sv.source_id not in source_ids | external.get("sources", set()):
             errors.append(
                 f"SourceVersion '{sv.source_version_id}' references unknown source_id '{sv.source_id}'."
             )
@@ -71,6 +77,12 @@ def validate_knowledge_base_integrity(
     dt_ids = _check_unique(dt_list, "doc_type_id", "doc_type_id")
     dg_ids = _check_unique(dg_list, "group_id", "document group_id")
     _check_unique(edge_list, "edge_id", "prerequisite edge_id")
+
+    scheme_ids |= external.get("schemes", set())
+    service_ids |= external.get("services", set())
+    dt_ids |= external.get("document_types", set())
+    dg_ids |= external.get("document_groups", set())
+    external_sv_ids = external.get("source_versions", set())
 
     # Capacity checks (350 schemes across 7 sectors @ 50/sector; 100 distinct services)
     if len(scheme_list) > TARGET_TOTAL_SCHEMES:
@@ -98,6 +110,8 @@ def validate_knowledge_base_integrity(
         for sv_id in scheme.source_version_ids:
             sv = sv_map.get(sv_id)
             if sv is None:
+                if sv_id in external_sv_ids:
+                    continue
                 errors.append(f"Scheme '{scheme.scheme_id}' references missing source_version_id '{sv_id}'.")
             elif scheme.lifecycle_status in published_states:
                 parent_source = source_by_id.get(sv.source_id)
@@ -112,8 +126,17 @@ def validate_knowledge_base_integrity(
     # Referential checks for services
     for service in service_list:
         for sv_id in service.source_version_ids:
-            if sv_id not in sv_map:
+            sv = sv_map.get(sv_id)
+            if sv is None:
+                if sv_id in external_sv_ids:
+                    continue
                 errors.append(f"Service '{service.service_id}' references missing source_version_id '{sv_id}'.")
+            elif service.lifecycle_status in published_states:
+                parent_source = source_by_id.get(sv.source_id)
+                if parent_source and parent_source.verification_status != SourceVerificationStatus.APPROVED:
+                    errors.append(
+                        f"Published service '{service.service_id}' cannot use unapproved source '{sv.source_id}'."
+                    )
         for dg_id in service.required_doc_group_ids:
             if dg_id not in dg_ids:
                 errors.append(f"Service '{service.service_id}' references missing document_group_id '{dg_id}'.")

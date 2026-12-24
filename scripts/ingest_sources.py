@@ -36,15 +36,15 @@ def main() -> int:
     print(json.dumps(summary, indent=2))
 
     if not args.dry_run:
-        args.output_dir.mkdir(parents=True, exist_ok=True)
-        (args.output_dir / "schemes.json").write_text(
-            json.dumps([s.model_dump(mode="json") for s in report.schemes], indent=2),
-            encoding="utf-8",
-        )
-        (args.output_dir / "services.json").write_text(
-            json.dumps([s.model_dump(mode="json") for s in report.services], indent=2),
-            encoding="utf-8",
-        )
+        # One folder per collection: the layout read by the validate and import commands.
+        for collection in ("schemes", "services", "sources", "source_versions"):
+            records = getattr(report, collection)
+            folder = args.output_dir / collection
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / f"{collection}.json").write_text(
+                json.dumps([r.model_dump(mode="json") for r in records], indent=2),
+                encoding="utf-8",
+            )
     return 0
 
 

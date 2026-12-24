@@ -231,6 +231,22 @@ class GovernmentService(BaseModel):
     processing_time: ProcessingTimeInfo = Field(default_factory=ProcessingTimeInfo)
     official_channels: List[ApplicationChannel] = Field(..., min_length=1)
     official_portal_url: Optional[HttpUrl] = None
+    active_version_id: Optional[str] = Field(default=None, max_length=140)
     source_version_ids: List[str] = Field(..., min_length=1)
     lifecycle_status: LifecycleStatus = LifecycleStatus.DRAFT
+    last_reviewed_at: Optional[datetime] = None
+    is_synthetic: bool = False
+
+
+class ServiceVersion(BaseModel):
+    """Immutable versioned snapshot of a GovernmentService."""
+
+    service_version_id: str = Field(..., min_length=3, max_length=140)
+    service_id: str = Field(..., min_length=3, max_length=120)
+    version_number: int = Field(..., ge=1)
+    lifecycle_status: LifecycleStatus
+    source_version_ids: List[str] = Field(..., min_length=1)
+    content_checksum: str = Field(..., min_length=64, max_length=64)
+    created_at: datetime
+    reviewer_id: Optional[str] = None
     is_synthetic: bool = False

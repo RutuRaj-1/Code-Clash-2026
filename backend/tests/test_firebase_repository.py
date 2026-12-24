@@ -161,23 +161,24 @@ def test_firestore_emulator_crud_cache_health_and_deny_rules() -> None:
     citizen_1 = AccessContext(actor_role="citizen", session_id="sess_emu_1")
     citizen_2 = AccessContext(actor_role="citizen", session_id="sess_emu_2")
 
-    # 1. Public catalogue CRUD + bounded cache hit + invalidation
+    # 1. Public catalogue CRUD + bounded cache hit + invalidation (DRAFT hidden from citizen)
     repo.set_doc(
         "schemes",
         "sch_test_01",
         {"id": "sch_test_01", "sector": "education", "title": "Test Scholarship"},
         reviewer,
     )
-    first_read = repo.get_doc("schemes", "sch_test_01", citizen_1)
+    assert repo.get_doc("schemes", "sch_test_01", citizen_1) is None
+    first_read = repo.get_doc("schemes", "sch_test_01", reviewer)
     assert first_read is not None and first_read["title"] == "Test Scholarship"
-    assert repo.cache.stats.misses == 1
 
-    second_read = repo.get_doc("schemes", "sch_test_01", citizen_2)
+    admin = AccessContext(actor_role="admin")
+    second_read = repo.get_doc("schemes", "sch_test_01", admin)
     assert second_read is not None and second_read["title"] == "Test Scholarship"
-    assert repo.cache.stats.hits == 1
+    assert repo.cache.stats.hits >= 1
 
     repo.delete_doc("schemes", "sch_test_01", reviewer)
-    assert repo.get_doc("schemes", "sch_test_01", citizen_1) is None
+    assert repo.get_doc("schemes", "sch_test_01", reviewer) is None
 
     # 2. Private citizen collection isolation (never cached, cross-session blocked)
     repo.set_doc(

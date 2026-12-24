@@ -9,6 +9,9 @@ from typing import Any, Dict, Optional, Tuple
 
 from app.repositories.boundary import CATALOGUE_COLLECTIONS
 
+# "/" cannot occur in a Firestore document ID, so query keys never collide with documents.
+_QUERY_PREFIX = "query/"
+
 
 @dataclass
 class CacheStats:
@@ -87,6 +90,29 @@ class BoundedCatalogueCache:
             if (collection, doc_id) in self._entries:
                 del self._entries[(collection, doc_id)]
                 self.stats.invalidations += 1
+
+    def get_query(self, collection: str, query_key: str) -> Optional[Dict[str, Any]]:
+        """Return a cached public query result (document IDs and cursor only)."""
+        return self.get(collection, f"{_QUERY_PREFIX}{query_key}")
+
+    def set_query(
+        self, collection: str, query_key: str, payload: Dict[str, Any]
+    ) -> None:
+        """Cache a public query result within the same LRU/TTL bound."""
+        self.set(collection, f"{_QUERY_PREFIX}{query_key}", payload)
+
+    def invalidate_queries(self, collection: str) -> None:
+        """Drop every cached query result for a collection after it changes."""
+        self._assert_public_collection(collection)
+        with self._lock:
+            stale = [
+                key
+                for key in self._entries
+                if key[0] == collection and key[1].startswith(_QUERY_PREFIX)
+            ]
+            for key in stale:
+                del self._entries[key]
+            self.stats.invalidations += len(stale)
 
     def clear(self) -> None:
         """Flush all cached entries."""

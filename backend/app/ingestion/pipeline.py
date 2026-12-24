@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from app.domain.taxonomy import SECTORS, TARGET_DISTINCT_SERVICES, TARGET_TOTAL_SCHEMES
 from app.ingestion.extractors import extract_by_content_type
@@ -22,8 +22,8 @@ from app.schemas.catalogue import (
     SourceRecord,
     SourceVersion,
 )
-from app.schemas.documents import DocumentGroup, DocumentType, PrerequisiteEdge
 from app.schemas.integrity import validate_knowledge_base_integrity
+from app.schemas.publication import CatalogueBundle
 
 
 @dataclass
@@ -128,35 +128,31 @@ def build_coverage_report(
     }
 
 
-def load_and_validate_directory(data_dir: Path) -> Dict[str, object]:
-    """Load JSON records from a data directory and run integrity validation."""
-    def _load_models(subdir: str, model_cls):
-        folder = data_dir / subdir
-        items = []
+def load_bundle(data_dir: Path) -> CatalogueBundle:
+    """Load every JSON record beneath a data directory into a typed bundle."""
+    raw_bundle: Dict[str, List[Any]] = {}
+    for collection in CatalogueBundle.model_fields:
+        records: List[Any] = []
+        folder = data_dir / collection
         if folder.is_dir():
             for path in sorted(folder.rglob("*.json")):
                 raw = json.loads(path.read_text(encoding="utf-8"))
-                records = raw if isinstance(raw, list) else [raw]
-                for rec in records:
-                    items.append(model_cls(**rec))
-        return items
+                records.extend(raw if isinstance(raw, list) else [raw])
+        raw_bundle[collection] = records
+    return CatalogueBundle.model_validate(raw_bundle)
 
-    schemes = _load_models("schemes", Scheme)
-    services = _load_models("services", GovernmentService)
-    sources = _load_models("sources", SourceRecord)
-    source_versions = _load_models("source_versions", SourceVersion)
-    doc_types = _load_models("document_types", DocumentType)
-    doc_groups = _load_models("document_groups", DocumentGroup)
-    edges = _load_models("prerequisite_edges", PrerequisiteEdge)
 
+def load_and_validate_directory(data_dir: Path) -> Dict[str, object]:
+    """Load JSON records from a data directory and run integrity validation."""
+    bundle = load_bundle(data_dir)
     counts = validate_knowledge_base_integrity(
-        schemes=schemes,
-        services=services,
-        sources=sources,
-        source_versions=source_versions,
-        document_types=doc_types,
-        document_groups=doc_groups,
-        prerequisite_edges=edges,
+        schemes=bundle.schemes,
+        services=bundle.services,
+        sources=bundle.sources,
+        source_versions=bundle.source_versions,
+        document_types=bundle.document_types,
+        document_groups=bundle.document_groups,
+        prerequisite_edges=bundle.prerequisite_edges,
     )
-    coverage = build_coverage_report(schemes, services)
+    coverage = build_coverage_report(bundle.schemes, bundle.services)
     return {"counts": counts, "coverage": coverage}

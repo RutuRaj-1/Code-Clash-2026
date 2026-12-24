@@ -3,7 +3,7 @@
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Optional
+from typing import FrozenSet, List, Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     catalogue_cache_ttl_seconds: int = Field(default=60, ge=0)
     catalogue_cache_max_entries: int = Field(default=512, ge=1)
 
+    # Publication governance. No reviewer is authorized until explicitly configured.
+    authorized_reviewer_ids: str = Field(default="")
+    source_max_age_days: int = Field(default=90, ge=1)
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -49,6 +53,15 @@ class Settings(BaseSettings):
             for origin in self.frontend_origins.split(",")
             if origin.strip()
         ]
+
+    @property
+    def authorized_reviewers(self) -> FrozenSet[str]:
+        """Parse the comma-separated reviewer allowlist (empty means nobody)."""
+        return frozenset(
+            item.strip()
+            for item in self.authorized_reviewer_ids.split(",")
+            if item.strip()
+        )
 
     @property
     def is_emulator(self) -> bool:

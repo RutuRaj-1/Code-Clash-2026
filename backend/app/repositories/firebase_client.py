@@ -1,5 +1,6 @@
 """Lazy Firebase Admin SDK initialization and cached health probing."""
 
+import os
 import threading
 import time
 from dataclasses import dataclass
@@ -63,6 +64,11 @@ def get_firestore_client(settings: Settings) -> Any:
             except ValueError:
                 options = {"projectId": project_id} if project_id else {}
                 if settings.is_emulator:
+                    # The Firestore SDK only honours the process variable; without this a
+                    # host set via .env alone would be routed to the live endpoint.
+                    os.environ["FIRESTORE_EMULATOR_HOST"] = (
+                        settings.firestore_emulator_host.strip()
+                    )
                     # Emulator mode uses anonymous credentials and never touches production.
                     app = firebase_admin.initialize_app(
                         credential=_EmulatorCredentials(),
