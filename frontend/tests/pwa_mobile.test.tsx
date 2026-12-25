@@ -65,7 +65,7 @@ describe("PWA Status, Install Guide, QR Code & Mobile Audio Fallbacks", () => {
     });
 
     expect(container.textContent).toContain("You are currently offline");
-    expect(container.textContent).toContain("A newer version of JANSETU AI is ready");
+    expect(container.textContent).toContain("A newer version of JANSETU is ready");
 
     const retryBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
       btn.textContent?.includes("Retry Connection")
@@ -151,7 +151,7 @@ describe("PWA Status, Install Guide, QR Code & Mobile Audio Fallbacks", () => {
         return new Response(
           JSON.stringify({
             status: "ok",
-            service: "JANSETU AI",
+            service: "JANSETU",
             version: "0.1.0",
             environment: "test",
             default_locale: "en-IN",

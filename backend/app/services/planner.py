@@ -36,7 +36,7 @@ from app.services.document_checks import DocumentReadinessService
 from app.services.eligibility import EligibilityEvaluationService, _build_confirmed_snapshot
 
 _PLANNER_DISCLAIMER = (
-    "JANSETU AI provides step-by-step preparation guidance using verified scheme records only. "
+    "JANSETU provides step-by-step preparation guidance using verified scheme records only. "
     "It never automatically submits forms, collects portal OTPs/PINs, monitors external browser tabs, "
     "or marks tasks complete without your explicit confirmation."
 )

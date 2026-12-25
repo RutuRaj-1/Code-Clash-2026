@@ -10,7 +10,7 @@ ROOT_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
-    """Runtime settings for JANSETU AI backend."""
+    """Runtime settings for JANSETU backend."""
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_ENV_PATH),
@@ -18,7 +18,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "JANSETU AI"
+    app_name: str = "JANSETU"
     app_version: str = "0.1.0"
     app_env: str = "development"
     log_level: str = "INFO"

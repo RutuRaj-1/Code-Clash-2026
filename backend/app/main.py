@@ -1,4 +1,4 @@
-"""JANSETU AI FastAPI application entrypoint."""
+"""JANSETU FastAPI application entrypoint."""
 
 from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Request

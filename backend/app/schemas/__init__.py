@@ -1,4 +1,4 @@
-"""Pydantic schemas for JANSETU AI API and Firestore persistence."""
+"""Pydantic schemas for JANSETU API and Firestore persistence."""
 
 from app.schemas.catalogue import (
     BenefitSummary,

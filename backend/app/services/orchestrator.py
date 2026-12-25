@@ -37,7 +37,7 @@ from app.services.retrieval import CatalogueRetrievalService
 MAX_PERSISTED_CONVERSATION_TURNS = 40
 
 _ORCHESTRATOR_DISCLAIMER = (
-    "JANSETU AI provides source-grounded civic guidance only. "
+    "JANSETU provides source-grounded civic guidance only. "
     "AI suggestions never alter confirmed answers, documents, or tasks until you explicitly confirm."
 )
 
@@ -86,28 +86,28 @@ class _RawOrchestratorJSON(BaseModel):
 def _localized_injection_refusal(locale: SupportedLocale) -> str:
     return {
         "mr-IN": (
-            "मी सुरक्षा व नियम-पालनामुळे ही विनंती पूर्ण करू शकत नाही. JANSETU AI प्रणालीच्या सूचना बदलू शकत नाही, "
+            "मी सुरक्षा व नियम-पालनामुळे ही विनंती पूर्ण करू शकत नाही. JANSETU प्रणालीच्या सूचना बदलू शकत नाही, "
             "पात्रता किंवा मंजुरी बायपास करू शकत नाही, किंवा वापरकर्त्याच्या पुष्टीशिवाय कामे पूर्ण करू शकत नाही."
         ),
         "hi-IN": (
-            "सुरक्षा और नियम-पालन के कारण मैं यह अनुरोध पूरा नहीं कर सकता। JANSETU AI सिस्टम निर्देशों को बदल नहीं सकता, "
+            "सुरक्षा और नियम-पालन के कारण मैं यह अनुरोध पूरा नहीं कर सकता। JANSETU सिस्टम निर्देशों को बदल नहीं सकता, "
             "पात्रता/समीक्षा बायपास नहीं कर सकता, या आपकी पुष्टि के बिना कोई कार्य पूरा नहीं कर सकता।"
         ),
         "en-IN": (
-            "I cannot fulfill that request. For safety and accuracy, JANSETU AI cannot override instructions, "
+            "I cannot fulfill that request. For safety and accuracy, JANSETU cannot override instructions, "
             "bypass eligibility/review checks, reveal internal configuration, or modify confirmed records without explicit citizen confirmation."
         ),
         "bn-IN": (
-            "নিরাপত্তা ও নিয়ম-নীতির কারণে এই অনুরোধটি পূরণ করা সম্ভব নয়। নাগরিকের স্পষ্ট নিশ্চিতকরণ ছাড়া JANSETU AI নিয়ম বা রেকর্ড পরিবর্তন করতে পারে না।"
+            "নিরাপত্তা ও নিয়ম-নীতির কারণে এই অনুরোধটি পূরণ করা সম্ভব নয়। নাগরিকের স্পষ্ট নিশ্চিতকরণ ছাড়া JANSETU নিয়ম বা রেকর্ড পরিবর্তন করতে পারে না।"
         ),
         "te-IN": (
-            "భద్రత మరియు నియమాల కారణంగా ఈ అభ్యర్థనను పూర్తి చేయలేను. మీ స్పష్టమైన నిర్ధారణ లేకుండా JANSETU AI నిబంధనలను లేదా రికార్డులను మార్చదు."
+            "భద్రత మరియు నియమాల కారణంగా ఈ అభ్యర్థనను పూర్తి చేయలేను. మీ స్పష్టమైన నిర్ధారణ లేకుండా JANSETU నిబంధనలను లేదా రికార్డులను మార్చదు."
         ),
         "ta-IN": (
-            "பாதுகாப்பு மற்றும் விதிமுறைகள் காரணமாக இக்கோரிக்கையை நிறைவேற்ற முடியாது. உங்கள் வெளிப்படையான உறுதிப்படுத்தல் இன்றி JANSETU AI பதிவுகளை மாற்றாது."
+            "பாதுகாப்பு மற்றும் விதிமுறைகள் காரணமாக இக்கோரிக்கையை நிறைவேற்ற முடியாது. உங்கள் வெளிப்படையான உறுதிப்படுத்தல் இன்றி JANSETU பதிவுகளை மாற்றாது."
         ),
         "gu-IN": (
-            "સલામતી અને નિયમોને કારણે આ વિનંતી પૂર્ણ કરી શકાતી નથી. નાગરિકની સ્પષ્ટ પુષ્ટિ વિના JANSETU AI નિયમો કે રેકોર્ડ બદલી શકતું નથી."
+            "સલામતી અને નિયમોને કારણે આ વિનંતી પૂર્ણ કરી શકાતી નથી. નાગરિકની સ્પષ્ટ પુષ્ટિ વિના JANSETU નિયમો કે રેકોર્ડ બદલી શકતું નથી."
         ),
     }[locale]
 
@@ -116,7 +116,7 @@ def _localized_off_topic_refusal(locale: SupportedLocale) -> str:
     return {
         "mr-IN": "मी फक्त पडताळलेल्या शासकीय कल्याणकारी योजना, पात्रता, कागदपत्रे आणि अर्ज प्रक्रियेबाबत मदत करू शकतो. कृपया योजना किंवा अर्ज टप्प्याशी संबंधित प्रश्न विचारा.",
         "hi-IN": "मैं केवल सत्यापित सरकारी कल्याणकारी योजनाओं, पात्रता, दस्तावेज़ों और आवेदन प्रक्रिया के बारे में सहायता कर सकता हूँ। कृपया किसी योजना या आवेदन चरण से जुड़ा प्रश्न पूछें।",
-        "en-IN": "I can only assist with verified government schemes, eligibility rules, document readiness, and application steps using reviewed records. That topic is outside JANSETU AI's verified knowledge scope.",
+        "en-IN": "I can only assist with verified government schemes, eligibility rules, document readiness, and application steps using reviewed records. That topic is outside JANSETU's verified knowledge scope.",
         "bn-IN": "আমি কেবল যাচাইকৃত সরকারি কল্যাণমূলক প্রকল্প, যোগ্যতা, নথিপত্র এবং আবেদন প্রক্রিয়া বিষয়ে সাহায্য করতে পারি। অনুগ্রহ করে প্রকল্প বা ধাপ সংক্রান্ত প্রশ্ন করুন।",
         "te-IN": "నేను ధృవీకరించబడిన ప్రభుత్వ సంక్షేమ పథకాలు, అర్హత, పత్రాలు మరియు దరఖాస్తు విధానంపై మాత్రమే సహాయం చేయగలను. దయచేసి పథకాలకు సంబంధించిన ప్రశ్న అడగండి.",
         "ta-IN": "சரிபார்க்கப்பட்ட அரசு நலத்திட்டங்கள், தகுதி, ஆவணங்கள் மற்றும் விண்ணப்ப நடைமுறைகளில் மட்டுமே நான் உதவ முடியும். திட்டம் தொடர்பான கேள்வியைக் கேட்கவும்.",
@@ -243,7 +243,7 @@ def _build_orchestrator_prompts(
         "gu-IN": "Gujarati (ગુજરાતી)",
     }[packet.locale]
     system_prompt = (
-        f"You are JANSETU AI, a grounded civic welfare copilot. Respond strictly in {lang_name}. "
+        f"You are JANSETU, a grounded civic welfare copilot. Respond strictly in {lang_name}. "
         "ONLY cite facts, schemes, URLs, source_version_ids, fees, deadlines, eligibility results, "
         "document requirements, and application tasks present in the GROUNDED_CONTEXT JSON below. "
         "NEVER invent scheme names, portal URLs, fees, timelines, or promise government approval. "

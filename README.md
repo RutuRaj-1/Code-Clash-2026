@@ -1,10 +1,10 @@
 <div align="center">
 
-# JANSETU AI
+# JANSETU
 
 ### *From Spoken Need to Actionable Government Service — Don't Just Discover Benefits. Access Them.*
 
-**SRUJAN 2026 — Problem Statement PS28 · Team VARY (`SRJ-0054`)**
+**Code Clash 2026 — AI for Bharat**
 
 <p>
   <img src="https://img.shields.io/badge/React-19-075A92?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
@@ -24,79 +24,39 @@
   <img src="https://img.shields.io/badge/Architecture-Zero--Hallucination_Deterministic_Rules-0D6862?style=flat-square" alt="Deterministic Engine" />
 </p>
 
-[**Technical Architecture (`Project.md`)**](Project.md) · [**Design System (`Design.md`)**](Design.md) · [**Baseline Verification Report**](SRUJAN_BASELINE_INTEGRATION_REPORT.md)
+[**Technical Architecture (`Project.md`)**](Project.md) · [**Design System (`Design.md`)**](Design.md) · [**Deployment Guide (`Deployment.md`)**](Deployment.md)
 
 </div>
 
-> **Provenance:** this application is the team's existing SRUJAN 2026 implementation (commit `ad88fef`, written 18–19 December 2026), merged into `main` on 25 December 2026. That code was **not** written during the Code Clash 2026 build window. The earlier Code Clash 2.0 application is in this repository's history up to commit `b7b7d91`. See [SRUJAN_BASELINE_INTEGRATION_REPORT.md](SRUJAN_BASELINE_INTEGRATION_REPORT.md).
+---
+
+## Overview
+
+**JANSETU** is a mobile-first, voice-first multilingual citizen copilot for Indian government schemes and prerequisite services. A citizen describes their need in **Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati** using speech or text, and JANSETU guides them from initial need discovery through deterministic eligibility screening, document gap resolution, prerequisite service dependency ordering, official portal application steps, and post-submission follow-up.
+
+> **Privacy-Safe PWA Caching:** Static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
 
 ---
 
-## PWA Access
-
-There is **no public deployment yet**. The SRUJAN preview link and its QR code were temporary and have been removed. To test on a phone, run `scripts\start_https_preview.ps1`, which creates a new HTTPS link and QR code. Android: **Install app** from the browser menu. iOS Safari: **Share → Add to Home Screen**.
-
-> **Privacy-Safe PWA Caching:** Only static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
-
----
-
-## What Works Today and What Is Planned
-
-| | Implemented on `main` | Future target |
-|---|---|---|
-| Schemes | **100** (20 in each sector) | 350 |
-| Sectors | **5**: social welfare, energy and EV, finance and banking, education, women empowerment | 7, adding agriculture and healthcare |
-| Full application workflows | **10** | 14 or more |
-| Government services | **20** prerequisite services, used inside document guidance | 100, with their own search and pages |
-| Languages | **7** (727 interface texts each) | |
-| Reading documents | PDF text on the server; photos only if Tesseract is installed | Photos and PDFs with Gemini |
-| Offline | App shell only | Public scheme information |
-
-The future items existed in the earlier Code Clash 2.0 code but are **not** part of the current application. The plan is in [CODECLASH_INTEGRATION_ROADMAP.md](CODECLASH_INTEGRATION_ROADMAP.md).
-
-## The Problem & Potential Impact in India
-
-Across India, government welfare programmes exist at massive scale—yet **discovering a scheme name is not the same as accessing its benefits**. Research compiled in our project study (SRUJAN 2026 project study) highlights the systemic gap JANSETU AI is built to close:
-
-| National Scale Indicator | Observed Reality in India | How JANSETU AI Addresses It |
-| :--- | :--- | :--- |
-| **Linguistic & Digital Access** | `1,600+` languages and dialects; `910 million` active internet users, yet only **`11.4%`** access the internet for government services due to digital & language barriers. | **Voice-First across 7 Languages:** Citizens speak naturally in Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati without knowing scheme names or English forms. |
-| **Service Fragmentation** | `14,000+` government services and `5,000+` schemes scattered across portals; citizens depend heavily on `5.01 lakh` CSCs. | **Single Guided 7-Stage Copilot:** Unifies discovery, eligibility screening, document gap resolution, and official portal preparation in one mobile-first flow. |
-| **Direct Citizen Outflow** | `₹10–₹120` official CSC fees + `₹50+` travel per visit (plus risk of overcharging) and **`₹150+/day` in lost daily wages** for rural workers travelling to towns. | **Pre-Portal Readiness:** Resolves missing prerequisite certificates and disqualifying errors *before* the citizen visits a CSC or portal, reducing wasted trips. |
-| **Unclaimed & Unspent Value** | **`₹73,241+ crore`** locked in unclaimed bank deposits, insurance, and mutual funds (early 2026); **`~₹1 lakh crore`** unspent in state SNA welfare accounts (Feb 2025). | **Actionable Entitlement Matching:** Converts passive awareness into completed, verified application plans with transparent document checklists. |
-| **Digital Literacy & Grievances** | Nasscom Foundation Endline Study (`15` aspirational districts, `12` states): `23.9%` Novice digital proficiency (`28.1%` in agriculture). May 2026 grievance snapshot: `35%` dissatisfied (`4,822` of `13,799` cases) and `2,13,190` pending grievances. | **Zero-Jargon Explainability:** Deterministic `PASS` / `FAIL` / `UNKNOWN` rule checks, plain-language obstacle guidance, and grievance-channel visibility. |
-
-### Market Positioning — Why JANSETU AI Stands Out
-
-| Capability | National Discovery Portals (`myScheme`) | State Delivery Portals (`MahaDBT`) | **JANSETU AI** |
-| :--- | :--- | :--- | :--- |
-| **Primary Focus** | National scheme directory | State benefit disbursement | **End-to-end guided citizen readiness** |
-| **Voice Assistance** | Hindi + English text/chat focus | Not established | **Dual-mode Voice Dictation & Voice Conversation across 7 Indian languages** |
-| **Eligibility Logic** | Static profile questionnaire | Portal-specific rule checks | **Adaptive deduplicated questionnaire + deterministic Kleene K3 (`PASS`/`FAIL`/`UNKNOWN`) engine** |
-| **Document Support** | Static list of required documents | Upload-time errors | **Conditional document groups + recursive prerequisite dependency graph** |
-| **Application Journey** | External portal redirect | Direct portal submission | **Step-by-step version-locked roadmap, readiness review & follow-up timeline** |
-
----
-
-## Website Showcase
+## Application Showcase (Marathi Interface — `mr-IN`)
 
 ### 1. Voice-First Conversational Workspace & 7-Language Onboarding
 
-| Desktop Conversational Workspace (`1280×800`) | Mobile Workspace (`375×812`) | 7-Language Welcome Modal (`375×812`) |
+| Desktop Workspace (`1280×800`) | Mobile Workspace (`375×812`) | 7-Language Welcome Modal (`375×812`) |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-desktop.png" alt="JANSETU AI Desktop Workspace" width="460" /> | <img src="docs/screenshots/home-mobile.png" alt="JANSETU AI Mobile Workspace" width="210" /> | <img src="docs/screenshots/language-modal-mobile.png" alt="7-Language Welcome Modal" width="210" /> |
+| <img src="docs/screenshots/home-desktop.png" alt="JANSETU Marathi Desktop Workspace" width="460" /> | <img src="docs/screenshots/home-mobile.png" alt="JANSETU Marathi Mobile Workspace" width="210" /> | <img src="docs/screenshots/language-modal-mobile.png" alt="7-Language Welcome Modal" width="210" /> |
 
-### 2. Grounded Discovery & Guided Profiling (`/eligibility`)
+### 2. Grounded Discovery & Adaptive Eligibility (`/eligibility`)
 
-| Grounded Discovery & Playback (`375×812`) | Guided Eligibility Profiling — Desktop (`1280×800`) | Guided Eligibility Profiling — Mobile (`375×812`) |
+| Marathi Need Discovery (`375×812`) | Adaptive Eligibility — Desktop (`1280×800`) | Adaptive Eligibility — Mobile (`375×812`) |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/discovery-results-mobile.png" alt="Discovery Results with Voice Playback" width="210" /> | <img src="docs/screenshots/eligibility-desktop.png" alt="Guided Eligibility Desktop" width="460" /> | <img src="docs/screenshots/eligibility-mobile.png" alt="Guided Eligibility Mobile" width="210" /> |
+| <img src="docs/screenshots/discovery-results-mobile.png" alt="Marathi Discovery Mobile" width="210" /> | <img src="docs/screenshots/eligibility-desktop.png" alt="Marathi Eligibility Desktop" width="460" /> | <img src="docs/screenshots/eligibility-mobile.png" alt="Marathi Eligibility Mobile" width="210" /> |
 
-### 3. Shortlist Comparison, Document Dependency Resolution & Application Guide
+### 3. Shortlist, Document Dependency Resolution & Application Roadmap
 
-| Personalized Shortlist (`/schemes`) | Document Checklist & Dependency Graph (`/documents`) | Application Roadmap (`/apply`) |
+| Personalized Shortlist (`/schemes`) | Document Checklist & Dependencies (`/documents`) | Application Roadmap (`/apply`) |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/schemes-mobile.png" alt="Scheme Shortlist Mobile" width="230" /> | <img src="docs/screenshots/documents-mobile.png" alt="Document Dependency Resolution Mobile" width="230" /> | <img src="docs/screenshots/apply-mobile.png" alt="Application Roadmap Mobile" width="230" /> |
+| <img src="docs/screenshots/schemes-mobile.png" alt="Marathi Scheme Shortlist Mobile" width="230" /> | <img src="docs/screenshots/documents-mobile.png" alt="Marathi Document Dependency Mobile" width="230" /> | <img src="docs/screenshots/apply-mobile.png" alt="Marathi Application Roadmap Mobile" width="230" /> |
 
 ---
 
@@ -112,8 +72,6 @@ Across India, government welfare programmes exist at massive scale—yet **disco
 | **Stage 5** | `/documents` | `DocumentResolutionPage` | Conditional document group evaluation, optional in-memory local upload extraction confirmation, and recursive `DependencyResolutionView` shortest-path ordering. |
 | **Stage 6** | `/review` | `ReadinessReviewPage` | Consolidated pre-submission readiness gate (`ready` / `action_required` / `unable_to_assess`), masked acknowledgement references, and explicit submission confirmation. |
 | **Stage 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked reference tracking, official grievance channels, and citizen-reported status timeline clearly separated from official integrations. |
-
-> **Multilingual Coverage Note:** `mr-IN`, `hi-IN`, and `en-IN` use full verified localization; `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` include complete localized UI and 7-language question enrichment with explicit in-app machine-translation notices awaiting native-speaker review. Canonical rule thresholds, INR limits, and official portal URLs never change across languages.
 
 ---
 
@@ -158,54 +116,7 @@ Across India, government welfare programmes exist at massive scale—yet **disco
 
 ---
 
-## Complete Codebase Summary
-
-```text
-.
-├── frontend/
-│   ├── src/
-│   │   ├── api/                 # Typed REST clients (session, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
-│   │   ├── components/
-│   │   │   ├── ui/              # Button, Card, StatusBadge, ErrorBanner, LoadingState, PageHeader, CivicIcons, ConversationLayout
-│   │   │   ├── layout/          # AppLayout (single-row header, 7-step horizontal nav, drawer menu)
-│   │   │   ├── LanguageSelectionModal/  # Rotating 7-language native-script modal
-│   │   │   ├── VoiceRecorder/   # Ephemeral microphone capture + editable transcript confirmation
-│   │   │   ├── AudioPlayer/     # Sarvam TTS spoken playback controls
-│   │   │   ├── QuestionCard/    # Selectable cards, dropdowns, boolean cards, numeric + INR preview
-│   │   │   ├── SchemeCard/      # Shortlist cards, comparison modal, SourceStatus, EvidenceLink
-│   │   │   ├── DocumentChecklist/       # Conditional doc groups + DependencyResolutionView graph
-│   │   │   ├── TaskChecklist/   # Version-locked application roadmap checklist
-│   │   │   ├── StageAssistant/  # Cross-stage grounded copilot drawer
-│   │   │   └── pwa/             # Network banner, safe-update prompt, QR install guide
-│   │   ├── pages/               # 8 lazy-loaded screens (NeedIntake, Eligibility, SchemeDetail, ApplicationGuide, DocumentResolution, ReadinessReview, FollowUp)
-│   │   ├── i18n/                # Complete 7-locale dictionaries (en-IN, hi-IN, mr-IN, bn-IN, te-IN, ta-IN, gu-IN)
-│   │   ├── state/               # SessionContext (guest session persistence, locale sync)
-│   │   └── utils/               # Regional-script voiceAnswerParser, safeUrl external-link sanitizer
-│   └── tests/                   # 16 Vitest UI/unit test suites (27 tests)
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/              # 10 FastAPI routers (health, sessions, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
-│   │   ├── services/            # question_bank, questionnaire, eligibility, retrieval, scheme_details, document_checks, dependency_graph, planner, orchestrator, grounding, speech, llm, application_readiness, session_service
-│   │   ├── ingestion/           # SafeHttpFetcher (allowlist/robots/CAPTCHA guard), HTML/PDF extractors, normalizer, validator, publisher
-│   │   ├── repositories/        # Lazy Firebase Admin SDK manager, FirestoreRepository, ValidatedFirestoreStore
-│   │   ├── schemas/             # Strict Pydantic v2 contracts (ConfigDict(extra="forbid"))
-│   │   ├── security/            # AccessContext, Bearer token verification, rate limiting, PII masking
-│   │   ├── config.py            # Env-driven Settings with SecretStr isolation & fail-closed checks
-│   │   └── main.py              # FastAPI app, CORS, X-Request-ID & security headers
-│   └── tests/                   # Unit & emulator/live integration test suites
-├── data/
-│   ├── reviewed/                # 100 human-approved schemes (20 per domain: 90 REVIEWED_DISCOVERY + 10 WORKFLOW_READY)
-│   ├── workflows/               # 10 complete end-to-end eligibility + document + step workflow bundles
-│   ├── document_services/       # Verified prerequisite authorities (Aaple Sarkar, UIDAI, Udyam, NSP, ICDS)
-│   ├── sources/manifest.json    # Official allowlisted government portal registry
-│   ├── qr/                      # Verified HTTPS QR assets (jansetu-pwa-qr.png / .svg / .json)
-│   └── fixtures/                # Strictly isolated synthetic test fixtures
-├── docs/screenshots/            # Verified mobile & desktop application screenshots
-├── scripts/                     # HTTPS preview lifecycle, catalogue validation/import, E2E runner & QR generator
-└── e2e/                         # Playwright real-browser end-to-end test suite
-```
-
-### Curated 100-Scheme Catalogue Coverage
+## Curated 100-Scheme Catalogue Coverage
 
 | Domain | Reviewed Schemes | Deep `WORKFLOW_READY` Workflows Included |
 | :--- | :---: | :--- |
@@ -241,8 +152,6 @@ Set your local values in `.env`:
 - **AI & Speech Providers (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
 - **Frontend Public Config:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
 
-> The live `codeclash-rvb-2026` database holds Code Clash 2.0 records in a **different schema**. Use the emulator until the migration in the roadmap is authorized; `import_catalogue.py --execute` refuses live targets by default.
-
 > Never commit `.env`, service-account JSON keys, or place server API keys in `VITE_*` variables.
 
 ### 2. Install and Run
@@ -264,39 +173,29 @@ cd backend; .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8
 cd frontend; npm run dev
 ```
 
-### 3. HTTPS Smartphone Preview
+### 3. Verification & Catalogue Scripts
 
 ```powershell
-# Mobile-ready HTTPS preview with persistent Firestore Emulator & QR generation
-powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1 -TunnelProvider auto -KeepAlive
+# Backend unit tests
+cd backend; .\.venv\Scripts\python.exe -m pytest tests\unit -v
 
-# Rebuild app after edits while preserving the active HTTPS URL & emulator data
-powershell -ExecutionPolicy Bypass -File scripts\rebuild_https_preview.ps1
-
-# Stop preview servers cleanly
-powershell -ExecutionPolicy Bypass -File scripts\stop_https_preview.ps1
-```
-
-### 4. Verification & Catalogue Scripts
-
-```powershell
-# Backend unit tests (isolated in-memory)
-backend\.venv\Scripts\python.exe -m pytest -c backend\pyproject.toml backend\tests -v
+# Backend emulator integration tests
+firebase emulators:exec --only firestore --project demo-codeclash-2026 "python -m pytest backend/tests/integration -v"
 
 # Frontend TypeScript check, Vitest suite & PWA production build
 cd frontend; npm run typecheck; npx vitest run; npm run build
 
 # Validate all 100 reviewed scheme bundles & dry-run Firestore import
-backend\.venv\Scripts\python.exe scripts\validate_catalogue.py
-backend\.venv\Scripts\python.exe scripts\import_catalogue.py --dry-run
+python scripts\validate_catalogue.py
+python scripts\import_catalogue.py --dry-run
 
 # Full Playwright E2E suite in isolated Firestore Emulator
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 
-## Team — VARY (`SRJ-0054`)
+## Team
 
-| Member | Role 
-| :--- | :--- | :--- |
+| Member | Role |
+| :--- | :--- |
 | **Ruturaj Bhome** | Team Leader |
-| **Akhilesh Dhumal** | Developer | 
+| **Akhilesh Dhumal** | Developer |

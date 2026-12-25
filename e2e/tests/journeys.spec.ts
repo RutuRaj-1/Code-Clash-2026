@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("JANSETU AI End-to-End Journeys (All 8 Screens + Live FastAPI + Firestore Emulator)", () => {
+test.describe("JANSETU End-to-End Journeys (All 8 Screens + Live FastAPI + Firestore Emulator)", () => {
   test("Journey 1: Senior Citizen Pension with Marathi start, missing income resolution, submission confirmation & session resume", async ({
     page,
   }) => {

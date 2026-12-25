@@ -1,4 +1,4 @@
-"""Canonical enumerations and shared domain constants for JANSETU AI."""
+"""Canonical enumerations and shared domain constants for JANSETU."""
 
 from typing import Literal
 

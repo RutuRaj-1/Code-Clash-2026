@@ -10,7 +10,7 @@ import { SESSION_STORAGE_KEY } from "../src/state/SessionContext";
 
 const MOCK_HEALTH = {
   status: "ok",
-  service: "JANSETU AI",
+  service: "JANSETU",
   version: "0.1.0",
   environment: "test",
   default_locale: "mr-IN",

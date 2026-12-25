@@ -36,8 +36,8 @@ export default defineConfig({
       includeAssets: [],
       manifest: {
         id: "/",
-        name: "JANSETU AI — From Voice to Entitlements",
-        short_name: "JANSETU AI",
+        name: "JANSETU — From Voice to Entitlements",
+        short_name: "JANSETU",
         description:
           "Multilingual voice-first assistant for Indian government welfare, education, energy, finance and women empowerment schemes.",
         start_url: "/",

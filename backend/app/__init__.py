@@ -1,1 +1,1 @@
-"""JANSETU AI backend package."""
+"""JANSETU backend package."""

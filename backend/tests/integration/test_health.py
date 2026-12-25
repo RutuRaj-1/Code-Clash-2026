@@ -36,7 +36,7 @@ def test_health_endpoint_returns_ok_and_no_secrets() -> None:
 
     body = response.json()
     assert body["status"] == "ok"
-    assert body["service"] == "JANSETU AI"
+    assert body["service"] == "JANSETU"
     assert body["default_locale"] == "mr-IN"
     assert body["supported_locales"] == [
         "mr-IN",

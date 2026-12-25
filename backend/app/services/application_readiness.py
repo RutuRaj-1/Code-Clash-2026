@@ -44,7 +44,7 @@ from app.services.eligibility import EligibilityEvaluationService
 from app.services.planner import ApplicationPlannerService, PlanRevisionConflictError
 
 _READINESS_DISCLAIMER = (
-    "JANSETU AI provides pre-submission readiness verification only. It never automatically submits "
+    "JANSETU provides pre-submission readiness verification only. It never automatically submits "
     "applications, collects bank PINs/OTPs, guarantees government sanction, or fabricates tracking updates."
 )
 _FOLLOWUP_DISCLAIMER = (
@@ -691,7 +691,7 @@ class ApplicationReadinessService:
         """Persist citizen-reported submission confirmation & status event atomically."""
         if not explicit_confirmation:
             raise ValueError(
-                "explicit_confirmation=true is required; JANSETU AI never marks applications submitted automatically."
+                "explicit_confirmation=true is required; JANSETU never marks applications submitted automatically."
             )
 
         active_locale: SupportedLocale = locale or session_doc.locale
@@ -876,7 +876,7 @@ class ApplicationReadinessService:
             {
                 "mr-IN": "संबंधित अधिकृत पोर्टलवर नियमितपणे 'Application Status' तपासा; JANSETU सरकारी स्थितीची पडताळणी स्वतः करत नाही.",
                 "hi-IN": "आधिकारिक पोर्टल पर नियमित 'Application Status' जांचें; JANSETU स्वयं सरकारी स्थिति सत्यापित नहीं करता।",
-                "en-IN": "Check official portal status periodically; JANSETU AI never fabricates live government tracking updates.",
+                "en-IN": "Check official portal status periodically; JANSETU never fabricates live government tracking updates.",
                 "bn-IN": "সংশ্লিষ্ট সরকারি পোর্টালে নিয়মিত আবেদনের অবস্থা দেখুন; JANSETU নিজে সরকারি অবস্থা যাচাই করে না।",
                 "te-IN": "అధికారిక పోర్టల్‌లో ఎప్పటికప్పుడు స్థితిని తనిఖీ చేయండి; JANSETU ప్రభుత్వ స్థితిని స్వయంగా ధృవీకరించదు.",
                 "ta-IN": "அதிகாரப்பூர்வ இணையதளத்தில் விண்ணப்ப நிலையைச் சரிபார்க்கவும்; JANSETU அரசு நிலையைத் தானாகச் சரிபார்க்காது.",

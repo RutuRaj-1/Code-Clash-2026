@@ -9,7 +9,7 @@ import { SESSION_STORAGE_KEY } from "../src/state/SessionContext";
 
 const MOCK_HEALTH = {
   status: "ok",
-  service: "JANSETU AI",
+  service: "JANSETU",
   version: "0.1.0",
   environment: "test",
   default_locale: "mr-IN",
@@ -35,7 +35,7 @@ function makeJsonResponse(payload: unknown, status = 200): Response {
   });
 }
 
-describe("JANSETU AI Unified Voice-First App Shell", () => {
+describe("JANSETU Unified Voice-First App Shell", () => {
   let container: HTMLDivElement;
   let root: Root;
 

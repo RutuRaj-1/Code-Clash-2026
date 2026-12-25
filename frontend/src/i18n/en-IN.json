@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "JANSETU AI",
+    "name": "JANSETU",
     "tagline": "From Voice to Entitlements",
     "subtitle": "Source-Grounded Citizen Welfare & Entitlement Workflow Copilot",
     "scaffoldTitle": "Citizen Journey Foundation Ready",
@@ -80,7 +80,7 @@
         "code": "01",
         "nav": "Need Identification",
         "title": "Stage 1 — Understand Your Need",
-        "description": "Describe your situation in text or voice so JANSETU AI can identify relevant official programmes without guessing personal facts."
+        "description": "Describe your situation in text or voice so JANSETU can identify relevant official programmes without guessing personal facts."
       },
       "eligibility": {
         "code": "02",
@@ -130,7 +130,7 @@
     "preferencesHeading": "Voice & Privacy Preferences",
     "voiceToggleLabel": "Enable spoken audio guidance & voice responses",
     "voiceToggleHint": "Reads questions and scheme summaries aloud in your chosen language.",
-    "consentLabel": "I understand JANSETU AI provides informational guidance only and never collects banking PINs, passwords, or OTPs.",
+    "consentLabel": "I understand JANSETU provides informational guidance only and never collects banking PINs, passwords, or OTPs.",
     "consentRequiredError": "Please confirm the informational & privacy notice before continuing.",
     "startButton": "Continue",
     "updateContinueButton": "Save & Continue",
@@ -142,7 +142,7 @@
     "clearConfirmHint": "Clears your current browser session on the server and resets local preferences."
   },
   "languageModal": {
-    "badge": "Welcome to JANSETU AI",
+    "badge": "Welcome to JANSETU",
     "chooseHeading": "Choose your language",
     "subtitle": "Select a language to continue. You can change this anytime without losing your progress.",
     "pauseRotation": "Pause rotation",
@@ -294,7 +294,7 @@
   },
   "footer": {
     "disclaimerTitle": "Informational civic guidance only",
-    "disclaimerBody": "JANSETU AI is an informational eligibility & application preparation copilot. It is not an official government portal, never guarantees approval, and never collects bank PINs or OTPs.",
+    "disclaimerBody": "JANSETU is an informational eligibility & application preparation copilot. It is not an official government portal, never guarantees approval, and never collects bank PINs or OTPs.",
     "architectureTag": "Soft Civic Minimalism · Firestore Session Scoping"
   },
   "speech": {
@@ -742,7 +742,7 @@
     "requiredDocsHeading": "Required Documents for This Stage",
     "completionCriteriaLabel": "Confirm Done When",
     "officialPortalBtn": "Open Official Portal in New Tab ↗",
-    "portalReturnNote": "Opens the official government portal in a new tab. Your JANSETU AI session and progress remain saved when you return.",
+    "portalReturnNote": "Opens the official government portal in a new tab. Your JANSETU session and progress remain saved when you return.",
     "startTaskBtn": "Start Task",
     "confirmCompleteBtn": "Confirm Task Complete",
     "reopenTaskBtn": "Reset to Pending",
@@ -795,7 +795,7 @@
     "pendingLabel": "Pending / Blocked",
     "submissionPanelTitle": "Verified Official Submission Handoff & Confirmation",
     "openOfficialPortal": "Submit on Official Portal in New Tab ↗",
-    "confirmCheckboxLabel": "I confirm I personally submitted the application on the verified official portal or authorized desk (JANSETU AI never auto-submits).",
+    "confirmCheckboxLabel": "I confirm I personally submitted the application on the verified official portal or authorized desk (JANSETU never auto-submits).",
     "refInputLabel": "Application / Acknowledgement Reference (Optional — Automatically Masked)",
     "refInputPlaceholder": "e.g., MH2026123456 (Never enter Aadhaar, bank PINs, or OTPs)",
     "recordSubmissionBtn": "Confirm Citizen Submission & View Timeline →",
@@ -841,8 +841,8 @@
   "unifiedHome": {
     "heroTitle": "Voice-First Government Scheme Assistant",
     "heroSubtitle": "Speak or type your need in any of 7 languages. Discover reviewed schemes, check eligibility, and follow clear official portal steps.",
-    "aboutHeading": "About JANSETU AI",
-    "aboutBody": "JANSETU AI guides Indian citizens from an everyday need to verified official scheme portals using source-grounded AI, deterministic eligibility rules, and clear step-by-step document planning—without guessing facts or claiming approval.",
+    "aboutHeading": "About JANSETU",
+    "aboutBody": "JANSETU guides Indian citizens from an everyday need to verified official scheme portals using source-grounded AI, deterministic eligibility rules, and clear step-by-step document planning—without guessing facts or claiming approval.",
     "processHeading": "7-Step Citizen Guidance Process",
     "processSubheading": "Progress smoothly from describing your need to portal submission and self-reported follow-up.",
     "voiceHeading": "Voice Accessibility in 7 Languages",
@@ -854,18 +854,18 @@
     "offlineBannerTitle": "You are currently offline",
     "offlineBannerBody": "Your active session ID and confirmed facts stay saved safely. Voice AI, scheme discovery, and Firestore sync will resume once internet returns.",
     "retryConnection": "Retry Connection",
-    "updateAvailableTitle": "A newer version of JANSETU AI is ready",
+    "updateAvailableTitle": "A newer version of JANSETU is ready",
     "updateAvailableBody": "Updating refreshes static interface assets while keeping your active guest session and progress intact.",
     "updateNowBtn": "Update App Safely",
     "dismissUpdateBtn": "Later",
-    "installSectionTitle": "Install JANSETU AI on Your Smartphone",
-    "installSectionSubtitle": "Add JANSETU AI to your home screen for fast app-style launch, full-screen voice assistance, and static interface caching.",
+    "installSectionTitle": "Install JANSETU on Your Smartphone",
+    "installSectionSubtitle": "Add JANSETU to your home screen for fast app-style launch, full-screen voice assistance, and static interface caching.",
     "installButton": "Install App",
     "installedBadge": "Installed App Mode",
     "androidTitle": "Android (Chrome / Edge)",
-    "androidSteps": "1. Open JANSETU AI in Chrome or Microsoft Edge over HTTPS.\n2. Tap the 'Install App' button above, or open Browser Menu (⋮) → 'Install app' / 'Add to Home screen'.\n3. Confirm installation and launch JANSETU AI from your home screen.",
+    "androidSteps": "1. Open JANSETU in Chrome or Microsoft Edge over HTTPS.\n2. Tap the 'Install App' button above, or open Browser Menu (⋮) → 'Install app' / 'Add to Home screen'.\n3. Confirm installation and launch JANSETU from your home screen.",
     "iosTitle": "iPhone / iPad (Safari)",
-    "iosSteps": "1. Open JANSETU AI directly in Apple Safari over HTTPS.\n2. Tap the Share button (□↑) at the bottom/top toolbar.\n3. Scroll and tap 'Add to Home Screen', then tap 'Add'.",
+    "iosSteps": "1. Open JANSETU directly in Apple Safari over HTTPS.\n2. Tap the Share button (□↑) at the bottom/top toolbar.\n3. Scroll and tap 'Add to Home Screen', then tap 'Add'.",
     "qrTitle": "Smartphone QR Access",
     "qrSubtitle": "Scan with your phone camera to open the verified HTTPS app.",
     "qrHttpsRequired": "QR installation code activates automatically once the app is served from a verified HTTPS deployment URL (VITE_PUBLIC_APP_URL or live HTTPS origin).",
@@ -874,7 +874,7 @@
   "civicUi": {
     "navMenuTitle": "Menu & Progress",
     "menuShort": "Menu",
-    "howItWorksTitle": "How JANSETU AI Works",
+    "howItWorksTitle": "How JANSETU Works",
     "howItWorksShort": "How it works",
     "savedProgressTitle": "Saved Progress",
     "savedProgressNone": "No saved progress yet. Accept the privacy notice below and send your first question.",

@@ -1,4 +1,4 @@
-"""Cross-service unit & endpoint tests covering all seven supported JANSETU AI locales."""
+"""Cross-service unit & endpoint tests covering all seven supported JANSETU locales."""
 
 from copy import deepcopy
 from datetime import datetime, timezone

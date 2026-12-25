@@ -16,7 +16,7 @@ import { parseVoiceTranscriptForQuestion } from "../src/utils/voiceAnswerParser"
 
 const MOCK_HEALTH = {
   status: "ok",
-  service: "JANSETU AI",
+  service: "JANSETU",
   version: "0.1.0",
   environment: "test",
   default_locale: "mr-IN",

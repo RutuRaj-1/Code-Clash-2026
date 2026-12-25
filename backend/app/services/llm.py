@@ -364,7 +364,7 @@ def _sanitize_raw_llm_output(
 
 def _build_system_prompt() -> str:
     return (
-        "You extract structured citizen welfare intent from Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati text for JANSETU AI. "
+        "You extract structured citizen welfare intent from Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati text for JANSETU. "
         "Return ONLY valid JSON with keys: primary_domain (one of social_welfare, energy_ev, finance_banking, "
         "education, women_empowerment, or null), candidate_domains (array), assistance_required (short snake_case label), "
         "beneficiary_type (individual, household, student, senior_citizen, woman, farmer, business, or null), "

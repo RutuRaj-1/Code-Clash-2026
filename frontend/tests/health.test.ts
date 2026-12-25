@@ -9,7 +9,7 @@ describe("fetchHealth", () => {
   it("parses valid /api/v1/health response", async () => {
     const mockPayload = {
       status: "ok" as const,
-      service: "JANSETU AI",
+      service: "JANSETU",
       version: "0.1.0",
       environment: "development",
       default_locale: "mr-IN",

@@ -75,7 +75,7 @@ def test_live_sarvam_tts_and_stt_across_all_seven_locales() -> None:
     prompts = {
         "mr-IN": "नमस्कार, जनसेतू एआय मध्ये आपले स्वागत आहे.",
         "hi-IN": "नमस्ते, जनसेतु एआई में आपका स्वागत है।",
-        "en-IN": "Welcome to JANSETU AI.",
+        "en-IN": "Welcome to JANSETU.",
         "bn-IN": "নমস্কার, জনসেতু এআই-তে আপনাকে স্বাগতম।",
         "te-IN": "నమస్కారం, జనసేతు ఏఐకి స్వాగతం.",
         "ta-IN": "வணக்கம், ஜனசேது ஏஐக்கு வரவேற்கிறோம்.",
