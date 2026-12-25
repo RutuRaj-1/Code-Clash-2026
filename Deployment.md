@@ -1,4 +1,4 @@
-# JANSETU AI — Deployment Guide & Vercel Feasibility Analysis
+# JANSETU — Production Deployment Guide (`codeclash-rvb-2026`)
 
 > **Status (25 December 2026): not deployed.**
 >
@@ -13,7 +13,7 @@
 
 ---
 
-## 1. Can JANSETU AI Be Easily Deployed on Vercel?
+## 1. Can JANSETU Be Easily Deployed on Vercel?
 
 ### Short Verdict: **Yes — with a Split Architecture (10–15 minutes, zero code changes)**
 
@@ -94,7 +94,7 @@ gcloud run deploy jansetu-api `
    - Keep **Root Directory** as `.` (repository root) so Vercel automatically reads [vercel.json](vercel.json).
 2. **Add Frontend Environment Variables** in Vercel Project Settings → Environment Variables (**Production**):
    - `VITE_API_BASE_URL` = `https://<your-backend-domain>` (from Step 2, e.g. `https://jansetu-api-xxxx-el.a.run.app`, no trailing slash)
-   - `VITE_PUBLIC_APP_URL` = `https://<your-vercel-domain>` (e.g. `https://jansetu-ai.vercel.app`)
+   - `VITE_PUBLIC_APP_URL` = `https://<your-vercel-domain>` (e.g. `https://jansetu.vercel.app`)
    - `VITE_DEFAULT_LOCALE` = `mr-IN`
    > **Security Rule:** Never put `SARVAM_API_KEY`, `GEMINI_API_KEY`, or Firebase Admin private keys in Vercel frontend environment variables.
 3. **Deploy:**
@@ -103,9 +103,9 @@ gcloud run deploy jansetu-api `
      npx vercel --prod
      ```
 4. **Update Backend CORS Allowlist:**
-   - Once Vercel assigns your exact production URL (and any custom domain), ensure `FRONTEND_ORIGINS` on your backend matches it exactly (e.g. `https://jansetu-ai.vercel.app`), then verify in browser DevTools that preflight `OPTIONS` requests succeed with `200`.
+   - Once Vercel assigns your exact production URL (and any custom domain), ensure `FRONTEND_ORIGINS` on your backend matches it exactly (e.g. `https://jansetu.vercel.app`), then verify in browser DevTools that preflight `OPTIONS` requests succeed with `200`.
 
-*(Optional Same-Origin `/api` Proxy on Vercel:)* If you prefer `/api/*` requests to stay same-origin on `https://jansetu-ai.vercel.app`, add a rewrite rule **above** the SPA fallback in `vercel.json`:
+*(Optional Same-Origin `/api` Proxy on Vercel:)* If you prefer `/api/*` requests to stay same-origin on `https://jansetu.vercel.app`, add a rewrite rule **above** the SPA fallback in `vercel.json`:
 ```json
 { "source": "/api/:path*", "destination": "https://<your-backend-domain>/api/:path*" }
 ```
@@ -137,7 +137,7 @@ If you ever consider running FastAPI inside Vercel Python Serverless Functions (
 
 1. **Bundle Size (`250 MB` Unzipped Limit):** `firebase-admin>=6.6.0` pulls `google-cloud-firestore`, `google-api-core`, and `grpcio`, which are heavy for AWS Lambda/Vercel Python layers.
 2. **Timeout Budget (`10s` Hobby / `60s` Pro):** Combined `STT -> LLM -> Firestore retrieval -> TTS` turns can exceed `10s` on cold starts or slower mobile uploads.
-3. **Payload Limit (`4.5 MB`):** Vercel Serverless rejects request bodies `> 4.5 MB`, which sits below JANSETU AI's `MAX_DOCUMENT_UPLOAD_BYTES=5242880` (`5 MB`) default.
-4. **Stateless Rate Limiter:** JANSETU AI's in-memory rate limiter resets across ephemeral Lambda containers, whereas a container host (Cloud Run min-instances / Render / Railway) preserves consistent per-instance rate-limit windows.
+3. **Payload Limit (`4.5 MB`):** Vercel Serverless rejects request bodies `> 4.5 MB`, which sits below JANSETU's `MAX_DOCUMENT_UPLOAD_BYTES=5242880` (`5 MB`) default.
+4. **Stateless Rate Limiter:** JANSETU's in-memory rate limiter resets across ephemeral Lambda containers, whereas a container host (Cloud Run min-instances / Render / Railway) preserves consistent per-instance rate-limit windows.
 
 **Conclusion:** Deploying the **Frontend PWA on Vercel** (with [vercel.json](vercel.json) already ready) and the **FastAPI Backend on Cloud Run / Render** (with [backend/Dockerfile](backend/Dockerfile) already ready) is the fastest, cleanest, and most reliable path to production.
