@@ -1,143 +1,91 @@
-# JANSETU — Production Deployment Guide (`codeclash-rvb-2026`)
+# JANSETU — End-to-End Vercel & Firebase Deployment Guide
 
-> **Status (25 December 2026): not deployed.**
->
-> **Do not connect this backend to the default database in `codeclash-rvb-2026` yet.** It holds Code Clash 2.0 records. None of the 350 old scheme records passes this application's validation, and 13 collection names are used by both versions, so running against it could fail or mix records. First choose one of these:
->
-> 1. Use a separate Firebase project for this application, then import the 100 schemes. This needs no code changes and leaves existing records alone.
-> 2. Export the existing records, then convert or clear them, with explicit authorization.
->
-> `scripts/import_catalogue.py --execute` refuses live targets unless `ALLOW_LIVE_CATALOGUE_IMPORT=1` is set. The commands below name `codeclash-rvb-2026`; change the project ID if you choose option 1.
->
-> The Code Clash 2.0 `render.yaml` was removed because it pointed at that live database. On Render, create a Docker service from `backend/Dockerfile` with the repository root as its context.
+> **Before pointing production at `codeclash-rvb-2026`:** Verify whether `codeclash-rvb-2026` already holds prior records in an incompatible schema. Either use a fresh Firebase project (recommended) or export/clear prior records with explicit authorization before importing the `100` reviewed schemes.
 
 ---
 
-## 1. Can JANSETU Be Easily Deployed on Vercel?
+## 1. End-to-End Architecture on Vercel (Single-Project Deployment)
 
-### Short Verdict: **Yes — with a Split Architecture (10–15 minutes, zero code changes)**
+JANSETU is pre-configured to deploy **both the React PWA frontend and the FastAPI backend** in a single Vercel project using same-origin `/api/*` routing:
 
-| Deployment Option | Ease | Verdict | Why |
-| :--- | :---: | :--- | :--- |
-| **Option A (Recommended): Vercel (Frontend PWA) + Cloud Run / Render / Railway (FastAPI Container) + Cloud Firestore** | **Easy once the database is chosen** | **Production-Recommended** | `vercel.json` and `backend/Dockerfile` are already configured and tested. Keeps Vite PWA edge caching & security headers on Vercel while giving FastAPI + `firebase-admin` + Sarvam/Gemini long timeouts, warm gRPC Firestore connections, and full `5 MB` upload support. |
-| **Option B: All-on-Vercel (Frontend + Python Serverless Function)** | Moderate (Needs Adapter) | **Not Recommended for Prod** | Requires adding an `api/index.py` adapter, writing service-account JSON to `/tmp` on cold start, keeping Python dependencies (`firebase-admin` + `grpcio`) under Vercel's `250 MB` unzipped bundle limit, staying within `4.5 MB` request body limits (vs `5 MB` `MAX_DOCUMENT_UPLOAD_BYTES`), and risking `10s` Hobby serverless timeouts during Sarvam STT/TTS or Gemini inference. |
-
----
-
-## 2. Codebase Readiness Audit
-
-All core deployment artifacts are already present in the repository:
-
-1. **Vercel Frontend Config ([vercel.json](vercel.json)):**
-   - `framework`: `"vite"`
-   - `buildCommand`: `"cd frontend && npm ci && npm run build"`
-   - `outputDirectory`: `"frontend/dist"`
-   - SPA fallback rewrite (`/(.*) -> /index.html`)
-   - Security & PWA headers: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()`, `no-cache, no-store, must-revalidate` on `/sw.js`, `/registerSW.js`, and `/index.html`, and 1-year `immutable` caching on `/assets/*`.
-2. **Backend Container ([backend/Dockerfile](backend/Dockerfile)):**
-   - Non-root `python:3.12-slim` image (`appuser`), installs `backend/requirements.txt`, copies `backend/app`, `data/`, and `scripts/`, exposes port `8000` with `uvicorn --proxy-headers`, and includes a built-in `/api/v1/health` `HEALTHCHECK`.
-3. **Production Environment Templates:**
-   - Frontend public vars: [frontend/.env.production.example](frontend/.env.production.example) (`VITE_API_BASE_URL`, `VITE_PUBLIC_APP_URL`, `VITE_DEFAULT_LOCALE`)
-   - Backend server secrets: [.env.production.example](.env.production.example) (`APP_ENV=production`, `DEMO_MODE=false`, strict `https://` `FRONTEND_ORIGINS`, `FIREBASE_PROJECT_ID`, `SARVAM_API_KEY`, `GEMINI_API_KEY`)
-4. **Database Rules & Indexes ([firebase.json](firebase.json), [firestore.rules](firestore.rules), [firestore.indexes.json](firestore.indexes.json)):**
-   - Deny-by-default client access (`allow read, write: if false;`) and `15` compound indexes.
+- **Frontend PWA:** Built from `frontend/` (`npm ci && npm run build` → `frontend/dist`) with security headers, Workbox offline shell caching, and `no-cache` headers on `/sw.js`, `/registerSW.js`, and `/index.html`.
+- **FastAPI Serverless Backend ([api/index.py](api/index.py)):** Exposes `backend/app/main.py` at `/api/*` via [vercel.json](vercel.json) and root [requirements.txt](requirements.txt). Because frontend and backend share the exact same `https://<your-project>.vercel.app` origin, **no cross-origin CORS configuration is required**.
+- **Cloud Firestore:** Accessed server-side only through `firebase-admin` using `FIREBASE_SERVICE_ACCOUNT_JSON` (inline JSON secret env var — no mounted file needed on Vercel).
 
 ---
 
-## 3. Recommended Deployment Guide (Vercel Frontend + Container Backend)
+## 2. Step-by-Step End-to-End Vercel Deployment
 
-### Step 1 — Deploy Firestore Rules & Indexes (`codeclash-rvb-2026`)
+### Step 1 — Deploy Firestore Rules & Indexes
 
-Ensure Cloud Firestore rules and compound indexes are active before pointing production traffic to `codeclash-rvb-2026`:
+Deploy deny-by-default rules ([firestore.rules](firestore.rules)) and `15` compound indexes ([firestore.indexes.json](firestore.indexes.json)) to your target Firebase project (e.g., `codeclash-rvb-2026` or a clean Firebase project):
 
 ```powershell
 firebase login --reauth
-firebase deploy --only firestore:rules,firestore:indexes --project codeclash-rvb-2026
+firebase deploy --only firestore:rules,firestore:indexes --project <your-firebase-project-id>
 ```
 
-> **Note on Firestore Quota:** Firebase's free Spark tier enforces `50,000` document reads/day. For multi-user public demos or pilot launches, upgrade `codeclash-rvb-2026` to the **Blaze** plan with billing alerts configured.
+### Step 2 — Import the 100 Reviewed Schemes into Cloud Firestore
 
----
-
-### Step 2 — Deploy the FastAPI Backend Container (`backend/Dockerfile`)
-
-Deploy `backend/Dockerfile` to **Google Cloud Run** (recommended so Cloud Run attaches **Application Default Credentials (ADC)** without needing a static JSON key file) or **Render / Railway**:
-
-#### Example: Google Cloud Run
+From your local terminal (with `GOOGLE_APPLICATION_CREDENTIALS` pointing to your target project's service-account JSON and `FIRESTORE_EMULATOR_HOST` unset):
 
 ```powershell
-# Build & push container from repository root
-gcloud builds submit --tag gcr.io/codeclash-rvb-2026/jansetu-api -f backend/Dockerfile .
-
-# Deploy (allow unauthenticated HTTPS traffic; FastAPI enforces guest Bearer tokens internally)
-gcloud run deploy jansetu-api `
-  --image gcr.io/codeclash-rvb-2026/jansetu-api `
-  --platform managed `
-  --region asia-south1 `
-  --allow-unauthenticated `
-  --port 8000 `
-  --timeout 120 `
-  --set-env-vars "APP_ENV=production,DEMO_MODE=false,DEFAULT_LOCALE=mr-IN,VOICE_ENABLED=true,OCR_ENABLED=false,FIREBASE_PROJECT_ID=codeclash-rvb-2026,LLM_PROVIDER=sarvam,FRONTEND_ORIGINS=https://your-app.vercel.app" `
-  --set-secrets "SARVAM_API_KEY=SARVAM_API_KEY:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest"
+$env:FIREBASE_PROJECT_ID = "<your-firebase-project-id>"
+$env:GOOGLE_APPLICATION_CREDENTIALS = "<path-to-service-account.json>"
+$env:ALLOW_LIVE_CATALOGUE_IMPORT = "1"
+python scripts/import_catalogue.py --execute --stats
 ```
 
-> **Important:**
-> - Never set `FIRESTORE_EMULATOR_HOST` in production.
-> - When `APP_ENV=production`, `Settings` enforces HTTPS-only `FRONTEND_ORIGINS` (no `*` wildcard) and disables `/docs` Swagger UI automatically.
-> - If deploying on **Render** or **Railway** instead of Cloud Run, mount your Firebase service-account JSON as a secret file (e.g. `/etc/secrets/firebase-adminsdk.json`) and set `GOOGLE_APPLICATION_CREDENTIALS=/etc/secrets/firebase-adminsdk.json`.
+### Step 3 — Import Project on Vercel & Configure Environment Variables
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `RutuRaj-1/Code-Clash-2026` (`main` branch).
+2. Keep **Root Directory** as `.` (repository root) so Vercel automatically reads [vercel.json](vercel.json), [api/index.py](api/index.py), and [requirements.txt](requirements.txt).
+3. Add these **Environment Variables** in Vercel Project Settings (**Production**):
+
+| Variable | Value | Visibility |
+| :--- | :--- | :--- |
+| `APP_ENV` | `production` | Server-only |
+| `DEMO_MODE` | `false` | Server-only |
+| `DEFAULT_LOCALE` | `mr-IN` | Server-only |
+| `VOICE_ENABLED` | `true` | Server-only |
+| `OCR_ENABLED` | `false` | Server-only |
+| `FIREBASE_PROJECT_ID` | `<your-firebase-project-id>` | Server-only |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Full single-line contents of your Firebase Admin service-account JSON | **Secret (Server-only)** |
+| `FRONTEND_ORIGINS` | `https://<your-project>.vercel.app` | Server-only |
+| `LLM_PROVIDER` | `sarvam` | Server-only |
+| `SARVAM_API_KEY` | Your Sarvam AI API key | **Secret (Server-only)** |
+| `SARVAM_STT_MODEL` | `saaras:v4` | Server-only |
+| `SARVAM_TTS_MODEL` | `bulbul:v4-flash` | Server-only |
+| `SARVAM_CHAT_MODEL` | `sarvam-105b` | Server-only |
+| `GEMINI_API_KEY` | Your Gemini API key (optional fallback) | **Secret (Server-only)** |
+| `GEMINI_CHAT_MODEL` | `gemini-3.5-flash-lite` | Server-only |
+| `VITE_API_BASE_URL` | *(leave empty for same-origin `/api/v1/*` on Vercel)* | Frontend public |
+| `VITE_PUBLIC_APP_URL` | `https://<your-project>.vercel.app` | Frontend public |
+| `VITE_DEFAULT_LOCALE` | `mr-IN` | Frontend public |
+
+> **Security Rule:** Never prefix `SARVAM_API_KEY`, `GEMINI_API_KEY`, or `FIREBASE_SERVICE_ACCOUNT_JSON` with `VITE_`. Never set `FIRESTORE_EMULATOR_HOST` in production.
+
+4. Click **Deploy** (or run `npx vercel --prod` from the repository root).
 
 ---
 
-### Step 3 — Deploy the Frontend PWA to Vercel
+## 3. Post-Deployment Verification
 
-1. **Import the GitHub repository** in the [Vercel Dashboard](https://vercel.com/new) (or install the Vercel CLI: `npm i -g vercel`).
-   - Keep **Root Directory** as `.` (repository root) so Vercel automatically reads [vercel.json](vercel.json).
-2. **Add Frontend Environment Variables** in Vercel Project Settings → Environment Variables (**Production**):
-   - `VITE_API_BASE_URL` = `https://<your-backend-domain>` (from Step 2, e.g. `https://jansetu-api-xxxx-el.a.run.app`, no trailing slash)
-   - `VITE_PUBLIC_APP_URL` = `https://<your-vercel-domain>` (e.g. `https://jansetu.vercel.app`)
-   - `VITE_DEFAULT_LOCALE` = `mr-IN`
-   > **Security Rule:** Never put `SARVAM_API_KEY`, `GEMINI_API_KEY`, or Firebase Admin private keys in Vercel frontend environment variables.
-3. **Deploy:**
-   - Push to `main` (auto-deploy) or run from the repo root:
-     ```powershell
-     npx vercel --prod
-     ```
-4. **Update Backend CORS Allowlist:**
-   - Once Vercel assigns your exact production URL (and any custom domain), ensure `FRONTEND_ORIGINS` on your backend matches it exactly (e.g. `https://jansetu.vercel.app`), then verify in browser DevTools that preflight `OPTIONS` requests succeed with `200`.
-
-*(Optional Same-Origin `/api` Proxy on Vercel:)* If you prefer `/api/*` requests to stay same-origin on `https://jansetu.vercel.app`, add a rewrite rule **above** the SPA fallback in `vercel.json`:
-```json
-{ "source": "/api/:path*", "destination": "https://<your-backend-domain>/api/:path*" }
-```
-and set `VITE_API_BASE_URL=` (empty string). Note that Vercel's proxy still enforces Vercel's `4.5 MB` payload ceiling and gateway timeout.
-
----
-
-### Step 4 — Post-Deployment Verification & QR Update
-
-1. **Health Probe:**
+1. **API & Firestore Health Probe:**
    ```powershell
-   Invoke-RestMethod "https://<your-backend-domain>/api/v1/health?probe=true"
+   Invoke-RestMethod "https://<your-project>.vercel.app/api/v1/health?probe=true"
    ```
-   Confirm `"status": "ok"`, `"firestore_connected": true`, `"firestore_auth_mode": "adc"` (or `"service_account"`), `"sarvam_configured": true`, and `"gemini_configured": true`.
-2. **PWA & Security Headers Check:**
-   - Visit `https://<your-vercel-domain>` in Chrome/Edge on Android and Safari on iOS.
-   - Verify `/sw.js` returns `Cache-Control: no-cache, no-store, must-revalidate`.
-   - Test microphone permission (`Dictate` / `Voice Talk`), session creation, `/eligibility`, and **Install App / Add to Home Screen**.
-3. **Regenerate Official QR Code:**
+   Confirm `"status": "ok"`, `"firestore_connected": true`, `"firestore_auth_mode": "service_account"`, and `"sarvam_configured": true`.
+2. **End-to-End Citizen Flow:**
+   - Open `https://<your-project>.vercel.app`, select **मराठी / हिन्दी / English**, accept consent, test **Dictate** / text discovery, complete `/eligibility`, open `/schemes`, `/documents`, `/apply`, `/review`, and `/follow-up`.
+3. **Generate Production PWA QR Code:**
    ```powershell
-   node scripts/generate_pwa_qr.mjs https://<your-vercel-domain>
+   node scripts/generate_pwa_qr.mjs https://<your-project>.vercel.app
    ```
 
 ---
 
-## 4. Why Not Pure Serverless Vercel for the Backend? (Technical Caveats)
+## 4. Vercel Platform Limits & Container Alternative
 
-If you ever consider running FastAPI inside Vercel Python Serverless Functions (`api/index.py`), keep these concrete codebase constraints in mind:
-
-1. **Bundle Size (`250 MB` Unzipped Limit):** `firebase-admin>=6.6.0` pulls `google-cloud-firestore`, `google-api-core`, and `grpcio`, which are heavy for AWS Lambda/Vercel Python layers.
-2. **Timeout Budget (`10s` Hobby / `60s` Pro):** Combined `STT -> LLM -> Firestore retrieval -> TTS` turns can exceed `10s` on cold starts or slower mobile uploads.
-3. **Payload Limit (`4.5 MB`):** Vercel Serverless rejects request bodies `> 4.5 MB`, which sits below JANSETU's `MAX_DOCUMENT_UPLOAD_BYTES=5242880` (`5 MB`) default.
-4. **Stateless Rate Limiter:** JANSETU's in-memory rate limiter resets across ephemeral Lambda containers, whereas a container host (Cloud Run min-instances / Render / Railway) preserves consistent per-instance rate-limit windows.
-
-**Conclusion:** Deploying the **Frontend PWA on Vercel** (with [vercel.json](vercel.json) already ready) and the **FastAPI Backend on Cloud Run / Render** (with [backend/Dockerfile](backend/Dockerfile) already ready) is the fastest, cleanest, and most reliable path to production.
+- **Payload & Timeout Limits on Vercel:** Vercel Serverless enforces a `4.5 MB` request body limit and `10s` (Hobby) / `60s` (Pro) execution timeout.
+- **Alternative Container Backend ([backend/Dockerfile](backend/Dockerfile)):** If you need `> 4.5 MB` uploads or long-running voice/LLM turns without Hobby timeouts, deploy [backend/Dockerfile](backend/Dockerfile) on **Google Cloud Run** or **Render**, set `VITE_API_BASE_URL=https://<your-backend-url>` on Vercel, and keep `FRONTEND_ORIGINS=https://<your-project>.vercel.app` on the backend.

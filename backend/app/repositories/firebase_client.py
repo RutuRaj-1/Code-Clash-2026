@@ -58,6 +58,38 @@ class FirestoreClientManager:
         """Return runtime settings bound to this manager."""
         return self._settings
 
+    def _validate_service_account_dict(self, raw: Any) -> str | None:
+        if not isinstance(raw, dict) or raw.get("type") != "service_account":
+            raise FirestoreUnavailableError(
+                "Configured Firebase credential must be a valid service account."
+            )
+        cred_project = raw.get("project_id")
+        if cred_project is not None:
+            if not isinstance(cred_project, str) or not cred_project.strip():
+                raise FirestoreUnavailableError(
+                    "Configured Firebase service-account credential lacks a valid project_id."
+                )
+            if (
+                self._settings.firebase_project_id
+                and cred_project.strip() != self._settings.firebase_project_id
+            ):
+                raise FirestoreUnavailableError(
+                    "Configured FIREBASE_PROJECT_ID does not match service-account project_id."
+                )
+            return cred_project.strip()
+        return None
+
+    def _validate_service_account_inline(self) -> tuple[dict[str, Any], str | None]:
+        """Parse and validate inline FIREBASE_SERVICE_ACCOUNT_JSON without touching disk."""
+        assert self._settings.firebase_service_account_json is not None
+        try:
+            raw = json.loads(self._settings.firebase_service_account_json.get_secret_value())
+        except Exception as exc:
+            raise FirestoreUnavailableError(
+                "Configured FIREBASE_SERVICE_ACCOUNT_JSON is invalid JSON."
+            ) from exc
+        return raw, self._validate_service_account_dict(raw)
+
     def _validate_service_account_file(self) -> tuple[Path, str | None]:
         """Validate existence, JSON structure, and project-ID consistency without leaking keys."""
         cred_path = self._settings.resolved_credentials_path
@@ -72,26 +104,7 @@ class FirestoreClientManager:
                 "Configured Firebase service-account credential is invalid."
             ) from exc
 
-        if not isinstance(raw, dict) or raw.get("type") != "service_account":
-            raise FirestoreUnavailableError(
-                "Configured Firebase credential must be a valid service account."
-            )
-
-        cred_project = raw.get("project_id")
-        if cred_project is not None:
-            if not isinstance(cred_project, str) or not cred_project.strip():
-                raise FirestoreUnavailableError(
-                    "Configured Firebase service-account credential lacks a valid project_id."
-                )
-            if (
-                self._settings.firebase_project_id
-                and cred_project.strip() != self._settings.firebase_project_id
-            ):
-                raise FirestoreUnavailableError(
-                    "Configured FIREBASE_PROJECT_ID does not match service-account project_id."
-                )
-            return cred_path, cred_project.strip()
-        return cred_path, None
+        return cred_path, self._validate_service_account_dict(raw)
 
     def _validate_local_config(self) -> bool:
         """Verify local non-network configuration prerequisites without leaking secrets."""
@@ -111,7 +124,13 @@ class FirestoreClientManager:
 
         if self._settings.firestore_auth_mode == "service_account":
             try:
-                self._validate_service_account_file()
+                if (
+                    self._settings.firebase_service_account_json
+                    and self._settings.firebase_service_account_json.get_secret_value().strip()
+                ):
+                    self._validate_service_account_inline()
+                else:
+                    self._validate_service_account_file()
             except FirestoreUnavailableError:
                 self._last_state = "unavailable"
                 return False
@@ -160,15 +179,29 @@ class FirestoreClientManager:
             cred: credentials.Base = _EmulatorCredential()
         elif auth_mode == "service_account":
             os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
-            cred_path, cred_project_id = self._validate_service_account_file()
-            if cred_project_id and "projectId" not in options:
-                options["projectId"] = cred_project_id
-            try:
-                cred = credentials.Certificate(str(cred_path))
-            except Exception as exc:
-                raise FirestoreUnavailableError(
-                    "Configured Firebase service-account credential is invalid."
-                ) from exc
+            if (
+                self._settings.firebase_service_account_json
+                and self._settings.firebase_service_account_json.get_secret_value().strip()
+            ):
+                cred_dict, cred_project_id = self._validate_service_account_inline()
+                if cred_project_id and "projectId" not in options:
+                    options["projectId"] = cred_project_id
+                try:
+                    cred = credentials.Certificate(cred_dict)
+                except Exception as exc:
+                    raise FirestoreUnavailableError(
+                        "Configured Firebase service-account JSON is invalid."
+                    ) from exc
+            else:
+                cred_path, cred_project_id = self._validate_service_account_file()
+                if cred_project_id and "projectId" not in options:
+                    options["projectId"] = cred_project_id
+                try:
+                    cred = credentials.Certificate(str(cred_path))
+                except Exception as exc:
+                    raise FirestoreUnavailableError(
+                        "Configured Firebase service-account credential is invalid."
+                    ) from exc
         else:
             os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
             try:

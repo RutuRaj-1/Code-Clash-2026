@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     # Firebase / Cloud Firestore (never expose credentials to clients)
     firebase_project_id: str | None = None
     google_application_credentials: str | None = None
+    firebase_service_account_json: SecretStr | None = None
     firestore_emulator_host: str | None = None
 
     @field_validator(
@@ -87,10 +88,15 @@ class Settings(BaseSettings):
 
     @property
     def firestore_configured(self) -> bool:
-        """Return whether Firebase project, credential file, or emulator configuration is present."""
+        """Return whether Firebase project, credential file/JSON, or emulator configuration is present."""
+        has_inline = bool(
+            self.firebase_service_account_json
+            and self.firebase_service_account_json.get_secret_value().strip()
+        )
         return bool(
             self.firebase_project_id
             or self.google_application_credentials
+            or has_inline
             or self.firestore_emulator_host
         )
 
@@ -110,7 +116,11 @@ class Settings(BaseSettings):
         """Return non-secret Firestore authentication mode."""
         if self.firestore_emulator_host:
             return "emulator"
-        if self.google_application_credentials:
+        has_inline = bool(
+            self.firebase_service_account_json
+            and self.firebase_service_account_json.get_secret_value().strip()
+        )
+        if self.google_application_credentials or has_inline:
             return "service_account"
         if self.firebase_project_id:
             return "adc"
