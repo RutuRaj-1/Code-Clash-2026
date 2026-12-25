@@ -25,12 +25,6 @@
   <img src="https://img.shields.io/badge/Architecture-Zero--Hallucination_Deterministic_Rules-0D6862?style=flat-square" alt="Deterministic Engine" />
 </p>
 
-[**Technical Architecture (`Project.md`)**](Project.md) · [**Design System (`Design.md`)**](Design.md) · [**Deployment Guide (`Deployment.md`)**](Deployment.md)
-
-</div>
-
----
-
 ## Overview
 
 **JANSETU** is a mobile-first, voice-first multilingual citizen copilot for Indian government schemes and prerequisite services. Citizens describe their need in **Marathi (`mr-IN`), Hindi (`hi-IN`), English (`en-IN`), Bengali (`bn-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), or Gujarati (`gu-IN`)** using speech or text, and JANSETU guides them from initial discovery through deterministic eligibility screening, document gap resolution, prerequisite service dependency ordering, official portal application steps, and post-submission follow-up.
@@ -240,4 +234,3 @@ python scripts\import_catalogue.py --dry-run
 # Full Playwright E2E suite in isolated Firestore Emulator (2 passed)
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
-
