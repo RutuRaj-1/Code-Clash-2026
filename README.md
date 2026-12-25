@@ -19,8 +19,8 @@
 
 <p>
   <img src="https://img.shields.io/badge/Languages-7_Indian_Locales-0D6862?style=flat-square" alt="7 Languages" />
-  <img src="https://img.shields.io/badge/Catalogue-100_Reviewed_Schemes-075A92?style=flat-square" alt="100 Schemes" />
-  <img src="https://img.shields.io/badge/Workflows-10_End--to--End_Bundles-1B365D?style=flat-square" alt="10 Workflows" />
+  <img src="https://img.shields.io/badge/Implemented-100_Schemes_%C2%B7_10_Workflows-075A92?style=flat-square" alt="100 Implemented Schemes" />
+  <img src="https://img.shields.io/badge/Target_Scale-350_Schemes_%C2%B7_100_Services-1B365D?style=flat-square" alt="350 Schemes 100 Services Target" />
   <img src="https://img.shields.io/badge/Architecture-Zero--Hallucination_Deterministic_Rules-0D6862?style=flat-square" alt="Deterministic Engine" />
 </p>
 
@@ -32,9 +32,21 @@
 
 ## Overview
 
-**JANSETU** is a mobile-first, voice-first multilingual citizen copilot for Indian government schemes and prerequisite services. A citizen describes their need in **Marathi, Hindi, English, Bengali, Telugu, Tamil, or Gujarati** using speech or text, and JANSETU guides them from initial need discovery through deterministic eligibility screening, document gap resolution, prerequisite service dependency ordering, official portal application steps, and post-submission follow-up.
+**JANSETU** is a mobile-first, voice-first multilingual citizen copilot for Indian government schemes and prerequisite services. Citizens describe their need in **Marathi (`mr-IN`), Hindi (`hi-IN`), English (`en-IN`), Bengali (`bn-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), or Gujarati (`gu-IN`)** using speech or text, and JANSETU guides them from initial discovery through deterministic eligibility screening, document gap resolution, prerequisite service dependency ordering, official portal application steps, and post-submission follow-up.
 
 > **Privacy-Safe PWA Caching:** Static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
+
+---
+
+## Implemented Baseline vs. 350-Scheme / 100-Service Target
+
+| Capability | Verified on `main` Today | Code Clash 2026 Expansion Target |
+| :--- | :--- | :--- |
+| **Government Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY`, `10` `WORKFLOW_READY`) | **350** reviewed schemes (`50` per sector × `7` sectors) |
+| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) | **7** (expanding above 5 + `agriculture_rural` & `healthcare_insurance`) |
+| **End-to-End Workflows** | **10** deep workflow bundles (`2` per domain) | **14+** deep workflow bundles (`2+` per sector) |
+| **Government Services** | **15** deduplicated `prerequisite_services` (`45` document types, `34` groups, `22` edges) | **100** distinct government services with independent discovery + prerequisites |
+| **Languages** | **7** Indian locales (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) | **7** Indian locales across all 350 schemes & 100 services |
 
 ---
 
@@ -66,7 +78,7 @@
 | :--- | :--- | :--- | :--- |
 | **Welcome** | Modal Overlay | `LanguageSelectionModal` | Rotating 7-language native-script selector (`English`, `हिन्दी`, `मराठी`, `বাংলা`, `తెలుగు`, `தமிழ்`, `ગુજરાતી`) with pause & reduced-motion support. |
 | **Stage 1** | `/` & `/need` | `NeedIntakePage` | Unified voice-first workspace: inline privacy consent, **Dictate** & **Voice Talk** modes, persisted chat history, and grounded `SchemeCard` retrieval. |
-| **Stage 2** | `/eligibility` | `EligibilityPage` | Guided profiling backed by a 47-key reusable question bank, selectable cards/dropdowns/numeric inputs, `Skip / I Don't Know`, answer editing, and live tri-state screening. |
+| **Stage 2** | `/eligibility` | `EligibilityPage` | Guided profiling backed by a `47`-key reusable question bank, selectable cards/dropdowns/numeric inputs, `Skip / I Don't Know`, answer editing, and live tri-state screening. |
 | **Stage 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`Preliminary Match`, `Needs More Info`, `Criteria Not Met`), up to 3-scheme side-by-side comparison, `SourceStatus`, `EvidenceLink`, and spoken summaries. |
 | **Stage 4** | `/apply` | `ApplicationGuidePage` | Ordered, version-locked `PlanDoc` / `PlanTaskDoc` checklist, prerequisite deep-links to `/documents`, and safe new-tab official portal handoffs (`noopener noreferrer`). |
 | **Stage 5** | `/documents` | `DocumentResolutionPage` | Conditional document group evaluation, optional in-memory local upload extraction confirmation, and recursive `DependencyResolutionView` shortest-path ordering. |
@@ -102,7 +114,7 @@
 ┌────────────────────────────────────────┐  ┌──────────────────────────────────┐
 │  FIREBASE CLOUD FIRESTORE (NoSQL)      │  │  AI & SPEECH PROVIDERS           │
 │  · 22 collections · 15 compound indexes│  │  · Sarvam AI (Primary STT/TTS/LLM│
-│  · Deny-by-default client rules        │  │  · Google Gemini 3.5 Flash-Lite (Fallb│
+│  · Deny-by-default client rules        │  │  · Google Gemini 3.5 Flash-Lite  │
 │  · Immutable reviewed scheme versions  │  │  · Never exposed to browser client │
 └────────────────────────────────────────┘  └──────────────────────────────────┘
 ```
@@ -116,16 +128,54 @@
 
 ---
 
-## Curated 100-Scheme Catalogue Coverage
+## Complete Codebase Summary
 
-| Domain | Reviewed Schemes | Deep `WORKFLOW_READY` Workflows Included |
-| :--- | :---: | :--- |
-| **Social Welfare (`social_welfare`)** | 20 | Shravan Bal Seva Rajya Nivruttivetan Yojana, Sanjay Gandhi Niradhar Anudan Yojana |
-| **Energy & EV (`energy_ev`)** | 20 | PM Surya Ghar: Muft Bijli Yojana, PM E-DRIVE Scheme |
-| **Finance & Banking (`finance_banking`)** | 20 | Pradhan Mantri Jan Dhan Yojana (PMJDY), Pradhan Mantri MUDRA Yojana (PMMY) |
-| **Education (`education`)** | 20 | MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti, PM-USP Central Sector Scholarship |
-| **Women Empowerment (`women_empowerment`)** | 20 | Mukhyamantri Majhi Ladki Bahin Yojana, Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0) |
-| **Total Verified Catalogue** | **100** | **10 Complete End-to-End Workflows + 90 Reviewed Discovery Schemes** |
+```text
+.
+├── frontend/
+│   ├── src/
+│   │   ├── api/                 # Typed REST clients (session, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
+│   │   ├── components/          # ui, layout, LanguageSelectionModal, VoiceRecorder, AudioPlayer, QuestionCard, SchemeCard, DocumentChecklist, TaskChecklist, StageAssistant, pwa
+│   │   ├── pages/               # 8 pages (NeedIntake, LanguageSelect, Eligibility, SchemeDetail, ApplicationGuide, DocumentResolution, ReadinessReview, FollowUp)
+│   │   ├── i18n/                # 7-locale dictionaries (en-IN, hi-IN, mr-IN, bn-IN, te-IN, ta-IN, gu-IN)
+│   │   ├── state/               # SessionContext, PwaContext, usePwaLifecycle
+│   │   └── utils/               # Regional-script voiceAnswerParser, safeUrl external-link sanitizer
+│   └── tests/                   # 16 Vitest UI/unit test suites (27 tests)
+├── backend/
+│   ├── app/
+│   │   ├── api/v1/              # 10 FastAPI routers (health, sessions, speech, discovery, eligibility, schemes, documents, plans, conversation, application)
+│   │   ├── services/            # 16 services (question_bank, questionnaire, eligibility, retrieval, scheme_details, document_checks, dependency_graph, planner, orchestrator, grounding, speech, llm, application_readiness, session_service, shortlist, rate_limit)
+│   │   ├── ingestion/           # SafeHttpFetcher (allowlist/robots/CAPTCHA guard), HTML/PDF extractors, normalizer, validator, publisher
+│   │   ├── repositories/        # Lazy Firebase Admin SDK manager, FirestoreRepository, ValidatedFirestoreStore
+│   │   ├── schemas/             # Strict Pydantic v2 contracts (ConfigDict(extra="forbid"))
+│   │   ├── security/            # AccessContext, Bearer token verification, rate limiting, PII masking
+│   │   └── config.py            # Env-driven Settings with SecretStr isolation & fail-closed checks
+│   └── tests/                   # 73 unit tests + 25 integration tests
+├── data/
+│   ├── reviewed/                # 100 human-approved schemes (20 per domain: 90 REVIEWED_DISCOVERY + 10 WORKFLOW_READY)
+│   ├── workflows/               # 10 complete end-to-end eligibility + document + step workflow bundles
+│   ├── document_services/       # 5 prerequisite authority bundles (15 deduplicated services, 45 document types)
+│   ├── sources/manifest.json    # Official allowlisted government portal registry (100 sources)
+│   ├── qr/                      # Verified HTTPS QR assets
+│   └── fixtures/                # Isolated synthetic test fixtures
+├── docs/screenshots/            # 9 Marathi mobile & desktop application screenshots
+├── scripts/                     # HTTPS preview lifecycle, catalogue validation/import, E2E runner & QR generator
+└── e2e/                         # Playwright real-browser end-to-end test suite
+```
+
+### Curated Catalogue Coverage (`100` Implemented → `350` Schemes & `100` Services Target)
+
+| Sector / Domain | Current Reviewed | Target | Deep `WORKFLOW_READY` Workflows Included |
+| :--- | :---: | :---: | :--- |
+| **Social Welfare (`social_welfare`)** | 20 | 50 | Shravan Bal Seva Rajya Nivruttivetan Yojana, Sanjay Gandhi Niradhar Anudan Yojana |
+| **Energy & EV (`energy_ev`)** | 20 | 50 | PM Surya Ghar: Muft Bijli Yojana, PM E-DRIVE Scheme |
+| **Finance & Banking (`finance_banking`)** | 20 | 50 | Pradhan Mantri Jan Dhan Yojana (PMJDY), Pradhan Mantri MUDRA Yojana (PMMY) |
+| **Education (`education`)** | 20 | 50 | MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti, PM-USP Central Sector Scholarship |
+| **Women Empowerment (`women_empowerment`)** | 20 | 50 | Mukhyamantri Majhi Ladki Bahin Yojana, Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0) |
+| **Agriculture & Rural (`agriculture_rural`)** | *Planned* | 50 | PM-KISAN, PM Fasal Bima Yojana (target expansion) |
+| **Healthcare & Public Insurance (`healthcare_insurance`)** | *Planned* | 50 | Ayushman Bharat PM-JAY, Maharashtra CMRF (target expansion) |
+| **Total Schemes** | **100** | **350** | **10 Implemented → 14+ Target Workflows** |
+| **Government Services** | **15** (prereq) | **100** | **Prerequisite document issuance + independent citizen discovery (target expansion)** |
 
 ---
 
@@ -176,20 +226,20 @@ cd frontend; npm run dev
 ### 3. Verification & Catalogue Scripts
 
 ```powershell
-# Backend unit tests
+# Backend unit tests (73 passed)
 cd backend; .\.venv\Scripts\python.exe -m pytest tests\unit -v
 
-# Backend emulator integration tests
+# Backend emulator integration tests (20 passed, 5 opt-in live skipped)
 firebase emulators:exec --only firestore --project demo-codeclash-2026 "python -m pytest backend/tests/integration -v"
 
-# Frontend TypeScript check, Vitest suite & PWA production build
+# Frontend TypeScript check, Vitest suite (27 passed) & PWA production build
 cd frontend; npm run typecheck; npx vitest run; npm run build
 
 # Validate all 100 reviewed scheme bundles & dry-run Firestore import
 python scripts\validate_catalogue.py
 python scripts\import_catalogue.py --dry-run
 
-# Full Playwright E2E suite in isolated Firestore Emulator
+# Full Playwright E2E suite in isolated Firestore Emulator (2 passed)
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 

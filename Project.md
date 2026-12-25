@@ -1,29 +1,42 @@
 # JANSETU — Complete Project Overview & Technical Architecture
 
-> **Baseline note (25 Dec 2026):** this document describes the consolidated JANSETU application architecture. Target Firebase project is `codeclash-rvb-2026`; local development uses `demo-codeclash-2026`.
+> **Environment Scope (25 Dec 2026):** Target Firebase project is `codeclash-rvb-2026`; local development and automated tests run against the isolated Firestore Emulator (`demo-codeclash-2026` / `demo-jansetu-ai`).
 
-> **"From Voice to Entitlements"**  
+> **"From Spoken Need to Actionable Government Service"**  
 > **Problem Statement:** Code Clash 2026 — AI for Bharat: Multilingual Voice Assistant for Government Services  
-> **Design System:** Civic Azure UI (`#075A92` primary, `#1B365D` navy text, `#0D6862` secondary/success teal, `#F5F9FC` canvas, `18px` responsive body root, `10px/12px/16px` crisp borders, `Space Grotesk`, `JetBrains Mono`, regional `Noto Sans`)
+> **Design System:** Soft Civic Minimalism (`#075A92` primary, `#1B365D` navy text, `#0D6862` secondary/success teal, `#F5F9FC` canvas, `18px` responsive body root, `10px/12px/16px` crisp radii, `Space Grotesk`, `JetBrains Mono`, regional `Noto Sans`)
 
 ---
 
 ## 1. Executive Summary
 
-**JANSETU AI** is a mobile-first, multilingual (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**, **Bengali `bn-IN`**, **Telugu `te-IN`**, **Tamil `ta-IN`**, **Gujarati `gu-IN`**) conversational citizen copilot built for Indian welfare, energy/EV, financial-inclusion, education, and women-empowerment schemes (with initial depth across **Maharashtra** and **Central Government** programmes). Note: `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` UI/fallback scheme text uses verified-placeholder machine translation clearly labelled in-app as pending native-speaker review; canonical rules, rupee amounts, and official URLs remain untranslated and source-locked.
+**JANSETU** is a mobile-first, voice-first multilingual (**Marathi `mr-IN`**, **Hindi `hi-IN`**, **English `en-IN`**, **Bengali `bn-IN`**, **Telugu `te-IN`**, **Tamil `ta-IN`**, **Gujarati `gu-IN`**) conversational citizen copilot. Note: `mr-IN`, `hi-IN`, and `en-IN` have full verified localization; `bn-IN`, `te-IN`, `ta-IN`, and `gu-IN` include complete localized UI and 7-language question enrichment with explicit in-app machine-translation notices awaiting native-speaker review, while canonical rule thresholds, rupee limits, and official URLs remain untranslated and source-locked.
 
-Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI implements a **deterministic, source-grounded workflow engine** paired with server-side **Sarvam AI** (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) and **Gemini** (`gemini-2.5-flash` structured-output fallback) adapters:
+Rather than acting as a generic chatbot or passive scheme directory, JANSETU implements a **deterministic, source-grounded workflow engine** paired with server-side **Sarvam AI** (`saaras:v4` STT, `bulbul:v4-flash` TTS, `sarvam-105b` Chat) and **Google Gemini** (`gemini-3.5-flash-lite` structured-output fallback) adapters:
 
 1. Citizens speak or type an everyday problem without knowing scheme names.
-2. Verified, reviewer-approved schemes are retrieved and matched cleanly (`DRAFT`, `STALE`, `ARCHIVED`, expired, and synthetic records are excluded).
-3. An **adaptive questionnaire** deduplicates shared rules across candidates and preserves confirmed answers (`FactDoc`) while separating unconfirmed AI inferences from eligibility rules.
+2. Verified, reviewer-approved schemes are retrieved and matched cleanly (`DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records are excluded).
+3. An **adaptive questionnaire** (`47`-key question bank) deduplicates shared rules across candidates and preserves confirmed answers (`FactDoc`) while separating unconfirmed AI inferences from eligibility rules.
 4. A **deterministic Kleene K3 tri-state rule engine** evaluates `PASS` / `FAIL` / `UNKNOWN` against `RuleExpression` ASTs (`AND`, `OR`, `NOT`, `EQ`, `NEQ`, `IN`, `NOT_IN`, `LT`, `LTE`, `GT`, `GTE`, `BETWEEN`) — never conflating missing facts with rejection or LLM output with eligibility.
 5. **Document Readiness & Dependency Resolution** separates document possession from scheme eligibility, evaluates conditional/alternative document groups, and traverses directed `DependencyEdgeDoc` graphs (`REQUIRES`, `ISSUED_BY`, `CORRECTED_BY`) with cycle detection and topological ordering to resolve missing certificates (e.g., Aaple Sarkar Income/Domicile, UIDAI, Udyam, NSP OTR).
 6. A **Personalized Application Planner** builds an ordered, version-linked roadmap in Cloud Firestore, supports safe new-tab official portal handoffs (`noopener noreferrer`) without scraping or autofilling external government forms, performs pre-submission readiness verification, and tracks citizen self-reported status separately from verified government status.
 
 ---
 
-## 2. Core Product Differentiation
+## 2. Implemented Scope vs. 350-Scheme / 100-Service Target Architecture
+
+| Dimension | Verified Current Implementation (`main`) | Code Clash 2026 Target Scale |
+|---|---|---|
+| **Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`) | **350** reviewed schemes (`50` per sector × `7` sectors) |
+| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`; `20` each) | **7** (expanding above 5 + `agriculture_rural` and `healthcare_insurance`) |
+| **End-to-End Workflows** | **10** deep workflow bundles (`2` per implemented sector) | **14+** deep workflow bundles (`2+` per sector) |
+| **Government Services** | **15** deduplicated `prerequisite_services` in emulator (`45` document types, `34` document groups, `22` dependency edges) | **100** distinct government services supporting both scheme prerequisites and independent citizen discovery |
+| **Locales** | **7** (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) | **7** (all UI, speech, and curated scheme/service summaries) |
+| **Document Intelligence** | In-memory PDF (`pypdf`) & optional Tesseract extraction confirmation | Multimodal government notice/document analysis with strict PII masking |
+
+---
+
+## 3. Core Product Differentiation
 
 | Capability | Architectural Guarantee |
 |---|---|
@@ -37,12 +50,12 @@ Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI 
 
 ---
 
-## 3. Unified Voice-First Interface & Seven-Step Citizen Journey
+## 4. Unified Voice-First Interface & Seven-Step Citizen Journey
 
 | Step / Surface | Route | Component | Purpose |
 |---|---|---|---|
 | **Welcome Modal** | Overlay on first visit / header trigger | `LanguageSelectionModal` | Rotating 7-language native-script chooser (`मराठी`, `हिन्दी`, `English`, `বাংলা`, `తెలుగు`, `தமிழ்`, `ગુજરાતી`) every 3s with pause/reduced-motion support, focus trap, and persistent locale selection. |
-| **Step 1 (Root)** | `/` and `/need` | `NeedIntakePage` | Unified voice-first home & Need Identification workspace: inline privacy consent gate, dual voice modes (Voice Dictation & Voice Conversation), persisted conversation history with inline `SchemeCard`s, clarifying questions & next actions, plus About, 5 Domains, 7-Step Process, Voice Accessibility & Privacy sections. |
+| **Step 1 (Root)** | `/` and `/need` | `NeedIntakePage` | Unified voice-first home & Need Identification workspace: inline privacy consent gate, dual voice modes (Voice Dictation & Voice Conversation), persisted conversation history with inline `SchemeCard`s, clarifying questions & next actions, plus About, Domains, 7-Step Process, Voice Accessibility & Privacy sections. |
 | **Step 2** | `/eligibility` | `EligibilityPage` | Adaptive deduplicated MCQ/boolean/numeric/date questionnaire, `"I don't know"` skip, answer correction, Sarvam spoken prompts with confirmation gate, and live `PASS`/`UNKNOWN`/`FAIL` counts. |
 | **Step 3** | `/schemes` | `SchemeDetailPage` | Categorized shortlist (`eligible`, `potentially_eligible`, `unmet`), side-by-side comparison (up to 3 schemes), expandable verified detail panel with `SourceStatus` freshness, `EvidenceLink`, and selection persistence. |
 | **Step 4** | `/apply` | `ApplicationGuidePage` | Ordered step-by-step preparation checklist (`TaskChecklist`), visual guidance cues, new-tab official portal handoff, prerequisite routing to `/documents`, and `/review` gate. |
@@ -50,18 +63,18 @@ Rather than acting as a generic chatbot or passive scheme directory, JANSETU AI 
 | **Step 6** | `/review` | `ReadinessReviewPage` | Consolidated readiness check (`ready` / `action_required` / `unable_to_assess`), corrective deep-links, reference masking preview, and explicit citizen submission confirmation. |
 | **Step 7** | `/follow-up` | `FollowUpPage` | Submission timestamp, masked acknowledgement reference, `StatusEventDoc` timeline, published processing timelines/grievance channels, and citizen self-reported status/correction logging. |
 
-Every stage is wrapped in `AppLayout` featuring a minimal top header (without any permanent sidebar), inline 7-language switcher + welcome modal trigger, live `/api/v1/health` status indicator, session deletion (`Clear & Start New Session`), horizontal seven-step navigation box with progression gates, and the `StageAssistantPanel` grounded copilot on Steps 2–7.
+Every stage is wrapped in `AppLayout` featuring a minimal top header, inline 7-language switcher + welcome modal trigger, live `/api/v1/health` status indicator, session deletion (`Clear & Start New Session`), horizontal seven-step navigation box with progression gates, and the `StageAssistantPanel` grounded copilot on Steps 2–7.
 
 ---
 
-## 4. Technical Architecture & Module Map
+## 5. Technical Architecture & Module Map
 
 ```text
-React 19 + TypeScript + Vite + Tailwind CSS + i18next (vercel.json SPA)
+React 19 + TypeScript + Vite 6 PWA + Tailwind CSS v4 + i18next (vercel.json / firebase.json)
    │  HTTPS / Bearer Session Token / JSON + Ephemeral Audio Blobs
    ▼
 FastAPI Gateway + Pydantic v2 + Security/CORS Middleware (backend/Dockerfile)
-   ├── /api/v1/health        -> Dependency state probe (Firestore/Sarvam/Gemini)
+   ├── /api/v1/health        -> Dependency state probe (Firestore/Sarvam/Gemini) + QR
    ├── /api/v1/sessions      -> Guest token auth, locale/stage sync, cascading delete
    ├── /api/v1/speech        -> Sarvam STT (saaras:v4) & TTS (bulbul:v4-flash)
    ├── /api/v1/discovery     -> LLMReasoningService + Firestore RetrievalService
@@ -73,29 +86,32 @@ FastAPI Gateway + Pydantic v2 + Security/CORS Middleware (backend/Dockerfile)
    └── /api/v1/application   -> ApplicationReadinessService + StatusEvent timeline
    │  Firebase Admin SDK (Service Account / ADC / Emulator; deny-by-default rules)
    ▼
-Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15 compound indexes, target runtime `codeclash-rvb-2026`; this baseline has not been published there)
+Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15 compound indexes)
 ```
 
 ### Key Codebase Directories
-- **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` (`state/`), 7 localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`, `bn-IN.json`, `te-IN.json`, `ta-IN.json`, `gu-IN.json`), regional voice-answer parser (`utils/voiceAnswerParser.ts`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
-- **`backend/app/`**: Routers (`api/v1/`), Pydantic v2 contracts (`schemas/`), domain engines (`services/`), Firestore Admin abstraction (`repositories/`), RBAC & identifier validation (`security/`), and ingestion/publishing pipeline (`ingestion/`).
-- **`data/`**: `sources/manifest.json` (100 official allowlisted sources, all assigned `reviewer_id`), `drafts/` (`0` remaining post-promotion), `workflows/` (10 deep workflow bundles), `document_services/` (verified prerequisite portals), `reviewed/` (`100` promoted human-approved records: `90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`), `fixtures/` (synthetic isolation tests), and verification reports.
-- **`scripts/`**: `validate_catalogue.py`, `import_catalogue.py`, `generate_catalogue_report.py`, `verify_live_sources.py`, `generate_review_checklist.py`, `seed_e2e_emulator.py`, and `run_e2e_emulator.ps1`.
+- **`frontend/src/`**: Pages (`pages/`), reusable UI (`components/`), typed REST clients (`api/`), `SessionContext` & `usePwaLifecycle` (`state/`), 7 localization dictionaries (`i18n/mr-IN.json`, `hi-IN.json`, `en-IN.json`, `bn-IN.json`, `te-IN.json`, `ta-IN.json`, `gu-IN.json`), regional voice-answer parser (`utils/voiceAnswerParser.ts`), URL sanitization (`utils/safeUrl.ts`), and strict TS mirrors (`types/`).
+- **`backend/app/`**: `10` API routers (`api/v1/`), strict Pydantic v2 contracts (`schemas/`), `16` domain services (`services/`), Firestore Admin abstraction & LRU+TTL public cache (`repositories/`), RBAC & identifier validation (`security/`), and ingestion/publishing pipeline (`ingestion/`).
+- **`data/`**: `sources/manifest.json` (`100` official allowlisted sources), `workflows/` (`10` deep workflow bundles), `document_services/` (`5` prerequisite authority files), `reviewed/` (`100` promoted human-approved records: `90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`), `fixtures/` (synthetic isolation tests), and `qr/`.
+- **`scripts/`**: `validate_catalogue.py`, `import_catalogue.py`, `ensure_emulator_catalogue.py`, `generate_catalogue_report.py`, `verify_live_sources.py`, `generate_review_checklist.py`, `seed_e2e_emulator.py`, and `run_e2e_emulator.ps1`.
 - **`e2e/`**: Playwright real-browser tests against Vite preview + FastAPI + Firestore Emulator.
 
 ---
 
-## 5. Five-Domain Catalogue & Governance Model
+## 6. Catalogue Governance & Scaling to 350 Schemes / 100 Services
 
-- **Target Catalogue:** `100` unique canonical schemes (`20` each in `social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) plus `10` deep application workflow bundles (`2` per domain).
-- **Governance State Machine (`publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
+- **Governance State Machine (`ingestion/publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
   - Automated ingestion (`ingestion/fetcher.py`) enforces allowlists, `robots.txt`, rate limits, and refuses `401`/`403` and CAPTCHAs.
-  - All curated items remained in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`) via `scripts/promote_approved_catalogue.py` (`100` promoted to `data/reviewed/`).
+  - All curated items remain in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`).
   - Citizen discovery, eligibility evaluation, planning, and grounded Q&A exclude `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
+- **Scaling Path to 350 Schemes & 100 Services:**
+  1. Expand `DomainSlug` (`backend/app/schemas/enums.py`) from 5 domains (`20` schemes each = `100`) to `7` sectors (`50` schemes each = `350`) by adding `agriculture_rural` and `healthcare_insurance` plus `30` additional schemes per existing sector.
+  2. Expand `data/document_services/` (`15` deduplicated prerequisite services) to `100` distinct government services and expose dedicated service discovery/detail endpoints alongside scheme prerequisites.
+  3. Validate all records with `scripts/validate_catalogue.py` and import transactionally into `codeclash-rvb-2026` via `scripts/import_catalogue.py --execute` only after schema alignment and explicit human review.
 
 ---
 
-## 6. Security, Privacy & Truthful AI Safeguards
+## 7. Security, Privacy & Truthful AI Safeguards
 
 1. **Deny-by-Default Firestore Access:** `firestore.rules` sets `allow read, write: if false;` for all direct client traffic. FastAPI `AccessContext` validates session Bearer tokens (SHA-256 constant-time hash comparison), session ownership, and role gates (`citizen`, `editor`, `reviewer`, `admin`, `system`).
 2. **Ephemeral Media & PII Minimization:** Voice uploads are processed strictly in memory (`persisted_recording=False`). Aadhaar, PAN, and long reference numbers are masked (`XXXX-XXXX-9012`, `MHA***8877`) before Firestore writes; no raw files or bank PINs/OTPs are collected.
@@ -104,9 +120,11 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 
 ---
 
-## 7. Publication, Demonstration & Release Separation
+## 8. Verified Quality & Deployment Readiness
 
-- **Implementation Status:** All `25 / 25` core prompts + Post-25..Post-32 live publication increments implemented, integrated, and tested cleanly.
-- **Reviewed Catalogue (`data/reviewed/`):** All `100` approved schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain; `987` documents across `14` collections, `0` synthetic records); `80` schemes retain `[curated_payload_checksum; live_http_snapshot_pending]` provenance pending manual HTTP re-checks.
-- **Isolated Automated Tests (`demo-jansetu-ai`):** Regression and Playwright E2E tests (`scripts/seed_e2e_emulator.py`) run strictly against the local Firestore Emulator (`80 passed, 5 skipped` backend `pytest`; `27 passed` Vitest; `2/2` Playwright journeys).
-- **Remaining Operational Gates:** Interactive `firebase login --reauth` for CLI deploy of `firestore.rules` & `firestore.indexes.json`, Spark daily read quota reset / Blaze upgrade (or published-catalogue read caching), physical handset testing, and pilot load/backup drills detailed in [RELEASE_READINESS.md](RELEASE_READINESS.md).
+- **Backend Unit Tests (`pytest tests/unit`):** `73 passed` (`0` errors)
+- **Backend Emulator Integration (`pytest backend/tests/integration`):** `20 passed, 5 skipped` (opt-in live tests skipped by default)
+- **Frontend (`tsc -b --noEmit`, `vitest run`, `vite build`):** `16` test files / `27` tests passed, `0` TypeScript errors, PWA production build (`41` precached entries)
+- **Playwright E2E (`scripts/run_e2e_emulator.ps1`):** `2 passed` (Marathi senior pension + Student scholarship)
+- **Catalogue Validation (`scripts/validate_catalogue.py`):** `PASSED` (`100` valid records, `0` duplicates, `0` errors)
+- **Deployment Guide:** See [Deployment.md](Deployment.md) for Vercel + Cloud Run / Render + `codeclash-rvb-2026` Firestore rules/indexes setup.
