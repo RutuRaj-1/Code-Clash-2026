@@ -96,7 +96,8 @@ export function usePwaLifecycle(): PwaLifecycleState {
       typeof window === "undefined" ||
       typeof navigator === "undefined" ||
       !("serviceWorker" in navigator) ||
-      import.meta.env.MODE === "test"
+      import.meta.env.MODE === "test" ||
+      import.meta.env.DEV
     ) {
       return;
     }

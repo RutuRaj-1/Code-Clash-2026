@@ -129,12 +129,26 @@ export default defineConfig({
         enabled: false,
       },
     }),
+    {
+      name: "pwa-dev-noop-stub",
+      apply: "serve",
+      resolveId(id) {
+        if (id === "virtual:pwa-register") {
+          return "\0virtual:pwa-register-dev-stub";
+        }
+      },
+      load(id) {
+        if (id === "\0virtual:pwa-register-dev-stub") {
+          return "export function registerSW() { return async () => {}; }";
+        }
+      },
+    },
   ],
   server: {
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8000",
+        target: process.env.VITE_DEV_API_TARGET || "http://127.0.0.1:8000",
         changeOrigin: true,
       },
     },
