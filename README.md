@@ -19,8 +19,9 @@
 
 <p>
   <img src="https://img.shields.io/badge/Languages-7_Indian_Locales-0D6862?style=flat-square" alt="7 Languages" />
-  <img src="https://img.shields.io/badge/Implemented-100_Schemes_%C2%B7_10_Workflows-075A92?style=flat-square" alt="100 Implemented Schemes" />
-  <img src="https://img.shields.io/badge/Target_Scale-350_Schemes_%C2%B7_100_Services-1B365D?style=flat-square" alt="350 Schemes 100 Services Target" />
+  <img src="https://img.shields.io/badge/Catalogue-100_Reviewed_Schemes-075A92?style=flat-square" alt="100 Reviewed Schemes" />
+  <img src="https://img.shields.io/badge/Workflows-10_End--to--End_Bundles-1B365D?style=flat-square" alt="10 Workflows" />
+  <img src="https://img.shields.io/badge/Services-15_Prerequisite_Services-075A92?style=flat-square" alt="15 Prerequisite Services" />
   <img src="https://img.shields.io/badge/Architecture-Zero--Hallucination_Deterministic_Rules-0D6862?style=flat-square" alt="Deterministic Engine" />
 </p>
 
@@ -38,15 +39,15 @@
 
 ---
 
-## Implemented Baseline vs. 350-Scheme / 100-Service Target
+## Implemented Platform Scope
 
-| Capability | Verified on `main` Today | Code Clash 2026 Expansion Target |
-| :--- | :--- | :--- |
-| **Government Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY`, `10` `WORKFLOW_READY`) | **350** reviewed schemes (`50` per sector × `7` sectors) |
-| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) | **7** (expanding above 5 + `agriculture_rural` & `healthcare_insurance`) |
-| **End-to-End Workflows** | **10** deep workflow bundles (`2` per domain) | **14+** deep workflow bundles (`2+` per sector) |
-| **Government Services** | **15** deduplicated `prerequisite_services` (`45` document types, `34` groups, `22` edges) | **100** distinct government services with independent discovery + prerequisites |
-| **Languages** | **7** Indian locales (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) | **7** Indian locales across all 350 schemes & 100 services |
+| Capability | Verified on `main` |
+| :--- | :--- |
+| **Government Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY`, `10` `WORKFLOW_READY`) |
+| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) |
+| **End-to-End Workflows** | **10** deep workflow bundles (`2` per domain) |
+| **Government Services** | **15** deduplicated `prerequisite_services` (`45` document types, `34` groups, `22` edges) |
+| **Languages** | **7** Indian locales (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) |
 
 ---
 
@@ -163,19 +164,16 @@
 └── e2e/                         # Playwright real-browser end-to-end test suite
 ```
 
-### Curated Catalogue Coverage (`100` Implemented → `350` Schemes & `100` Services Target)
+### Curated 100-Scheme Catalogue Coverage
 
-| Sector / Domain | Current Reviewed | Target | Deep `WORKFLOW_READY` Workflows Included |
-| :--- | :---: | :---: | :--- |
-| **Social Welfare (`social_welfare`)** | 20 | 50 | Shravan Bal Seva Rajya Nivruttivetan Yojana, Sanjay Gandhi Niradhar Anudan Yojana |
-| **Energy & EV (`energy_ev`)** | 20 | 50 | PM Surya Ghar: Muft Bijli Yojana, PM E-DRIVE Scheme |
-| **Finance & Banking (`finance_banking`)** | 20 | 50 | Pradhan Mantri Jan Dhan Yojana (PMJDY), Pradhan Mantri MUDRA Yojana (PMMY) |
-| **Education (`education`)** | 20 | 50 | MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti, PM-USP Central Sector Scholarship |
-| **Women Empowerment (`women_empowerment`)** | 20 | 50 | Mukhyamantri Majhi Ladki Bahin Yojana, Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0) |
-| **Agriculture & Rural (`agriculture_rural`)** | *Planned* | 50 | PM-KISAN, PM Fasal Bima Yojana (target expansion) |
-| **Healthcare & Public Insurance (`healthcare_insurance`)** | *Planned* | 50 | Ayushman Bharat PM-JAY, Maharashtra CMRF (target expansion) |
-| **Total Schemes** | **100** | **350** | **10 Implemented → 14+ Target Workflows** |
-| **Government Services** | **15** (prereq) | **100** | **Prerequisite document issuance + independent citizen discovery (target expansion)** |
+| Sector / Domain | Reviewed Schemes | Deep `WORKFLOW_READY` Workflows Included |
+| :--- | :---: | :--- |
+| **Social Welfare (`social_welfare`)** | 20 | Shravan Bal Seva Rajya Nivruttivetan Yojana, Sanjay Gandhi Niradhar Anudan Yojana |
+| **Energy & EV (`energy_ev`)** | 20 | PM Surya Ghar: Muft Bijli Yojana, PM E-DRIVE Scheme |
+| **Finance & Banking (`finance_banking`)** | 20 | Pradhan Mantri Jan Dhan Yojana (PMJDY), Pradhan Mantri MUDRA Yojana (PMMY) |
+| **Education (`education`)** | 20 | MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti, PM-USP Central Sector Scholarship |
+| **Women Empowerment (`women_empowerment`)** | 20 | Mukhyamantri Majhi Ladki Bahin Yojana, Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0) |
+| **Total Verified Catalogue** | **100** | **10 Complete End-to-End Workflows + 90 Reviewed Discovery Schemes + 15 Prerequisite Services** |
 
 ---
 

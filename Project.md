@@ -23,16 +23,16 @@ Rather than acting as a generic chatbot or passive scheme directory, JANSETU imp
 
 ---
 
-## 2. Implemented Scope vs. 350-Scheme / 100-Service Target Architecture
+## 2. Implemented Platform Scope
 
-| Dimension | Verified Current Implementation (`main`) | Code Clash 2026 Target Scale |
-|---|---|---|
-| **Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`) | **350** reviewed schemes (`50` per sector × `7` sectors) |
-| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`; `20` each) | **7** (expanding above 5 + `agriculture_rural` and `healthcare_insurance`) |
-| **End-to-End Workflows** | **10** deep workflow bundles (`2` per implemented sector) | **14+** deep workflow bundles (`2+` per sector) |
-| **Government Services** | **15** deduplicated `prerequisite_services` in emulator (`45` document types, `34` document groups, `22` dependency edges) | **100** distinct government services supporting both scheme prerequisites and independent citizen discovery |
-| **Locales** | **7** (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) | **7** (all UI, speech, and curated scheme/service summaries) |
-| **Document Intelligence** | In-memory PDF (`pypdf`) & optional Tesseract extraction confirmation | Multimodal government notice/document analysis with strict PII masking |
+| Dimension | Verified on `main` |
+|---|---|
+| **Schemes** | **100** reviewed schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`) |
+| **Sectors / Domains** | **5** (`social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`; `20` each) |
+| **End-to-End Workflows** | **10** deep workflow bundles (`2` per sector) |
+| **Government Services** | **15** deduplicated `prerequisite_services` in emulator (`45` document types, `34` document groups, `22` dependency edges) |
+| **Locales** | **7** (`mr-IN`, `hi-IN`, `en-IN`, `bn-IN`, `te-IN`, `ta-IN`, `gu-IN`) |
+| **Document Intelligence** | In-memory PDF (`pypdf`) & optional Tesseract extraction confirmation |
 
 ---
 
@@ -98,16 +98,12 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 
 ---
 
-## 6. Catalogue Governance & Scaling to 350 Schemes / 100 Services
+## 6. Catalogue Governance Model
 
 - **Governance State Machine (`ingestion/publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
   - Automated ingestion (`ingestion/fetcher.py`) enforces allowlists, `robots.txt`, rate limits, and refuses `401`/`403` and CAPTCHAs.
   - All curated items remain in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`).
   - Citizen discovery, eligibility evaluation, planning, and grounded Q&A exclude `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
-- **Scaling Path to 350 Schemes & 100 Services:**
-  1. Expand `DomainSlug` (`backend/app/schemas/enums.py`) from 5 domains (`20` schemes each = `100`) to `7` sectors (`50` schemes each = `350`) by adding `agriculture_rural` and `healthcare_insurance` plus `30` additional schemes per existing sector.
-  2. Expand `data/document_services/` (`15` deduplicated prerequisite services) to `100` distinct government services and expose dedicated service discovery/detail endpoints alongside scheme prerequisites.
-  3. Validate all records with `scripts/validate_catalogue.py` and import transactionally into `codeclash-rvb-2026` via `scripts/import_catalogue.py --execute` only after schema alignment and explicit human review.
 
 ---
 

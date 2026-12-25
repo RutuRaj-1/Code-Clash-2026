@@ -3,7 +3,7 @@
 ## Summary
 
 - **Branch:** `main`, the only development branch.
-- **Current phase:** JANSETU consolidated on `main` and verified locally with CodeClash compatibility fixes (25 December 2026). Knowledge base expansion has not started.
+- **Current phase:** JANSETU consolidated on `main` and verified locally with CodeClash compatibility fixes (25 December 2026).
 - **Live database:** nothing published from this application, and its schema is incompatible with the existing live records. Target project `codeclash-rvb-2026` (read-only `/api/v1/health?probe=true` verified `200 OK`, `firestore_state: "connected"` without writing or overwriting live records).
 
 | Check | Result |
@@ -15,7 +15,7 @@
 | TypeScript check and production build (`tsc -b && vite build`) | Passed (`0` errors, `1.25s`, `PWA v2.0.0`) |
 | Playwright E2E journeys (`scripts/run_e2e_emulator.ps1`) | 2 passed (`1.3m`, Journey 1 initial load `681 ms`) |
 
-**Current scope:** 5 sectors, 100 schemes, 10 workflows, 20 prerequisite services, 7 languages. **Future targets, not implemented:** 7 sectors, 350 schemes, 100 services.
+**Current scope:** 5 sectors, 100 reviewed schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`), 10 workflows, 15 deduplicated prerequisite services, 7 languages.
 
 **Open items:** live data migration, hosting, physical phone testing, 80 scheme sources without a live snapshot.
 
