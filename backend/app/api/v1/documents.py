@@ -77,7 +77,7 @@ async def get_document_requirements(
             scheme_id = validate_identifier(scheme_id, "scheme_id")
         except Exception as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
             ) from exc
 
     verified_session, scoped_context = _verify_session_and_rate_limit(
@@ -96,7 +96,7 @@ async def get_document_requirements(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -134,7 +134,7 @@ async def submit_document_check(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -166,7 +166,7 @@ async def extract_document_ocr_preview(
         validated_doc_id = validate_identifier(document_type_id, "document_type_id")
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
 
     raw_bytes = await file.read()
@@ -184,7 +184,7 @@ async def extract_document_ocr_preview(
         ) from exc
     except OverflowError as exc:
         raise HTTPException(
-            status_code=status.HTTP_413_CONTENT_TOO_LARGE, detail=str(exc)
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail=str(exc)
         ) from exc
     except ValueError as exc:
         raise HTTPException(
@@ -214,7 +214,7 @@ async def get_document_dependency_resolution(
             scheme_id = validate_identifier(scheme_id, "scheme_id")
         except Exception as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
             ) from exc
 
     verified_session, scoped_context = _verify_session_and_rate_limit(
@@ -233,7 +233,7 @@ async def get_document_dependency_resolution(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(

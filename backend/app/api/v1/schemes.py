@@ -98,7 +98,7 @@ async def select_shortlisted_scheme(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -126,7 +126,7 @@ async def get_verified_scheme_details(
         scheme_id = validate_identifier(scheme_id, "scheme_id")
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
 
     verified_session, scoped_context = _verify_session_and_rate_limit(
@@ -145,7 +145,7 @@ async def get_verified_scheme_details(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(

@@ -3,18 +3,17 @@
 ## Summary
 
 - **Branch:** `main`, the only development branch.
-- **Current phase:** SRUJAN baseline consolidated on `main` and verified (25 December 2026). Knowledge base expansion has not started.
-- **Live database:** nothing published from this application, and its schema is incompatible with the existing live records. Target project `codeclash-rvb-2026`.
+- **Current phase:** SRUJAN baseline consolidated on `main` and verified locally with CodeClash compatibility fixes (25 December 2026). Knowledge base expansion has not started.
+- **Live database:** nothing published from this application, and its schema is incompatible with the existing live records. Target project `codeclash-rvb-2026` (read-only `/api/v1/health?probe=true` verified `200 OK`, `firestore_state: "connected"` without writing or overwriting live records).
 
 | Check | Result |
 |---|---|
-| Backend unit tests | 73 passed |
-| Backend emulator integration tests | 20 passed, 5 opt-in live tests skipped by default |
-| Opt-in live AI tests (Sarvam speech, Sarvam and Gemini language models) | 4 passed |
-| Opt-in live Firestore test | Not run: it writes to the live database |
+| Backend unit tests (`pytest tests/unit`) | 73 passed (`9.11s`) |
+| Backend emulator integration tests (`pytest backend/tests/integration`) | 20 passed, 5 opt-in live tests skipped by default (`20.62s`) |
+| Live read-only Cloud Firestore health probe (`codeclash-rvb-2026`) | Passed (`HTTP 200`, `firestore_state: "connected"`) |
 | Frontend Vitest | 27 passed (16 files) |
-| TypeScript check and production build | Passed |
-| Playwright journeys | 2 passed, after updating stale button names |
+| TypeScript check and production build (`tsc -b && vite build`) | Passed (`0` errors, `1.25s`, `PWA v2.0.0`) |
+| Playwright E2E journeys (`scripts/run_e2e_emulator.ps1`) | 2 passed (`1.3m`, Journey 1 initial load `681 ms`) |
 
 **Current scope:** 5 sectors, 100 schemes, 10 workflows, 20 prerequisite services, 7 languages. **Future targets, not implemented:** 7 sectors, 350 schemes, 100 services.
 

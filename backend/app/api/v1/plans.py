@@ -60,7 +60,7 @@ async def generate_application_plan(
             validate_identifier(req.scheme_id, "scheme_id")
         except Exception as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
             ) from exc
 
     try:
@@ -80,7 +80,7 @@ async def generate_application_plan(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -120,7 +120,7 @@ async def get_current_application_plan(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -150,7 +150,7 @@ async def update_plan_task(
         validate_identifier(task_id, "task_id")
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
 
     verified_session, scoped_context = _verify_session_and_rate_limit(
@@ -175,7 +175,7 @@ async def update_plan_task(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(

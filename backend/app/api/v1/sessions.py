@@ -55,7 +55,7 @@ def _raise_http_for_error(exc: Exception) -> None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     if isinstance(exc, (RepositoryValidationError, ValueError)):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     if isinstance(exc, (FirestoreNotConfiguredError, FirestoreUnavailableError)):
         raise HTTPException(

@@ -58,7 +58,7 @@ async def get_application_readiness(
             validate_identifier(scheme_id, "scheme_id")
         except Exception as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
             ) from exc
 
     verified_session, scoped_context = _verify_session_and_rate_limit(
@@ -77,7 +77,7 @@ async def get_application_readiness(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -122,7 +122,7 @@ async def confirm_application_submission(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(
@@ -199,7 +199,7 @@ async def create_application_status_event(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
         raise HTTPException(

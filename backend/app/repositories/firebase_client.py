@@ -159,6 +159,7 @@ class FirestoreClientManager:
             options.setdefault("projectId", "demo-jansetu-ai")
             cred: credentials.Base = _EmulatorCredential()
         elif auth_mode == "service_account":
+            os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
             cred_path, cred_project_id = self._validate_service_account_file()
             if cred_project_id and "projectId" not in options:
                 options["projectId"] = cred_project_id
@@ -169,6 +170,7 @@ class FirestoreClientManager:
                     "Configured Firebase service-account credential is invalid."
                 ) from exc
         else:
+            os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
             try:
                 cred = credentials.ApplicationDefault()
             except Exception as exc:
