@@ -1,86 +1,98 @@
-"""Session-protected AI intent extraction & unified catalogue discovery endpoint."""
+"""Authenticated conversational intent extraction & review-gated discovery endpoint."""
 
-from __future__ import annotations
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 
-from typing import Optional
+from app.api.v1.sessions import _extract_guest_token, _raise_http_for_error, get_session_service
+from app.config import Settings, get_settings
+from app.exceptions import FirestoreNotConfiguredError, FirestoreUnavailableError
+from app.repositories.firebase_client import FirestoreClientManager
+from app.repositories.firestore import FirestoreRepository
+from app.schemas.discovery import DiscoverySearchRequest, DiscoverySearchResponse
+from app.schemas.enums import SupportedLocale
+from app.services.llm import LLMReasoningService
+from app.services.rate_limit import RateLimitExceededError, SessionRateLimiter
+from app.services.retrieval import CatalogueRetrievalService
+from app.services.session_service import GuestSessionService
 
-from fastapi import APIRouter, Depends, Header, HTTPException, status
-from pydantic import BaseModel, Field
+router = APIRouter()
 
-from app.config import get_settings
-from app.repositories.boundary import AccessContext
-from app.repositories.firestore_repo import FirestoreRepository
-from app.services.discovery_service import (
-    UnifiedDiscoveryResponse,
-    UnifiedDiscoveryService,
+
+def get_llm_service(settings: Settings = Depends(get_settings)) -> LLMReasoningService:
+    """Resolve configurable Sarvam + Gemini + deterministic fallback reasoning adapter."""
+    return LLMReasoningService(settings)
+
+
+def get_retrieval_service(request: Request) -> CatalogueRetrievalService:
+    """Resolve review-gated Firestore catalogue retrieval service."""
+    manager: FirestoreClientManager = request.app.state.firestore_manager
+    return CatalogueRetrievalService(FirestoreRepository(manager))
+
+
+def get_discovery_rate_limiter(request: Request) -> SessionRateLimiter:
+    """Resolve app-scoped per-session discovery rate limiter."""
+    limiter = getattr(request.app.state, "discovery_rate_limiter", None)
+    if limiter is None:
+        limiter = SessionRateLimiter(max_requests=30, window_seconds=60.0)
+        request.app.state.discovery_rate_limiter = limiter
+    return limiter
+
+
+@router.post(
+    "/discovery/search",
+    response_model=DiscoverySearchResponse,
+    summary="Extract multilingual intent and retrieve reviewed matching schemes",
 )
-from app.services.intent_service import IntentExtractionService
-from app.services.session_service import GuestSessionService, SessionUpdateRequest
-
-router = APIRouter(prefix="/discovery", tags=["discovery"])
-
-
-class DiscoveryQueryRequest(BaseModel):
-    """Citizen natural-language query for scheme/service discovery."""
-
-    session_id: Optional[str] = None
-    query: str = Field(..., min_length=1, max_length=1000)
-    locale: Optional[str] = None
-    limit: int = Field(default=8, ge=1, le=20)
-
-
-def _get_session_service() -> GuestSessionService:
-    return GuestSessionService(FirestoreRepository())
-
-
-def _get_intent_service() -> IntentExtractionService:
-    return IntentExtractionService(get_settings())
-
-
-def _get_discovery_service() -> UnifiedDiscoveryService:
-    return UnifiedDiscoveryService(FirestoreRepository(), allow_synthetic_in_tests=False)
-
-
-def _extract_bearer(authorization: Optional[str]) -> Optional[str]:
-    if not authorization:
-        return None
-    parts = authorization.strip().split(" ", 1)
-    if len(parts) == 2 and parts[0].lower() == "bearer":
-        return parts[1].strip()
-    return None
-
-
-@router.post("/query", response_model=UnifiedDiscoveryResponse)
-async def query_unified_discovery(
-    req: DiscoveryQueryRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    intent_svc: IntentExtractionService = Depends(_get_intent_service),
-    discovery_svc: UnifiedDiscoveryService = Depends(_get_discovery_service),
-) -> UnifiedDiscoveryResponse:
-    """Extract intent from citizen input and retrieve grounded published schemes/services."""
-    resolved_session_id = req.session_id or x_session_id
+async def search_discovery_schemes(
+    payload: DiscoverySearchRequest,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    llm_service: LLMReasoningService = Depends(get_llm_service),
+    retrieval_service: CatalogueRetrievalService = Depends(get_retrieval_service),
+    rate_limiter: SessionRateLimiter = Depends(get_discovery_rate_limiter),
+) -> DiscoverySearchResponse:
+    """Verify session ownership, enforce rate limit, extract intent, and retrieve reviewed schemes."""
+    resolved_session_id = (x_session_id or "").strip()
     if not resolved_session_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Active session_id is required for discovery.",
+            detail="X-Session-Id header is required.",
         )
 
-    token = _extract_bearer(authorization)
-    session, _ = session_svc.authenticate(resolved_session_id, token)
-    effective_locale = req.locale or session.locale
+    try:
+        verified_session = session_service.get_verified_session(resolved_session_id, guest_token)
+    except Exception as exc:  # noqa: BLE001
+        _raise_http_for_error(exc)
+        raise
 
-    intent = await intent_svc.extract(req.query, locale=effective_locale)
-    cat_ctx = AccessContext(actor_role="citizen", session_id="public_discovery")
-    result = discovery_svc.discover(intent, cat_ctx, limit=req.limit)
+    try:
+        rate_limiter.check_and_record(verified_session.id)
+    except RateLimitExceededError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=str(exc),
+            headers={"Retry-After": str(exc.retry_after_seconds)},
+        ) from exc
 
-    candidate_ids = [m.record_id for m in result.schemes]
-    if candidate_ids:
-        session_svc.update_session(
-            resolved_session_id,
-            token,
-            SessionUpdateRequest(candidate_scheme_ids=candidate_ids),
+    active_locale: SupportedLocale = payload.language_code or verified_session.locale
+
+    intent, fallback_used = await llm_service.extract_intent(
+        query=payload.query,
+        locale=active_locale,
+        explicit_state_code=payload.state_code,
+        domain_hint=payload.domain_hint,
+    )
+
+    try:
+        return retrieval_service.search(
+            session_id=verified_session.id,
+            intent=intent,
+            locale=active_locale,
+            limit=payload.limit,
+            fallback_used=fallback_used,
         )
-
-    return result
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Scheme catalogue datastore is currently unavailable.",
+        ) from exc

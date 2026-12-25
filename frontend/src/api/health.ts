@@ -1,11 +1,18 @@
 import type { HealthResponse } from "../types/health";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+export function getApiBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_BASE_URL as string | undefined;
+  return configured ? configured.replace(/\/+$/, "") : "";
+}
 
-export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/health`, {
+export async function fetchHealth(signal?: AbortSignal, probe = false): Promise<HealthResponse> {
+  const baseUrl = getApiBaseUrl();
+  const suffix = probe ? "?probe=true" : "";
+  const response = await fetch(`${baseUrl}/api/v1/health${suffix}`, {
     method: "GET",
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+    },
     signal,
   });
 

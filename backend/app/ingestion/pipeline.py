@@ -1,158 +1,144 @@
-"""End-to-end ingestion orchestration, validation, and coverage reporting."""
+"""Orchestration for controlled public source ingestion into DRAFT domain JSON files."""
 
-import json
-from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
 
-from app.domain.taxonomy import SECTORS, TARGET_DISTINCT_SERVICES, TARGET_TOTAL_SCHEMES
-from app.ingestion.extractors import extract_by_content_type
-from app.ingestion.fetcher import FetchResult, SafeHttpFetcher
-from app.ingestion.manifest import SourceManifest
+from app.ingestion.errors import DuplicateSchemeError, ExtractionError
+from app.ingestion.extractor import extract_html_scheme, extract_pdf_scheme
+from app.ingestion.fetcher import SafeHttpFetcher
+from app.ingestion.manifest import SourceManifest, SourceManifestEntry, load_manifest, save_manifest
 from app.ingestion.normalizer import (
-    deduplicate_schemes,
-    deduplicate_services,
-    normalize_to_draft_records,
+    DraftCatalogueRecord,
+    normalize_to_draft_record,
+    write_draft_record,
 )
-from app.schemas.catalogue import (
-    GovernmentService,
-    LifecycleStatus,
-    Scheme,
-    SourceRecord,
-    SourceVersion,
-)
-from app.schemas.integrity import validate_knowledge_base_integrity
-from app.schemas.publication import CatalogueBundle
+from app.schemas.integrity import build_source_version_id
 
 
-@dataclass
-class IngestionReport:
-    """Summary of an ingestion or dry-run validation pass."""
+@dataclass(frozen=True)
+class IngestionOutcome:
+    """Summary of ingesting a single manifest entry."""
 
-    total_manifest_entries: int = 0
-    fetched_count: int = 0
-    inaccessible_sources: List[Dict[str, str]] = field(default_factory=list)
-    duplicate_scheme_ids: List[str] = field(default_factory=list)
-    duplicate_service_ids: List[str] = field(default_factory=list)
-    schemes: List[Scheme] = field(default_factory=list)
-    services: List[GovernmentService] = field(default_factory=list)
-    sources: List[SourceRecord] = field(default_factory=list)
-    source_versions: List[SourceVersion] = field(default_factory=list)
+    source_id: str
+    scheme_id: str
+    output_path: Path
+    content_hash: str
+    source_checksum: str
+
+
+class IngestionPipeline:
+    """End-to-end controlled ingestion: manifest -> fetch -> extract -> normalize -> draft JSON."""
+
+    def __init__(
+        self,
+        manifest: SourceManifest,
+        fetcher: SafeHttpFetcher,
+        data_root: Path,
+    ) -> None:
+        self._manifest = manifest
+        self._fetcher = fetcher
+        self._data_root = data_root
+
+    def _existing_draft_identifiers(self) -> tuple[set[str], set[str], set[str]]:
+        ids: set[str] = set()
+        slugs: set[str] = set()
+        hashes: set[str] = set()
+        drafts_root = self._data_root / "drafts"
+        if not drafts_root.exists():
+            return ids, slugs, hashes
+
+        for json_file in drafts_root.rglob("*.json"):
+            try:
+                record = DraftCatalogueRecord.model_validate_json(
+                    json_file.read_text(encoding="utf-8")
+                )
+            except Exception:
+                continue
+            ids.add(record.scheme.id)
+            slugs.add(record.scheme.canonical_slug)
+            hashes.add(record.content_hash)
+        return ids, slugs, hashes
+
+    def ingest_entry(self, entry: SourceManifestEntry) -> IngestionOutcome:
+        """Fetch, extract, normalize, deduplicate, and write a single DRAFT scheme file."""
+        fetched = self._fetcher.fetch(
+            entry.canonical_url,
+            rate_limit_seconds=entry.rate_limit_seconds,
+        )
+        source_version_id = build_source_version_id(entry.source_id, entry.source_version)
+
+        is_pdf = entry.source_type == "pdf" or "pdf" in fetched.content_type
+        if is_pdf:
+            extracted = extract_pdf_scheme(
+                fetched.content,
+                source_id=entry.source_id,
+                source_version_id=source_version_id,
+                source_url=fetched.final_url,
+                checksum=fetched.checksum,
+                extracted_at=fetched.retrieved_at,
+            )
+        elif entry.source_type == "html" or "html" in fetched.content_type:
+            extracted = extract_html_scheme(
+                fetched.content,
+                source_id=entry.source_id,
+                source_version_id=source_version_id,
+                source_url=fetched.final_url,
+                checksum=fetched.checksum,
+                extracted_at=fetched.retrieved_at,
+            )
+        else:
+            raise ExtractionError(f"Unsupported source_type '{entry.source_type}'.")
+
+        draft = normalize_to_draft_record(
+            extracted,
+            entry,
+            content_checksum=fetched.checksum,
+            retrieved_at=fetched.retrieved_at,
+            official_url_validator=self._manifest.assert_url_allowed,
+        )
+
+        existing_ids, existing_slugs, existing_hashes = self._existing_draft_identifiers()
+        if (
+            draft.scheme.id in existing_ids
+            or draft.scheme.canonical_slug in existing_slugs
+            or draft.content_hash in existing_hashes
+        ):
+            raise DuplicateSchemeError(
+                f"Duplicate scheme detected for '{draft.scheme.id}' (slug={draft.scheme.canonical_slug})."
+            )
+
+        out_path = write_draft_record(draft, self._data_root)
+        entry.last_retrieved_at = fetched.retrieved_at
+        entry.content_checksum = fetched.checksum
+        return IngestionOutcome(
+            source_id=entry.source_id,
+            scheme_id=draft.scheme.id,
+            output_path=out_path,
+            content_hash=draft.content_hash,
+            source_checksum=fetched.checksum,
+        )
 
 
 def run_manifest_ingestion(
-    manifest: SourceManifest,
     *,
-    fetcher: Optional[SafeHttpFetcher] = None,
-    limit: Optional[int] = None,
-) -> IngestionReport:
-    """Fetch, extract, normalize to DRAFT, and deduplicate manifest entries."""
-    http_fetcher = fetcher or SafeHttpFetcher()
-    report = IngestionReport(total_manifest_entries=len(manifest.entries))
-
-    raw_schemes: List[Scheme] = []
-    raw_services: List[GovernmentService] = []
-
-    entries = manifest.entries[:limit] if limit is not None else manifest.entries
-    for entry in entries:
-        result: FetchResult = http_fetcher.fetch(
-            str(entry.official_url), rate_limit_seconds=entry.rate_limit_seconds
-        )
-        if result.status != "fetched" or result.retrieved_at is None:
-            report.inaccessible_sources.append(
-                {
-                    "source_id": entry.source_id,
-                    "url": str(entry.official_url),
-                    "status": result.status,
-                    "detail": result.detail or "",
-                }
-            )
-            continue
-
-        report.fetched_count += 1
-        sv_id = f"sv_{entry.source_id}_{result.content_sha256[:12]}"
-        extracted = extract_by_content_type(
-            result.raw_bytes,
-            content_type=result.content_type,
-            source_url=result.url,
-            source_version_id=sv_id,
-            content_sha256=result.content_sha256,
-            source_type=entry.source_type,
-        )
-        src_rec, src_ver, entity = normalize_to_draft_records(
-            entry=entry,
-            extracted=extracted,
-            content_sha256=result.content_sha256,
-            retrieved_at=result.retrieved_at,
-        )
-        report.sources.append(src_rec)
-        report.source_versions.append(src_ver)
-        if isinstance(entity, Scheme):
-            raw_schemes.append(entity)
-        else:
-            raw_services.append(entity)
-
-    report.schemes, report.duplicate_scheme_ids = deduplicate_schemes(raw_schemes)
-    report.services, report.duplicate_service_ids = deduplicate_services(raw_services)
-    return report
-
-
-def build_coverage_report(
-    schemes: List[Scheme],
-    services: List[GovernmentService],
-) -> Dict[str, object]:
-    """Compute sector-wise scheme counts and 100-service coverage metrics."""
-    by_sector: Dict[str, Dict[str, int]] = {}
-    for sector in SECTORS:
-        sector_schemes = [s for s in schemes if s.sector == sector.id]
-        status_counts = Counter(s.lifecycle_status.value for s in sector_schemes)
-        by_sector[sector.id] = {
-            "total": len(sector_schemes),
-            "target": sector.target_scheme_count,
-            "draft": status_counts.get(LifecycleStatus.DRAFT.value, 0),
-            "reviewed_discovery": status_counts.get(
-                LifecycleStatus.REVIEWED_DISCOVERY.value, 0
-            ),
-            "workflow_ready": status_counts.get(LifecycleStatus.WORKFLOW_READY.value, 0),
-        }
-
-    svc_status_counts = Counter(s.lifecycle_status.value for s in services)
-    return {
-        "total_schemes": len(schemes),
-        "target_schemes": TARGET_TOTAL_SCHEMES,
-        "total_services": len(services),
-        "target_services": TARGET_DISTINCT_SERVICES,
-        "services_by_status": dict(svc_status_counts),
-        "sectors": by_sector,
-    }
-
-
-def load_bundle(data_dir: Path) -> CatalogueBundle:
-    """Load every JSON record beneath a data directory into a typed bundle."""
-    raw_bundle: Dict[str, List[Any]] = {}
-    for collection in CatalogueBundle.model_fields:
-        records: List[Any] = []
-        folder = data_dir / collection
-        if folder.is_dir():
-            for path in sorted(folder.rglob("*.json")):
-                raw = json.loads(path.read_text(encoding="utf-8"))
-                records.extend(raw if isinstance(raw, list) else [raw])
-        raw_bundle[collection] = records
-    return CatalogueBundle.model_validate(raw_bundle)
-
-
-def load_and_validate_directory(data_dir: Path) -> Dict[str, object]:
-    """Load JSON records from a data directory and run integrity validation."""
-    bundle = load_bundle(data_dir)
-    counts = validate_knowledge_base_integrity(
-        schemes=bundle.schemes,
-        services=bundle.services,
-        sources=bundle.sources,
-        source_versions=bundle.source_versions,
-        document_types=bundle.document_types,
-        document_groups=bundle.document_groups,
-        prerequisite_edges=bundle.prerequisite_edges,
-    )
-    coverage = build_coverage_report(bundle.schemes, bundle.services)
-    return {"counts": counts, "coverage": coverage}
+    manifest_path: Path,
+    data_root: Path,
+    fetcher: SafeHttpFetcher | None = None,
+) -> list[IngestionOutcome]:
+    """Load manifest and ingest all active public_http entries into DRAFT files."""
+    manifest = load_manifest(manifest_path)
+    active_fetcher = fetcher or SafeHttpFetcher(manifest)
+    owns_fetcher = fetcher is None
+    outcomes: list[IngestionOutcome] = []
+    try:
+        pipeline = IngestionPipeline(manifest, active_fetcher, data_root)
+        for entry in manifest.sources:
+            if not entry.is_active or entry.acquisition_method != "public_http":
+                continue
+            outcomes.append(pipeline.ingest_entry(entry))
+        if outcomes:
+            save_manifest(manifest, manifest_path)
+        return outcomes
+    finally:
+        if owns_fetcher:
+            active_fetcher.close()

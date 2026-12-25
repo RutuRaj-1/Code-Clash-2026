@@ -1,14 +1,15 @@
-# Environment variables
+# Environment and secrets (never commit real keys or service accounts)
 .env
-.env.*
-!.env.example
-!.env.production.example
-
-# Credentials & service accounts
+.env.local
+.env.*.local
+*.pem
+*.key
+*serviceAccount*.json
 *firebase-adminsdk*.json
-*service-account*.json
+*credentials*.json
+Secret key.json
 *secret*.json
-credentials.json
+*Secret*.json
 
 # Python
 __pycache__/
@@ -17,23 +18,39 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
-.coverage
-htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
 
 # Node / Frontend
+frontend/node_modules/
 node_modules/
 frontend/dist/
 frontend/.vite/
-*.local
+coverage/
 
-# Firebase / Emulator
+# Firebase / Emulators
+.firebase/
 .emulator_data/
-firebase-debug.log
 firestore-debug.log
 ui-debug.log
+firebase-debug.log
 
-# IDE / OS
+# E2E & Test artifacts
+playwright-report/
+test-results/
+data/qr/
+
+# OS / Editor
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
+.vscode/
+
+# Additional credential patterns retained from CodeClash 2.0
+.env.*
+!.env.example
+!.env.production.example
+*service-account*.json

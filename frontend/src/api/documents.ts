@@ -1,219 +1,182 @@
-import type { EligibilitySummaryResponse } from "./eligibility";
-import type { SupportedLocale } from "../types";
+import { getApiBaseUrl } from "./health";
+import type { DependencyResolutionResponse } from "../types/dependencyGraph";
+import type {
+  DocumentCheckSubmitRequest,
+  DocumentRequirementsResponse,
+  OcrExtractionPreviewResponse,
+} from "../types/documentChecks";
+import type { SupportedLocale } from "../types/enums";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+export class DocumentsApiError extends Error {
+  readonly status: number;
+  readonly retryable: boolean;
 
-export interface ExtractedItem {
-  label: string;
-  value: string;
-  confidence: "low" | "medium" | "high";
-  verified_against_catalogue: false;
-}
-
-export interface CandidateDocumentFact {
-  fact_key: string;
-  value: unknown;
-  value_type: "string" | "number" | "boolean" | "date" | "list";
-  confidence: "low" | "medium" | "high";
-  explicit_confirmation: false;
-}
-
-export interface DocumentAnalysisResponse {
-  check_id: string;
-  document_type: string;
-  readability: "clear" | "partial" | "unreadable";
-  recapture_guidance?: string | null;
-  summary_explanation: string;
-  relevant_text_excerpt: string;
-  scheme_or_service_mentions: string[];
-  extracted_dates: ExtractedItem[];
-  extracted_requirements: ExtractedItem[];
-  candidate_facts: CandidateDocumentFact[];
-  provider_used: "gemini" | "pypdf_fallback" | "unconfigured_fallback";
-  provider_error?: string | null;
-  notice: string;
-}
-
-export async function compressImageIfNeeded(file: File): Promise<File> {
-  if (!file.type.startsWith("image/") || file.size <= 350_000) {
-    return file;
+  constructor(status: number, message: string, retryable = false) {
+    super(message);
+    this.name = "DocumentsApiError";
+    this.status = status;
+    this.retryable = retryable;
   }
-  if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
-    return file;
-  }
+}
+
+async function parseDocumentsError(response: Response): Promise<DocumentsApiError> {
+  const retryable = response.status === 429 || response.status >= 500;
   try {
-    const bitmap = await createImageBitmap(file);
-    const maxDim = 1400;
-    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return file;
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, "image/jpeg", 0.8)
+    const payload = (await response.json()) as { message?: string; detail?: string };
+    return new DocumentsApiError(
+      response.status,
+      payload.message ?? payload.detail ?? `Document API request failed (${response.status})`,
+      retryable
     );
-    if (!blob || blob.size >= file.size) return file;
-    return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), {
-      type: "image/jpeg",
-    });
   } catch {
-    return file;
+    return new DocumentsApiError(
+      response.status,
+      `Document API request failed (${response.status})`,
+      retryable
+    );
   }
 }
 
-export async function analyzeDocumentUpload(
-  sessionId: string,
-  guestToken: string,
-  file: File,
-  locale: SupportedLocale
-): Promise<DocumentAnalysisResponse> {
-  const prepared = await compressImageIfNeeded(file);
+export async function fetchDocumentRequirements(options: {
+  sessionId: string;
+  guestToken: string;
+  schemeId?: string | null;
+  locale: SupportedLocale;
+  signal?: AbortSignal;
+}): Promise<DocumentRequirementsResponse> {
+  const qs = new URLSearchParams({ locale: options.locale });
+  if (options.schemeId) {
+    qs.set("scheme_id", options.schemeId);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/documents/requirements?${qs.toString()}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DocumentsApiError(0, "Unable to reach document readiness service. Please retry.", true);
+  }
+
+  if (!response.ok) {
+    throw await parseDocumentsError(response);
+  }
+  return (await response.json()) as DocumentRequirementsResponse;
+}
+
+export async function submitDocumentCheck(options: {
+  sessionId: string;
+  guestToken: string;
+  payload: DocumentCheckSubmitRequest;
+  signal?: AbortSignal;
+}): Promise<DocumentRequirementsResponse> {
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/documents/check`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      body: JSON.stringify(options.payload),
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DocumentsApiError(0, "Unable to save document check right now. Please retry.", true);
+  }
+
+  if (!response.ok) {
+    throw await parseDocumentsError(response);
+  }
+  return (await response.json()) as DocumentRequirementsResponse;
+}
+
+export async function extractDocumentOcrPreview(options: {
+  sessionId: string;
+  guestToken: string;
+  documentTypeId: string;
+  file: File;
+  signal?: AbortSignal;
+}): Promise<OcrExtractionPreviewResponse> {
   const form = new FormData();
-  form.append("file", prepared);
-  form.append("session_id", sessionId);
-  form.append("locale", locale);
+  form.append("document_type_id", options.documentTypeId);
+  form.append("file", options.file, options.file.name);
 
-  const resp = await fetch(`${API_BASE}/api/v1/documents/analyze`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-    body: form,
-  });
-  if (!resp.ok) {
-    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
-    throw new Error(err.detail ?? `Document analysis failed (${resp.status})`);
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/documents/ocr-extract`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      body: form,
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DocumentsApiError(0, "Unable to run local OCR extraction right now.", true);
   }
-  return (await resp.json()) as DocumentAnalysisResponse;
-}
 
-export async function confirmDocumentFacts(
-  sessionId: string,
-  guestToken: string,
-  facts: Array<{
-    fact_key: string;
-    value: unknown;
-    value_type: "string" | "number" | "boolean" | "date" | "list";
-  }>
-): Promise<EligibilitySummaryResponse> {
-  const resp = await fetch(`${API_BASE}/api/v1/documents/confirm`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-    body: JSON.stringify({
-      session_id: sessionId,
-      facts,
-      explicit_confirmation: true,
-    }),
-  });
-  if (!resp.ok) {
-    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
-    throw new Error(err.detail ?? `Confirmation failed (${resp.status})`);
+  if (!response.ok) {
+    throw await parseDocumentsError(response);
   }
-  return (await resp.json()) as EligibilitySummaryResponse;
+  return (await response.json()) as OcrExtractionPreviewResponse;
 }
 
-export type DocStatus =
-  | "AVAILABLE"
-  | "MISSING"
-  | "CONDITIONAL"
-  | "NEEDS_VERIFICATION"
-  | "NOT_APPLICABLE";
-
-export interface DocumentMemberStatus {
-  doc_type_id: string;
-  title: Record<string, string>;
-  category: string;
-  is_mandatory: boolean;
-  status: DocStatus;
-  issuing_service_id?: string | null;
-  generated_during_application: boolean;
-  reason: string;
-}
-
-export interface DocumentGroupEvaluation {
-  group_id: string;
-  logic: "ALL" | "ANY";
-  title: Record<string, string>;
-  group_satisfied: boolean;
-  members: DocumentMemberStatus[];
-}
-
-export interface ResolutionStep {
-  step_order: number;
-  service_id: string;
-  title: Record<string, string>;
-  edge_type: string;
-  resolves_doc_type_ids: string[];
-  service_available: boolean;
-  official_channels: string[];
-  requirements: string[];
-  fees?: Record<string, unknown> | null;
-  processing_time?: Record<string, unknown> | null;
-  unavailable_reason?: string | null;
-}
-
-export interface DocumentChecklistResponse {
-  session_id: string;
-  target_type: "scheme" | "service";
-  target_id: string;
-  target_title: Record<string, string>;
-  groups: DocumentGroupEvaluation[];
-  summary_counts: Record<string, number>;
-  resolution_timeline: ResolutionStep[];
-  cycle_detected: boolean;
-  cycle_warnings: string[];
-  notice: string;
-}
-
-export async function fetchDocumentChecklist(
-  sessionId: string,
-  guestToken: string,
-  targetType?: "scheme" | "service",
-  targetId?: string
-): Promise<DocumentChecklistResponse> {
-  const params = new URLSearchParams({ session_id: sessionId });
-  if (targetType) params.set("target_type", targetType);
-  if (targetId) params.set("target_id", targetId);
-  const resp = await fetch(`${API_BASE}/api/v1/documents/checklist?${params.toString()}`, {
-    headers: {
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-  });
-  if (!resp.ok) {
-    throw new Error(`Failed to load document checklist (${resp.status})`);
+export async function fetchDocumentDependencyResolution(options: {
+  sessionId: string;
+  guestToken: string;
+  schemeId?: string | null;
+  locale: SupportedLocale;
+  signal?: AbortSignal;
+}): Promise<DependencyResolutionResponse> {
+  const qs = new URLSearchParams({ locale: options.locale });
+  if (options.schemeId) {
+    qs.set("scheme_id", options.schemeId);
   }
-  return (await resp.json()) as DocumentChecklistResponse;
-}
 
-export async function updateDocumentPossession(
-  sessionId: string,
-  guestToken: string,
-  payload: {
-    doc_type_id: string;
-    possession_status: "AVAILABLE" | "MISSING" | "NEEDS_VERIFICATION";
-    target_type?: "scheme" | "service";
-    target_id?: string;
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/documents/resolution?${qs.toString()}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DocumentsApiError(
+      0,
+      "Unable to reach document dependency resolution service. Please retry.",
+      true
+    );
   }
-): Promise<DocumentChecklistResponse> {
-  const resp = await fetch(`${API_BASE}/api/v1/documents/possession`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-    body: JSON.stringify({ session_id: sessionId, ...payload }),
-  });
-  if (!resp.ok) {
-    throw new Error(`Failed to update document status (${resp.status})`);
+
+  if (!response.ok) {
+    throw await parseDocumentsError(response);
   }
-  return (await resp.json()) as DocumentChecklistResponse;
+  return (await response.json()) as DependencyResolutionResponse;
 }

@@ -1,154 +1,133 @@
-"""Application configuration driven by environment variables."""
+"""Application configuration loaded from environment variables."""
 
-import json
 from functools import lru_cache
 from pathlib import Path
-from typing import FrozenSet, List, Optional
-
-from pydantic import Field
+from typing import Literal
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-FORBIDDEN_LEGACY_PROJECT_IDS = frozenset({"jansetu-ai-6bbcb"})
-
-
-class ConfigurationError(RuntimeError):
-    """Raised when Firebase or runtime configuration fails safety validation."""
+ROOT_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
-    """Runtime configuration for JANSETU AI 2.0 backend."""
-
-    app_name: str = Field(default="JANSETU AI 2.0")
-    app_version: str = Field(default="2.0.0")
-    app_env: str = Field(default="development")
-    api_v1_prefix: str = Field(default="/api/v1")
-
-    frontend_origins: str = Field(
-        default="http://localhost:5173,http://127.0.0.1:5173"
-    )
-
-    firebase_project_id: str = Field(default="")
-    google_application_credentials: str = Field(default="")
-    firestore_emulator_host: str = Field(default="")
-
-    catalogue_cache_ttl_seconds: int = Field(default=60, ge=0)
-    catalogue_cache_max_entries: int = Field(default=512, ge=1)
-
-    # Publication governance. No reviewer is authorized until explicitly configured.
-    authorized_reviewer_ids: str = Field(default="")
-    source_max_age_days: int = Field(default=90, ge=1)
-
-    # Sarvam AI Speech (server-side only; never exposed to frontend)
-    sarvam_api_key: str = Field(default="")
-    sarvam_base_url: str = Field(default="https://api.sarvam.ai")
-    sarvam_stt_model: str = Field(default="saaras:v4")
-    sarvam_tts_model: str = Field(default="bulbul:v3")
-    sarvam_timeout_seconds: float = Field(default=15.0, ge=1.0)
-    speech_max_audio_bytes: int = Field(default=2_097_152, ge=1024)
-    speech_max_duration_seconds: int = Field(default=30, ge=1, le=30)
-    speech_max_tts_chars: int = Field(default=1000, ge=10, le=2500)
-
-    # LLM Intent Extraction (server-side only)
-    gemini_api_key: str = Field(default="")
-    gemini_model: str = Field(default="gemini-3.5-flash-lite")
-    sarvam_llm_model: str = Field(default="sarvam-105b-conversations")
-    llm_timeout_seconds: float = Field(default=10.0, ge=1.0)
-    document_max_upload_bytes: int = Field(default=5_242_880, ge=1024)
-    document_timeout_seconds: float = Field(default=20.0, ge=1.0)
+    """Runtime settings for JANSETU AI backend."""
 
     model_config = SettingsConfigDict(
-        env_file=(str(REPO_ROOT / ".env"), ".env"),
+        env_file=str(ROOT_ENV_PATH),
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
-    @property
-    def cors_origins(self) -> List[str]:
-        """Parse comma-separated allowed CORS origins."""
-        return [
-            origin.strip()
-            for origin in self.frontend_origins.split(",")
-            if origin.strip()
-        ]
+    app_name: str = "JANSETU AI"
+    app_version: str = "0.1.0"
+    app_env: str = "development"
+    log_level: str = "INFO"
+    demo_mode: bool = False
+
+    default_locale: str = "mr-IN"
+    supported_locales: tuple[str, ...] = (
+        "mr-IN",
+        "hi-IN",
+        "en-IN",
+        "bn-IN",
+        "te-IN",
+        "ta-IN",
+        "gu-IN",
+    )
+    voice_enabled: bool = True
+    ocr_enabled: bool = False
+    max_document_upload_bytes: int = 5 * 1024 * 1024
+
+    frontend_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    # Firebase / Cloud Firestore (never expose credentials to clients)
+    firebase_project_id: str | None = None
+    google_application_credentials: str | None = None
+    firestore_emulator_host: str | None = None
+
+    @field_validator(
+        "firebase_project_id",
+        "google_application_credentials",
+        "firestore_emulator_host",
+        mode="before",
+    )
+    @classmethod
+    def _empty_str_to_none(cls, value: object) -> object:
+        """Normalize empty environment strings to None."""
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped if stripped else None
+        return value
+
+    # AI provider config (server-only; reserved for subsequent prompts)
+    llm_provider: str = "sarvam"
+    sarvam_api_key: SecretStr | None = None
+    sarvam_stt_model: str = "saaras:v4"
+    sarvam_tts_model: str = "bulbul:v4-flash"
+    sarvam_chat_model: str = "sarvam-105b"
+    gemini_api_key: SecretStr | None = None
+    gemini_chat_model: str = "gemini-3.5-flash-lite"
+
+    def validate_production_cors(self) -> None:
+        """Enforce explicit HTTPS CORS origins in production without wildcard openness."""
+        if self.app_env.strip().lower() == "production":
+            origins = self.cors_origins
+            if not origins:
+                raise ValueError("FRONTEND_ORIGINS must specify explicit HTTPS origins in production.")
+            for origin in origins:
+                if origin == "*" or not origin.startswith("https://"):
+                    raise ValueError(
+                        f"Production FRONTEND_ORIGINS requires explicit HTTPS origins (invalid: '{origin}')."
+                    )
 
     @property
-    def authorized_reviewers(self) -> FrozenSet[str]:
-        """Parse the comma-separated reviewer allowlist (empty means nobody)."""
-        return frozenset(
-            item.strip()
-            for item in self.authorized_reviewer_ids.split(",")
-            if item.strip()
+    def cors_origins(self) -> list[str]:
+        """Parse comma-separated allowed CORS origins."""
+        return [origin.strip() for origin in self.frontend_origins.split(",") if origin.strip()]
+
+    @property
+    def firestore_configured(self) -> bool:
+        """Return whether Firebase project, credential file, or emulator configuration is present."""
+        return bool(
+            self.firebase_project_id
+            or self.google_application_credentials
+            or self.firestore_emulator_host
         )
 
     @property
-    def is_emulator(self) -> bool:
-        """Return True when configured to use the isolated Firestore Emulator."""
-        return bool(self.firestore_emulator_host.strip())
-
-    def resolved_credentials_path(self) -> Optional[Path]:
-        """Resolve GOOGLE_APPLICATION_CREDENTIALS relative to repo root if needed."""
-        raw = self.google_application_credentials.strip()
-        if not raw:
+    def resolved_credentials_path(self) -> Path | None:
+        """Resolve GOOGLE_APPLICATION_CREDENTIALS relative to CWD or repo root without exposing it."""
+        if not self.google_application_credentials:
             return None
-        candidate = Path(raw)
-        if not candidate.is_absolute():
-            candidate = REPO_ROOT / candidate
-        return candidate.resolve()
+        candidate = Path(self.google_application_credentials)
+        if candidate.is_file() or candidate.is_absolute():
+            return candidate
+        root_relative = ROOT_ENV_PATH.parent / candidate
+        return root_relative if root_relative.is_file() else candidate
 
-    def effective_project_id(self) -> str:
-        """Return the active Firebase project ID for emulator or live mode."""
-        configured = self.firebase_project_id.strip()
-        if configured:
-            return configured
-        if self.is_emulator:
-            return "demo-codeclash-2026"
-        return ""
+    @property
+    def firestore_auth_mode(self) -> Literal["none", "emulator", "service_account", "adc"]:
+        """Return non-secret Firestore authentication mode."""
+        if self.firestore_emulator_host:
+            return "emulator"
+        if self.google_application_credentials:
+            return "service_account"
+        if self.firebase_project_id:
+            return "adc"
+        return "none"
 
-    def validate_firebase_config(self) -> None:
-        """Fail-closed validation preventing emulator-in-prod or legacy project leaks."""
-        project_id = self.firebase_project_id.strip()
-        if project_id in FORBIDDEN_LEGACY_PROJECT_IDS:
-            raise ConfigurationError(
-                f"Legacy project '{project_id}' is forbidden in JANSETU AI 2.0."
-            )
+    @property
+    def sarvam_configured(self) -> bool:
+        """Return whether a Sarvam API key is configured without exposing it."""
+        return bool(self.sarvam_api_key and self.sarvam_api_key.get_secret_value().strip())
 
-        if self.app_env == "production" and self.is_emulator:
-            raise ConfigurationError(
-                "FIRESTORE_EMULATOR_HOST must not be set when APP_ENV=production."
-            )
-
-        if self.is_emulator:
-            return
-
-        creds_path = self.resolved_credentials_path()
-        if creds_path is None:
-            return
-
-        if not creds_path.is_file():
-            raise ConfigurationError(
-                "Configured GOOGLE_APPLICATION_CREDENTIALS file does not exist."
-            )
-
-        try:
-            data = json.loads(creds_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise ConfigurationError(
-                "Configured GOOGLE_APPLICATION_CREDENTIALS is not valid JSON."
-            ) from exc
-
-        cred_project = str(data.get("project_id", "")).strip()
-        if cred_project in FORBIDDEN_LEGACY_PROJECT_IDS:
-            raise ConfigurationError(
-                f"Legacy project credentials '{cred_project}' are forbidden."
-            )
-        if project_id and cred_project and cred_project != project_id:
-            raise ConfigurationError(
-                "GOOGLE_APPLICATION_CREDENTIALS project_id does not match FIREBASE_PROJECT_ID."
-            )
+    @property
+    def gemini_configured(self) -> bool:
+        """Return whether a Gemini API key is configured without exposing it."""
+        return bool(self.gemini_api_key and self.gemini_api_key.get_secret_value().strip())
 
 
-@lru_cache(maxsize=1)
+@lru_cache
 def get_settings() -> Settings:
-    """Return cached application settings."""
+    """Return cached application settings instance."""
     return Settings()

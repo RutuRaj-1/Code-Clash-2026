@@ -1,138 +1,184 @@
-"""Session-protected application planning, task progress, and follow-up APIs."""
+"""Authenticated personalized application planner endpoints."""
 
-from __future__ import annotations
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 
-from typing import Literal, Optional
-
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
-from pydantic import BaseModel, Field
-
-from app.repositories.firestore_repo import FirestoreRepository
-from app.schemas.session import PlanStatus
-from app.services.planner_service import (
-    ApplicationPlannerService,
-    HelperShareSummary,
-    PlanBundleResponse,
-    TaskDisplayStatus,
+from app.api.v1.eligibility import _verify_session_and_rate_limit, get_eligibility_rate_limiter
+from app.api.v1.sessions import _extract_guest_token, get_session_service
+from app.config import Settings, get_settings
+from app.exceptions import (
+    DocumentNotFoundError,
+    FirestoreNotConfiguredError,
+    FirestoreUnavailableError,
+    RepositoryAccessError,
 )
+from app.repositories.firebase_client import FirestoreClientManager
+from app.repositories.firestore import FirestoreRepository
+from app.schemas.enums import SupportedLocale
+from app.schemas.planner import (
+    PlanGenerateRequest,
+    PlanResponse,
+    PlanTaskUpdateRequest,
+)
+from app.security.boundary import validate_identifier
+from app.services.planner import ApplicationPlannerService, PlanRevisionConflictError
+from app.services.rate_limit import SessionRateLimiter
 from app.services.session_service import GuestSessionService
 
-router = APIRouter(prefix="/plans", tags=["plans"])
+router = APIRouter()
 
 
-class GeneratePlanRequest(BaseModel):
-    session_id: Optional[str] = None
-    target_type: Literal["scheme", "service"] = "scheme"
-    target_id: Optional[str] = None
-    regenerate: bool = False
+def get_planner_service(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+) -> ApplicationPlannerService:
+    """Resolve Firestore-backed personalized application planner service."""
+    manager: FirestoreClientManager = request.app.state.firestore_manager
+    return ApplicationPlannerService(FirestoreRepository(manager), settings)
 
 
-class UpdateTaskRequest(BaseModel):
-    session_id: Optional[str] = None
-    status: TaskDisplayStatus
+@router.post(
+    "/plans/generate",
+    response_model=PlanResponse,
+    summary="Idempotently generate or reconcile personalized application roadmap",
+)
+async def generate_application_plan(
+    payload: PlanGenerateRequest | None = None,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    planner_service: ApplicationPlannerService = Depends(get_planner_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> PlanResponse:
+    """Build or refresh version-linked application plan combining eligibility & document readiness."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
+    )
+    req = payload or PlanGenerateRequest()
+    if req.scheme_id is not None:
+        try:
+            validate_identifier(req.scheme_id, "scheme_id")
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+            ) from exc
 
-
-class FollowUpStatusRequest(BaseModel):
-    session_id: Optional[str] = None
-    status: PlanStatus
-    reference_number: Optional[str] = Field(default=None, max_length=64)
-
-
-def _get_session_service() -> GuestSessionService:
-    return GuestSessionService(FirestoreRepository())
-
-
-def _get_planner_service() -> ApplicationPlannerService:
-    return ApplicationPlannerService(FirestoreRepository(), allow_synthetic_in_tests=False)
-
-
-def _extract_bearer(authorization: Optional[str]) -> Optional[str]:
-    if not authorization:
-        return None
-    parts = authorization.strip().split(" ", 1)
-    if len(parts) == 2 and parts[0].lower() == "bearer":
-        return parts[1].strip()
-    return None
-
-
-def _require_sid(body_id: Optional[str], header_id: Optional[str]) -> str:
-    sid = body_id or header_id
-    if not sid:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Active session_id is required.",
+    try:
+        return planner_service.generate_plan(
+            session_doc=verified_session,
+            context=scoped_context,
+            scheme_id=req.scheme_id,
+            locale=req.locale or verified_session.locale,
+            force_regenerate=req.force_regenerate,
+            idempotency_key=idempotency_key,
         )
-    return sid
+    except RepositoryAccessError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except PlanRevisionConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Application planner datastore is currently unavailable.",
+        ) from exc
 
 
-@router.post("/generate", response_model=PlanBundleResponse)
-def generate_plan(
-    req: GeneratePlanRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    planner: ApplicationPlannerService = Depends(_get_planner_service),
-) -> PlanBundleResponse:
-    sid = _require_sid(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return planner.generate_plan(
-        session,
-        target_type=req.target_type,
-        target_id=req.target_id,
-        regenerate=req.regenerate,
+@router.get(
+    "/plans/current",
+    response_model=PlanResponse,
+    summary="Retrieve active personalized application plan, recomputing on upstream state changes",
+)
+async def get_current_application_plan(
+    locale: SupportedLocale | None = None,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    planner_service: ApplicationPlannerService = Depends(get_planner_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> PlanResponse:
+    """Return active session plan, automatically reconciling eligibility/doc/version changes."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
     )
+    try:
+        return planner_service.get_current_plan(
+            session_doc=verified_session,
+            context=scoped_context,
+            locale=locale or verified_session.locale,
+        )
+    except RepositoryAccessError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except PlanRevisionConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Application planner datastore is currently unavailable.",
+        ) from exc
 
 
-@router.get("/current", response_model=PlanBundleResponse)
-def get_current_plan(
-    session_id: Optional[str] = Query(default=None),
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    planner: ApplicationPlannerService = Depends(_get_planner_service),
-) -> PlanBundleResponse:
-    sid = _require_sid(session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return planner.get_current_plan(session)
-
-
-@router.patch("/tasks/{task_id}", response_model=PlanBundleResponse)
-def update_plan_task(
+@router.patch(
+    "/plans/{plan_id}/tasks/{task_id}",
+    response_model=PlanResponse,
+    summary="Confirm or update progress on a plan task with optimistic revision concurrency",
+)
+async def update_plan_task(
+    plan_id: str,
     task_id: str,
-    req: UpdateTaskRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    planner: ApplicationPlannerService = Depends(_get_planner_service),
-) -> PlanBundleResponse:
-    sid = _require_sid(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return planner.update_task_status(session, task_id, req.status)
+    payload: PlanTaskUpdateRequest,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    planner_service: ApplicationPlannerService = Depends(get_planner_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> PlanResponse:
+    """Enforce session ownership, revision check, explicit confirmation, and prerequisite order."""
+    try:
+        validate_identifier(plan_id, "plan_id")
+        validate_identifier(task_id, "task_id")
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
 
-
-@router.post("/follow-up", response_model=PlanBundleResponse)
-def record_follow_up(
-    req: FollowUpStatusRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    planner: ApplicationPlannerService = Depends(_get_planner_service),
-) -> PlanBundleResponse:
-    sid = _require_sid(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return planner.record_status_event(
-        session, status_value=req.status, reference_number=req.reference_number
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
     )
-
-
-@router.get("/share", response_model=HelperShareSummary)
-def get_helper_share(
-    session_id: Optional[str] = Query(default=None),
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    planner: ApplicationPlannerService = Depends(_get_planner_service),
-) -> HelperShareSummary:
-    sid = _require_sid(session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return planner.get_helper_share_summary(session)
+    try:
+        return planner_service.update_task(
+            session_doc=verified_session,
+            context=scoped_context,
+            plan_id=plan_id,
+            task_id=task_id,
+            expected_revision=payload.expected_revision,
+            next_status=payload.status,
+            explicit_confirmation=payload.explicit_confirmation,
+            locale=payload.locale or verified_session.locale,
+        )
+    except RepositoryAccessError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except PlanRevisionConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Application planner datastore is currently unavailable.",
+        ) from exc
