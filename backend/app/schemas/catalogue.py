@@ -1,252 +1,296 @@
-"""Pydantic v2 schemas for Schemes, GovernmentServices, Sources, and Versions."""
+"""Firestore catalogue, source, scheme, localization, and question schemas."""
 
-from datetime import datetime
-from enum import Enum
-from typing import Dict, List, Literal, Optional
+from datetime import date, datetime
+import re
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from pydantic import BaseModel, Field, HttpUrl, model_validator
+from app.schemas.enums import (
+    ApplicationChannel,
+    ApprovalState,
+    BeneficiaryType,
+    CoverageStatus,
+    DomainSlug,
+    FactValueType,
+    JurisdictionLevel,
+    RuleCoverageLevel,
+    SensitivityLevel,
+    SupportedLocale,
+)
+from app.security.boundary import validate_identifier
 
-from app.domain.taxonomy import SECTORS, SUPPORTED_LOCALES
-
-VALID_SECTOR_IDS = frozenset(sector.id for sector in SECTORS)
-VALID_LOCALE_CODES = frozenset(SUPPORTED_LOCALES)
-
-
-class LifecycleStatus(str, Enum):
-    """Publication lifecycle states for schemes, services, and versions."""
-
-    DRAFT = "DRAFT"
-    REVIEWED_DISCOVERY = "REVIEWED_DISCOVERY"
-    WORKFLOW_READY = "WORKFLOW_READY"
-    STALE = "STALE"
-    ARCHIVED = "ARCHIVED"
-
-
-class TranslationStatus(str, Enum):
-    VERIFIED = "verified"
-    MACHINE_TRANSLATED = "machine_translated"
-    PENDING = "pending"
+_STATE_CODE_RE = re.compile(r"^[A-Z]{2}$")
+_HTTP_URL_RE = re.compile(r"^https?://[^\s/$.?#].[^\s]*$", re.IGNORECASE)
 
 
-class LocalizedText(BaseModel):
-    """Multilingual text map with explicit translation verification status."""
+def _validate_http_url(value: str | None, field_name: str) -> str | None:
+    if value is None:
+        return None
+    if not _HTTP_URL_RE.fullmatch(value.strip()):
+        raise ValueError(f"{field_name} must be a valid http(s) URL.")
+    return value.strip()
 
-    translations: Dict[str, str] = Field(..., min_length=1)
-    translation_status: Dict[str, TranslationStatus] = Field(default_factory=dict)
+
+class JurisdictionSpec(BaseModel):
+    """Explicit jurisdiction scope separating central, state, and district applicability."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    level: JurisdictionLevel
+    state_codes: list[str] = Field(default_factory=list)
+    district_codes: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def validate_locales(self) -> "LocalizedText":
-        for locale in self.translations:
-            if locale not in VALID_LOCALE_CODES:
-                raise ValueError(f"Unsupported locale code: '{locale}'.")
+    def _validate_jurisdiction(self) -> "JurisdictionSpec":
+        for code in self.state_codes:
+            if not _STATE_CODE_RE.fullmatch(code):
+                raise ValueError(f"Invalid two-letter state code: {code}")
+        for dcode in self.district_codes:
+            validate_identifier(dcode, "district_code")
+
+        if self.level == "state" and not self.state_codes:
+            raise ValueError("State-level jurisdiction requires at least one state_code.")
+        if self.level == "district" and (not self.state_codes or not self.district_codes):
+            raise ValueError("District-level jurisdiction requires state_codes and district_codes.")
         return self
 
 
-class SourceVerificationStatus(str, Enum):
-    PENDING = "PENDING"
-    APPROVED = "APPROVED"
-    REJECTED = "REJECTED"
-    EXPIRED = "EXPIRED"
+class BenefitSummary(BaseModel):
+    """Structured benefit summary grounded in verified scheme sources."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    benefit_type: str = Field(min_length=1, max_length=64)
+    amount_inr: float | None = Field(default=None, ge=0)
+    amount_description: dict[SupportedLocale, str] = Field(default_factory=dict)
+    recurring: bool = False
 
 
-class SnapshotStatus(str, Enum):
-    LIVE_VERIFIED = "live_verified"
-    CURATED_CHECKSUM_PENDING_LIVE_SNAPSHOT = "curated_checksum_pending_live_snapshot"
-    BLOCKED_ROBOTS_CAPTCHA = "blocked_robots_captcha"
-    INACCESSIBLE = "inaccessible"
+class DomainDoc(BaseModel):
+    """Firestore `domains` collection document (one of the five core sectors)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: DomainSlug
+    slug: DomainSlug
+    name: dict[SupportedLocale, str]
+    display_order: int = Field(ge=1, le=10)
+
+    @model_validator(mode="after")
+    def _validate_domain(self) -> "DomainDoc":
+        if self.id != self.slug:
+            raise ValueError("Domain id must equal slug.")
+        for locale in ("mr-IN", "hi-IN", "en-IN"):
+            if not self.name.get(locale, "").strip():
+                raise ValueError(f"Domain name missing for locale {locale}.")
+        return self
 
 
-class SourceRecord(BaseModel):
-    """Official primary source metadata."""
+class SourceVersionDoc(BaseModel):
+    """Firestore `source_versions` collection document tracking reviewed evidence."""
 
-    source_id: str = Field(..., min_length=3, max_length=120)
-    authority: str = Field(..., min_length=2, max_length=200)
-    official_url: HttpUrl
-    source_type: Literal["portal", "gazette", "pib", "gr", "guidelines"]
-    verification_status: SourceVerificationStatus = SourceVerificationStatus.PENDING
-    is_synthetic: bool = False
+    model_config = ConfigDict(extra="forbid")
 
-
-class SourceVersion(BaseModel):
-    """Immutable snapshot of an official source."""
-
-    source_version_id: str = Field(..., min_length=3, max_length=140)
-    source_id: str = Field(..., min_length=3, max_length=120)
-    content_sha256: str = Field(..., min_length=64, max_length=64)
+    id: str = Field(min_length=1, max_length=128)
+    source_id: str = Field(min_length=1, max_length=128)
+    version: int = Field(ge=1)
+    url: str = Field(min_length=8, max_length=2048)
+    publisher: str = Field(min_length=1, max_length=256)
+    document_title: str = Field(min_length=1, max_length=512)
+    evidence_locator: str = Field(min_length=1, max_length=512)
+    checksum: str = Field(min_length=8, max_length=128)
     retrieved_at: datetime
-    effective_from: Optional[datetime] = None
-    effective_until: Optional[datetime] = None
-    snapshot_status: SnapshotStatus
+    reviewed_at: datetime | None = None
+    reviewer_id: str | None = Field(default=None, max_length=128)
+    effective_from: date | None = None
+    effective_to: date | None = None
+    approval_state: ApprovalState = "DRAFT"
+    supersedes_id: str | None = Field(default=None, max_length=128)
     is_synthetic: bool = False
 
-
-class JurisdictionScope(BaseModel):
-    level: Literal["central", "state", "ut", "joint"]
-    state_code: str = Field(default="ALL", min_length=2, max_length=10)
-
-
-class BenefitDetail(BaseModel):
-    """Scheme benefit summary; unknown amounts must remain explicitly unknown."""
-
-    benefit_type: Literal[
-        "cash_transfer", "subsidy", "scholarship", "insurance", "credit", "in_kind", "unknown"
-    ]
-    amount_inr: Optional[float] = Field(default=None, ge=0)
-    amount_status: Literal["published", "varies", "unknown"] = "unknown"
-    unknown_reason: Optional[str] = None
-    summary: LocalizedText
+    @field_validator("url")
+    @classmethod
+    def _check_url(cls, value: str) -> str:
+        checked = _validate_http_url(value, "url")
+        assert checked is not None
+        return checked
 
     @model_validator(mode="after")
-    def check_unknown_explicitness(self) -> "BenefitDetail":
-        if self.amount_status == "published" and self.amount_inr is None:
-            raise ValueError("Published benefit amount_inr must be provided.")
-        if self.amount_status == "unknown" and self.amount_inr is not None:
-            raise ValueError("Unknown benefit cannot carry a numeric amount_inr.")
+    def _validate_source_version(self) -> "SourceVersionDoc":
+        validate_identifier(self.id, "source_version.id")
+        validate_identifier(self.source_id, "source_id")
+        if self.supersedes_id:
+            validate_identifier(self.supersedes_id, "supersedes_id")
+            if self.supersedes_id == self.id:
+                raise ValueError("supersedes_id cannot reference itself.")
+        if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
+            raise ValueError("effective_to cannot precede effective_from.")
+        if self.approval_state == "APPROVED":
+            if self.is_synthetic:
+                raise ValueError("Synthetic source records cannot be APPROVED.")
+            if self.reviewed_at is None or not (self.reviewer_id and self.reviewer_id.strip()):
+                raise ValueError("APPROVED source_version requires reviewed_at and reviewer_id.")
         return self
 
 
-class ApplicationChannel(str, Enum):
-    OFFICIAL_PORTAL = "official_portal"
-    CSC_ASSISTED = "csc_assisted"
-    BANK = "bank"
-    INSTITUTION = "institution"
-    OFFLINE = "offline"
-    HYBRID = "hybrid"
+class SchemeDoc(BaseModel):
+    """Firestore `schemes` collection document representing canonical scheme identity."""
 
+    model_config = ConfigDict(extra="forbid")
 
-class ApplicationStepDoc(BaseModel):
-    step_number: int = Field(..., ge=1)
-    step_id: str = Field(..., min_length=3, max_length=100)
-    title: LocalizedText
-    description: LocalizedText
-    channel: ApplicationChannel
-    portal_url: Optional[HttpUrl] = None
-    required_doc_group_ids: List[str] = Field(default_factory=list)
-
-
-class Scheme(BaseModel):
-    """Canonical government scheme record (capacity: 350 across 7 sectors)."""
-
-    scheme_id: str = Field(..., min_length=3, max_length=120)
-    canonical_slug: str = Field(..., min_length=3, max_length=140)
-    sector: str
-    title: LocalizedText
-    short_description: LocalizedText
-    jurisdiction: JurisdictionScope
-    beneficiaries: List[
-        Literal[
-            "individual",
-            "household",
-            "senior_citizen",
-            "student",
-            "woman",
-            "farmer",
-            "business",
-            "artisan",
-            "shg_collective",
-            "disabled",
-        ]
-    ] = Field(..., min_length=1)
-    benefits: BenefitDetail
-    eligibility_summary: LocalizedText
-    rule_group_id: Optional[str] = None
-    document_group_ids: List[str] = Field(default_factory=list)
-    application_channels: List[ApplicationChannel] = Field(..., min_length=1)
-    official_portal_url: Optional[HttpUrl] = None
-    deadline_status: Literal["published", "ongoing", "closed", "unknown"] = "unknown"
-    deadline_date: Optional[datetime] = None
-    application_steps: List[ApplicationStepDoc] = Field(default_factory=list)
-    active_version_id: str = Field(..., min_length=3, max_length=140)
-    source_version_ids: List[str] = Field(..., min_length=1)
-    lifecycle_status: LifecycleStatus = LifecycleStatus.DRAFT
-    last_reviewed_at: Optional[datetime] = None
+    id: str = Field(min_length=1, max_length=128)
+    canonical_slug: str = Field(min_length=1, max_length=128)
+    primary_domain_id: DomainSlug
+    secondary_tags: list[str] = Field(default_factory=list)
+    beneficiary_type: BeneficiaryType
+    active_version_id: str | None = Field(default=None, max_length=128)
     is_synthetic: bool = False
 
     @model_validator(mode="after")
-    def validate_sector_and_deadline(self) -> "Scheme":
-        if self.sector not in VALID_SECTOR_IDS:
-            raise ValueError(f"Invalid sector '{self.sector}'. Must be one of {sorted(VALID_SECTOR_IDS)}.")
-        if self.deadline_status == "published" and self.deadline_date is None:
-            raise ValueError("Published deadline_status requires deadline_date.")
+    def _validate_scheme(self) -> "SchemeDoc":
+        validate_identifier(self.id, "scheme.id")
+        validate_identifier(self.canonical_slug, "canonical_slug")
+        if self.active_version_id is not None:
+            validate_identifier(self.active_version_id, "active_version_id")
         return self
 
 
-class SchemeVersion(BaseModel):
-    """Immutable versioned snapshot of a Scheme."""
+class SchemeVersionDoc(BaseModel):
+    """Firestore `scheme_versions` collection document (immutable once published)."""
 
-    scheme_version_id: str = Field(..., min_length=3, max_length=140)
-    scheme_id: str = Field(..., min_length=3, max_length=120)
-    version_number: int = Field(..., ge=1)
-    lifecycle_status: LifecycleStatus
-    source_version_ids: List[str] = Field(..., min_length=1)
-    created_at: datetime
-    reviewer_id: Optional[str] = None
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    scheme_id: str = Field(min_length=1, max_length=128)
+    revision: int = Field(ge=1)
+    official_name: str = Field(min_length=1, max_length=512)
+    aliases: dict[SupportedLocale, list[str]] = Field(default_factory=dict)
+    jurisdiction: JurisdictionSpec
+    beneficiary_type: BeneficiaryType
+    coverage_status: CoverageStatus = "DRAFT"
+    coverage_level: RuleCoverageLevel = "incomplete"
+    application_channel: ApplicationChannel
+    official_url: str | None = Field(default=None, max_length=2048)
+    benefit: BenefitSummary
+    effective_from: date | None = None
+    effective_to: date | None = None
+    application_deadline: date | None = None
+    processing_time_text: dict[SupportedLocale, str] = Field(default_factory=dict)
+    issuing_authority: str = Field(min_length=1, max_length=256)
+    source_version_ids: list[str] = Field(default_factory=list)
+    published_at: datetime | None = None
+    is_immutable: bool = False
     is_synthetic: bool = False
 
-
-class ServiceFeeInfo(BaseModel):
-    fee_inr: Optional[float] = Field(default=None, ge=0)
-    fee_status: Literal["published", "free", "varies", "unknown"] = "unknown"
-    unknown_reason: Optional[str] = None
+    @field_validator("official_url")
+    @classmethod
+    def _check_official_url(cls, value: str | None) -> str | None:
+        return _validate_http_url(value, "official_url")
 
     @model_validator(mode="after")
-    def validate_fee(self) -> "ServiceFeeInfo":
-        if self.fee_status == "published" and self.fee_inr is None:
-            raise ValueError("Published fee_status requires fee_inr.")
-        if self.fee_status == "unknown" and self.fee_inr is not None:
-            raise ValueError("Unknown fee_status cannot specify fee_inr.")
+    def _validate_version(self) -> "SchemeVersionDoc":
+        validate_identifier(self.id, "scheme_version.id")
+        validate_identifier(self.scheme_id, "scheme_id")
+        for sid in self.source_version_ids:
+            validate_identifier(sid, "source_version_id")
+        if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
+            raise ValueError("effective_to cannot precede effective_from.")
+
+        if self.coverage_status in ("REVIEWED_DISCOVERY", "WORKFLOW_READY"):
+            if self.is_synthetic:
+                raise ValueError(
+                    "Synthetic records cannot have REVIEWED_DISCOVERY or WORKFLOW_READY status."
+                )
+            if not self.source_version_ids:
+                raise ValueError(
+                    "Published scheme versions require at least one source_version_id."
+                )
+
+        if self.coverage_status == "WORKFLOW_READY":
+            if self.coverage_level != "complete":
+                raise ValueError("WORKFLOW_READY scheme versions require coverage_level='complete'.")
+            if self.application_channel == "official_portal" and not self.official_url:
+                raise ValueError("WORKFLOW_READY portal schemes require an official_url.")
+
         return self
 
 
-class ProcessingTimeInfo(BaseModel):
-    min_days: Optional[int] = Field(default=None, ge=0)
-    max_days: Optional[int] = Field(default=None, ge=0)
-    timeline_status: Literal["published", "varies", "unknown"] = "unknown"
-    unknown_reason: Optional[str] = None
+class SchemeLocalizationDoc(BaseModel):
+    """Firestore `scheme_localizations` document storing locale-specific reviewed copy."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    scheme_version_id: str = Field(min_length=1, max_length=128)
+    locale: SupportedLocale
+    title: str = Field(min_length=1, max_length=512)
+    summary: str = Field(min_length=1, max_length=4000)
+    eligibility_overview: str = Field(min_length=1, max_length=4000)
+    important_notes: list[str] = Field(default_factory=list)
+    source_version_ids: list[str] = Field(default_factory=list)
+    reviewed_at: datetime | None = None
+    is_synthetic: bool = False
 
     @model_validator(mode="after")
-    def validate_timeline(self) -> "ProcessingTimeInfo":
-        if self.timeline_status == "published" and (self.min_days is None or self.max_days is None):
-            raise ValueError("Published timeline_status requires min_days and max_days.")
-        if self.min_days is not None and self.max_days is not None and self.min_days > self.max_days:
-            raise ValueError("min_days cannot exceed max_days.")
+    def _validate_localization(self) -> "SchemeLocalizationDoc":
+        validate_identifier(self.id, "scheme_localization.id")
+        validate_identifier(self.scheme_version_id, "scheme_version_id")
+        for sid in self.source_version_ids:
+            validate_identifier(sid, "source_version_id")
         return self
 
 
-class GovernmentService(BaseModel):
-    """Canonical government service record (capacity: 100 distinct services)."""
+class QuestionOption(BaseModel):
+    """Selectable MCQ option with canonical value and localized labels."""
 
-    service_id: str = Field(..., min_length=3, max_length=120)
-    canonical_slug: str = Field(..., min_length=3, max_length=140)
-    service_category: Literal[
-        "issuance", "renewal", "correction", "verification", "portal_registration", "certificate"
-    ]
-    name: LocalizedText
-    purpose: LocalizedText
-    department: str = Field(..., min_length=2, max_length=200)
-    jurisdiction: JurisdictionScope
-    required_doc_group_ids: List[str] = Field(default_factory=list)
-    prerequisite_fact_keys: List[str] = Field(default_factory=list)
-    fees: ServiceFeeInfo = Field(default_factory=ServiceFeeInfo)
-    processing_time: ProcessingTimeInfo = Field(default_factory=ProcessingTimeInfo)
-    official_channels: List[ApplicationChannel] = Field(..., min_length=1)
-    official_portal_url: Optional[HttpUrl] = None
-    active_version_id: Optional[str] = Field(default=None, max_length=140)
-    source_version_ids: List[str] = Field(..., min_length=1)
-    lifecycle_status: LifecycleStatus = LifecycleStatus.DRAFT
-    last_reviewed_at: Optional[datetime] = None
+    model_config = ConfigDict(extra="forbid")
+
+    value: str = Field(min_length=1, max_length=128)
+    labels: dict[SupportedLocale, str]
+
+    @model_validator(mode="after")
+    def _validate_labels(self) -> "QuestionOption":
+        for locale in ("mr-IN", "hi-IN", "en-IN"):
+            if not self.labels.get(locale, "").strip():
+                raise ValueError(f"Question option label missing for locale {locale}.")
+        return self
+
+
+class QuestionFieldDoc(BaseModel):
+    """Firestore `fields` collection document defining a canonical question/fact schema."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    fact_key: str = Field(min_length=1, max_length=128)
+    value_type: FactValueType
+    units: str | None = Field(default=None, max_length=32)
+    sensitivity: SensitivityLevel = "low"
+    prompts: dict[SupportedLocale, str]
+    help_text: dict[SupportedLocale, str] = Field(default_factory=dict)
+    options: list[QuestionOption] = Field(default_factory=list)
+    min_value: float | None = None
+    max_value: float | None = None
+    source_version_ids: list[str] = Field(default_factory=list)
     is_synthetic: bool = False
 
+    @model_validator(mode="after")
+    def _validate_field(self) -> "QuestionFieldDoc":
+        validate_identifier(self.id, "field.id")
+        validate_identifier(self.fact_key, "fact_key")
+        if self.id != self.fact_key:
+            raise ValueError("QuestionFieldDoc id must equal fact_key.")
+        for locale in ("mr-IN", "hi-IN", "en-IN"):
+            if not self.prompts.get(locale, "").strip():
+                raise ValueError(f"Question prompt missing for locale {locale}.")
+        if self.value_type == "enum" and not self.options:
+            raise ValueError("Enum question fields require at least one option.")
+        if self.min_value is not None and self.max_value is not None:
+            if self.min_value > self.max_value:
+                raise ValueError("Field min_value cannot exceed max_value.")
+        for sid in self.source_version_ids:
+            validate_identifier(sid, "source_version_id")
+        return self
 
-class ServiceVersion(BaseModel):
-    """Immutable versioned snapshot of a GovernmentService."""
 
-    service_version_id: str = Field(..., min_length=3, max_length=140)
-    service_id: str = Field(..., min_length=3, max_length=120)
-    version_number: int = Field(..., ge=1)
-    lifecycle_status: LifecycleStatus
-    source_version_ids: List[str] = Field(..., min_length=1)
-    content_checksum: str = Field(..., min_length=64, max_length=64)
-    created_at: datetime
-    reviewer_id: Optional[str] = None
-    is_synthetic: bool = False
+CatalogueStatusFilter = Literal["DRAFT", "REVIEWED_DISCOVERY", "WORKFLOW_READY"]

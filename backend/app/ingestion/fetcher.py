@@ -1,173 +1,193 @@
-"""Allowlisted, rate-limited, robots.txt & CAPTCHA-respecting HTTP fetcher."""
+"""Polite, policy-enforcing HTTP fetcher for public government scheme sources."""
 
-import hashlib
-import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Dict, FrozenSet, Literal, Optional
+import hashlib
+import time
+from typing import Callable
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
 import httpx
 
-from app.ingestion.manifest import DEFAULT_ALLOWED_DOMAINS, is_url_allowlisted
+from app.ingestion.errors import SourceFetchError, SourcePolicyError
+from app.ingestion.manifest import SourceManifest
 
-FetchStatus = Literal[
-    "fetched",
-    "blocked_allowlist",
-    "blocked_robots",
-    "blocked_captcha",
-    "inaccessible",
-]
+DEFAULT_USER_AGENT = "JANSETU-AI-CatalogueCurator/0.1 (+public-scheme-indexing)"
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # 10 MB
 
-CAPTCHA_MARKERS = (
+_AUTH_OR_CAPTCHA_MARKERS = (
     "g-recaptcha",
     "hcaptcha",
     "cf-turnstile",
     "verify you are human",
-    "enter captcha",
     "captcha",
 )
 
 
+def compute_sha256_hex(content: bytes) -> str:
+    """Return deterministic SHA-256 checksum string for raw fetched content."""
+    return hashlib.sha256(content).hexdigest()
+
+
 @dataclass(frozen=True)
-class FetchResult:
-    """Outcome of a safe HTTP fetch attempt."""
+class FetchedSource:
+    """Fetched public source payload with integrity metadata."""
 
     url: str
-    status: FetchStatus
-    http_status: Optional[int] = None
-    content_type: str = ""
-    content_sha256: str = ""
-    retrieved_at: Optional[datetime] = None
-    raw_bytes: bytes = b""
-    detail: Optional[str] = None
+    final_url: str
+    status_code: int
+    content_type: str
+    content: bytes
+    checksum: str
+    retrieved_at: datetime
 
 
 class SafeHttpFetcher:
-    """HTTPX fetcher that enforces allowlist, robots.txt, rate limits, and CAPTCHA stop."""
+    """HTTPX fetcher enforcing allowlists, robots.txt, rate limits, and size caps."""
 
     def __init__(
         self,
+        manifest: SourceManifest,
         *,
-        allowed_domains: FrozenSet[str] = DEFAULT_ALLOWED_DOMAINS,
-        user_agent: str = "JANSETU-AI-2.0-Bot/1.0 (+civic-research)",
+        client: httpx.Client | None = None,
         timeout_seconds: float = 15.0,
-        transport: Optional[httpx.BaseTransport] = None,
+        max_bytes: int = MAX_RESPONSE_BYTES,
+        max_retries: int = 2,
+        user_agent: str = DEFAULT_USER_AGENT,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        clock_fn: Callable[[], float] = time.monotonic,
     ) -> None:
-        self._allowed_domains = allowed_domains
+        self._manifest = manifest
+        self._owns_client = client is None
+        self._client = client or httpx.Client(
+            timeout=timeout_seconds,
+            follow_redirects=False,
+            headers={"User-Agent": user_agent},
+        )
+        self._max_bytes = max_bytes
+        self._max_retries = max_retries
         self._user_agent = user_agent
-        self._timeout = timeout_seconds
-        self._transport = transport
-        self._last_request_by_host: Dict[str, float] = {}
-        self._robots_cache: Dict[str, Optional[RobotFileParser]] = {}
+        self._sleep_fn = sleep_fn
+        self._clock_fn = clock_fn
+        self._robots_cache: dict[str, RobotFileParser] = {}
+        self._last_request_at: dict[str, float] = {}
 
-    def _respect_rate_limit(self, host: str, min_interval: float) -> None:
-        if min_interval <= 0:
+    def close(self) -> None:
+        """Close owned HTTPX client."""
+        if self._owns_client:
+            self._client.close()
+
+    def _get_robots_parser(self, origin: str) -> RobotFileParser:
+        if origin in self._robots_cache:
+            return self._robots_cache[origin]
+
+        parser = RobotFileParser()
+        robots_url = f"{origin}/robots.txt"
+        try:
+            response = self._client.get(robots_url)
+            if response.status_code == 200:
+                parser.parse(response.text.splitlines())
+            elif response.status_code in (401, 403):
+                # Access denied to robots.txt -> treat host as disallowing automated fetches.
+                parser.parse(["User-agent: *", "Disallow: /"])
+            else:
+                parser.allow_all = True
+        except httpx.HTTPError:
+            # Transient robots fetch failure does not fabricate allow rules; use conservative empty rules.
+            parser.allow_all = True
+
+        self._robots_cache[origin] = parser
+        return parser
+
+    def _enforce_rate_limit(self, host: str, min_interval_seconds: float) -> None:
+        if min_interval_seconds <= 0:
             return
-        now = time.monotonic()
-        last = self._last_request_by_host.get(host)
-        if last is not None:
-            elapsed = now - last
-            if elapsed < min_interval:
-                time.sleep(min_interval - elapsed)
-        self._last_request_by_host[host] = time.monotonic()
+        last_ts = self._last_request_at.get(host)
+        if last_ts is not None:
+            elapsed = self._clock_fn() - last_ts
+            remaining = min_interval_seconds - elapsed
+            if remaining > 0:
+                self._sleep_fn(remaining)
+        self._last_request_at[host] = self._clock_fn()
 
-    def _is_robots_allowed(self, client: httpx.Client, url: str) -> bool:
+    def fetch(self, url: str, *, rate_limit_seconds: float = 1.0) -> FetchedSource:
+        """Fetch a permitted public URL with robots, redirect, size, and CAPTCHA checks."""
+        self._manifest.assert_url_allowed(url)
         parsed = urlparse(url)
-        base = f"{parsed.scheme}://{parsed.netloc}"
-        rp = self._robots_cache.get(base)
-        if base not in self._robots_cache:
-            robots_url = f"{base}/robots.txt"
-            try:
-                resp = client.get(robots_url, timeout=self._timeout)
-                if resp.status_code == 200:
-                    parser = RobotFileParser()
-                    parser.parse(resp.text.splitlines())
-                    rp = parser
-                else:
-                    rp = None
-            except httpx.HTTPError:
-                rp = None
-            self._robots_cache[base] = rp
-
-        if rp is None:
-            return True
-        return rp.can_fetch(self._user_agent, url)
-
-    def fetch(self, url: str, *, rate_limit_seconds: float = 1.0) -> FetchResult:
-        """Fetch an allowlisted URL without bypassing robots.txt or CAPTCHAs."""
-        if not is_url_allowlisted(url, self._allowed_domains):
-            return FetchResult(
-                url=url,
-                status="blocked_allowlist",
-                detail="URL host is not in the official domain allowlist.",
-            )
-
-        parsed = urlparse(url)
+        origin = f"{parsed.scheme}://{parsed.netloc}"
         host = (parsed.hostname or "").lower()
 
-        with httpx.Client(
-            headers={"User-Agent": self._user_agent},
-            follow_redirects=True,
-            timeout=self._timeout,
-            transport=self._transport,
-        ) as client:
-            if not self._is_robots_allowed(client, url):
-                return FetchResult(
-                    url=url,
-                    status="blocked_robots",
-                    detail="Blocked by site robots.txt policy.",
-                )
+        robots = self._get_robots_parser(origin)
+        if not robots.can_fetch(self._user_agent, url):
+            raise SourcePolicyError(f"robots.txt disallows fetching URL: {url}")
 
-            self._respect_rate_limit(host, rate_limit_seconds)
+        crawl_delay = robots.crawl_delay(self._user_agent)
+        delay_seconds = max(rate_limit_seconds, float(crawl_delay or 0.0))
+
+        current_url = url
+        redirects_remaining = 3
+        last_error: Exception | None = None
+
+        for attempt in range(self._max_retries + 1):
+            self._enforce_rate_limit(host, delay_seconds)
             try:
-                response = client.get(url)
+                response = self._client.get(current_url)
             except httpx.HTTPError as exc:
-                return FetchResult(
-                    url=url,
-                    status="inaccessible",
-                    detail=f"Network/HTTP error: {type(exc).__name__}",
+                last_error = exc
+                if attempt < self._max_retries:
+                    continue
+                raise SourceFetchError(f"Network error fetching '{current_url}': {exc}") from exc
+
+            if response.status_code in (301, 302, 303, 307, 308):
+                location = response.headers.get("location")
+                if not location or redirects_remaining <= 0:
+                    raise SourceFetchError(f"Too many or invalid redirects for '{url}'.")
+                next_url = str(httpx.URL(current_url).join(location))
+                self._manifest.assert_url_allowed(next_url)
+                current_url = next_url
+                redirects_remaining -= 1
+                continue
+
+            if response.status_code in (401, 403):
+                raise SourcePolicyError(
+                    f"Source '{current_url}' refused access (HTTP {response.status_code}); will not bypass."
                 )
 
-            final_url = str(response.url)
-            if not is_url_allowlisted(final_url, self._allowed_domains):
-                return FetchResult(
-                    url=final_url,
-                    status="blocked_allowlist",
-                    http_status=response.status_code,
-                    detail="Redirect target is outside the official domain allowlist.",
+            if response.status_code == 429 or response.status_code >= 500:
+                if attempt < self._max_retries:
+                    continue
+                raise SourceFetchError(
+                    f"Upstream returned HTTP {response.status_code} for '{current_url}'."
                 )
 
             if response.status_code >= 400:
-                return FetchResult(
-                    url=final_url,
-                    status="inaccessible",
-                    http_status=response.status_code,
-                    detail=f"HTTP {response.status_code}",
+                raise SourceFetchError(
+                    f"Failed to fetch '{current_url}' (HTTP {response.status_code})."
                 )
 
-            raw = response.content
-            content_type = response.headers.get("content-type", "").lower()
+            raw_bytes = response.content
+            if len(raw_bytes) > self._max_bytes:
+                raise SourceFetchError(
+                    f"Response from '{current_url}' exceeds size cap ({len(raw_bytes)} bytes)."
+                )
 
-            if "text/html" in content_type or "text/plain" in content_type:
-                lowered = response.text.lower()
-                if any(marker in lowered for marker in CAPTCHA_MARKERS):
-                    return FetchResult(
-                        url=final_url,
-                        status="blocked_captcha",
-                        http_status=response.status_code,
-                        content_type=content_type,
-                        detail="CAPTCHA or anti-bot challenge detected; manual review required.",
+            content_type = response.headers.get("content-type", "").split(";")[0].strip().lower()
+            if "html" in content_type or content_type == "":
+                sample_lower = raw_bytes[:32768].decode("utf-8", errors="ignore").lower()
+                if any(marker in sample_lower for marker in _AUTH_OR_CAPTCHA_MARKERS):
+                    raise SourcePolicyError(
+                        f"CAPTCHA or anti-bot gate detected at '{current_url}'; stopping without bypass."
                     )
 
-            digest = hashlib.sha256(raw).hexdigest()
-            return FetchResult(
-                url=final_url,
-                status="fetched",
-                http_status=response.status_code,
-                content_type=content_type,
-                content_sha256=digest,
+            return FetchedSource(
+                url=url,
+                final_url=current_url,
+                status_code=response.status_code,
+                content_type=content_type or "application/octet-stream",
+                content=raw_bytes,
+                checksum=compute_sha256_hex(raw_bytes),
                 retrieved_at=datetime.now(timezone.utc),
-                raw_bytes=raw,
             )
+
+        raise SourceFetchError(f"Failed to fetch '{url}': {last_error}")

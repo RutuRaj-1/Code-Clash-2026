@@ -1,191 +1,319 @@
-"""Referential integrity, deduplication, and capacity validation for the knowledge base."""
+"""Cross-collection integrity, canonical ID, version, and synthetic isolation validators."""
 
-from collections import Counter
-from typing import AbstractSet, Dict, Iterable, List, Mapping, Optional
+from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.taxonomy import (
-    SECTORS,
-    TARGET_DISTINCT_SERVICES,
-    TARGET_TOTAL_SCHEMES,
-)
 from app.schemas.catalogue import (
-    GovernmentService,
-    LifecycleStatus,
-    Scheme,
-    SourceRecord,
-    SourceVerificationStatus,
-    SourceVersion,
+    DomainDoc,
+    QuestionFieldDoc,
+    SchemeDoc,
+    SchemeLocalizationDoc,
+    SchemeVersionDoc,
+    SourceVersionDoc,
 )
-from app.schemas.documents import DocumentGroup, DocumentType, PrerequisiteEdge
+from app.schemas.documents import (
+    ApplicationStepDoc,
+    DependencyEdgeDoc,
+    DocumentGroupDoc,
+    DocumentGroupMemberDoc,
+    DocumentTypeDoc,
+    PrerequisiteServiceDoc,
+)
+from app.schemas.enums import SupportedLocale
+from app.schemas.rules import (
+    EligibilityRuleDoc,
+    extract_rule_field_keys,
+    extract_rule_source_version_ids,
+)
 
 
-class IntegrityValidationError(ValueError):
-    """Raised when catalogue records violate uniqueness, capacity, or referential integrity."""
+class CatalogueIntegrityError(ValueError):
+    """Raised when a catalogue bundle violates uniqueness, reference, or version rules."""
 
 
-def validate_knowledge_base_integrity(
-    *,
-    schemes: Iterable[Scheme],
-    services: Iterable[GovernmentService],
-    sources: Iterable[SourceRecord],
-    source_versions: Iterable[SourceVersion],
-    document_types: Iterable[DocumentType],
-    document_groups: Iterable[DocumentGroup],
-    prerequisite_edges: Iterable[PrerequisiteEdge],
-    known_external_ids: Optional[Mapping[str, AbstractSet[str]]] = None,
-) -> Dict[str, int]:
-    """Validate unique IDs, slug dedup, sector/service capacity, and foreign-key refs.
+def build_scheme_version_id(scheme_id: str, revision: int) -> str:
+    """Build deterministic canonical ID for a scheme version."""
+    return f"{scheme_id}__v{revision}"
 
-    known_external_ids maps collection names to IDs already persisted elsewhere, so an
-    incremental batch may reference them without repeating the records.
-    """
-    external = known_external_ids or {}
-    scheme_list = list(schemes)
-    service_list = list(services)
-    source_list = list(sources)
-    sv_list = list(source_versions)
-    dt_list = list(document_types)
-    dg_list = list(document_groups)
-    edge_list = list(prerequisite_edges)
 
-    errors: List[str] = []
+def build_source_version_id(source_id: str, version: int) -> str:
+    """Build deterministic canonical ID for a source version."""
+    return f"{source_id}__v{version}"
 
-    def _check_unique(items: Iterable[object], attr: str, label: str) -> set[str]:
-        seen: set[str] = set()
-        for item in items:
-            val = getattr(item, attr)
-            if val in seen:
-                errors.append(f"Duplicate {label}: '{val}'.")
-            seen.add(val)
-        return seen
 
-    scheme_ids = _check_unique(scheme_list, "scheme_id", "scheme_id")
-    _check_unique(scheme_list, "canonical_slug", "scheme canonical_slug")
-    service_ids = _check_unique(service_list, "service_id", "service_id")
-    _check_unique(service_list, "canonical_slug", "service canonical_slug")
-    source_ids = _check_unique(source_list, "source_id", "source_id")
-    sv_map: Dict[str, SourceVersion] = {}
-    for sv in sv_list:
-        if sv.source_version_id in sv_map:
-            errors.append(f"Duplicate source_version_id: '{sv.source_version_id}'.")
-        sv_map[sv.source_version_id] = sv
-        if sv.source_id not in source_ids | external.get("sources", set()):
-            errors.append(
-                f"SourceVersion '{sv.source_version_id}' references unknown source_id '{sv.source_id}'."
+def build_localization_id(scheme_version_id: str, locale: SupportedLocale) -> str:
+    """Build deterministic canonical ID for a localized scheme copy."""
+    return f"{scheme_version_id}__{locale.replace('-', '_')}"
+
+
+def build_group_member_id(group_id: str, document_type_id: str) -> str:
+    """Build deterministic canonical ID for a document group membership."""
+    return f"{group_id}__{document_type_id}"
+
+
+def build_session_fact_id(session_id: str, fact_key: str) -> str:
+    """Build deterministic canonical ID for a session fact."""
+    return f"{session_id}__{fact_key}"
+
+
+def build_document_check_id(session_id: str, document_type_id: str) -> str:
+    """Build deterministic canonical ID for a session document check."""
+    return f"{session_id}__{document_type_id}"
+
+
+def _index_unique(items: list, collection_name: str) -> dict[str, object]:
+    index: dict[str, object] = {}
+    for item in items:
+        if item.id in index:
+            raise CatalogueIntegrityError(
+                f"Duplicate canonical ID '{item.id}' in '{collection_name}'."
             )
+        index[item.id] = item
+    return index
 
-    dt_ids = _check_unique(dt_list, "doc_type_id", "doc_type_id")
-    dg_ids = _check_unique(dg_list, "group_id", "document group_id")
-    _check_unique(edge_list, "edge_id", "prerequisite edge_id")
 
-    scheme_ids |= external.get("schemes", set())
-    service_ids |= external.get("services", set())
-    dt_ids |= external.get("document_types", set())
-    dg_ids |= external.get("document_groups", set())
-    external_sv_ids = external.get("source_versions", set())
+class CatalogueBundle(BaseModel):
+    """Validated snapshot of interrelated catalogue collections."""
 
-    # Capacity checks (350 schemes across 7 sectors @ 50/sector; 100 distinct services)
-    if len(scheme_list) > TARGET_TOTAL_SCHEMES:
-        errors.append(
-            f"Scheme count {len(scheme_list)} exceeds target capacity {TARGET_TOTAL_SCHEMES}."
-        )
-    sector_limits = {s.id: s.target_scheme_count for s in SECTORS}
-    sector_counts = Counter(s.sector for s in scheme_list)
-    for sector_id, count in sector_counts.items():
-        if count > sector_limits.get(sector_id, 0):
-            errors.append(
-                f"Sector '{sector_id}' count {count} exceeds limit {sector_limits.get(sector_id, 0)}."
-            )
+    model_config = ConfigDict(extra="forbid")
 
-    if len(service_list) > TARGET_DISTINCT_SERVICES:
-        errors.append(
-            f"Service count {len(service_list)} exceeds target capacity {TARGET_DISTINCT_SERVICES}."
-        )
+    domains: list[DomainDoc] = Field(default_factory=list)
+    source_versions: list[SourceVersionDoc] = Field(default_factory=list)
+    schemes: list[SchemeDoc] = Field(default_factory=list)
+    scheme_versions: list[SchemeVersionDoc] = Field(default_factory=list)
+    scheme_localizations: list[SchemeLocalizationDoc] = Field(default_factory=list)
+    fields: list[QuestionFieldDoc] = Field(default_factory=list)
+    eligibility_rules: list[EligibilityRuleDoc] = Field(default_factory=list)
+    document_types: list[DocumentTypeDoc] = Field(default_factory=list)
+    document_groups: list[DocumentGroupDoc] = Field(default_factory=list)
+    document_group_members: list[DocumentGroupMemberDoc] = Field(default_factory=list)
+    prerequisite_services: list[PrerequisiteServiceDoc] = Field(default_factory=list)
+    dependency_edges: list[DependencyEdgeDoc] = Field(default_factory=list)
+    application_steps: list[ApplicationStepDoc] = Field(default_factory=list)
 
-    source_by_id = {s.source_id: s for s in source_list}
-    published_states = {LifecycleStatus.REVIEWED_DISCOVERY, LifecycleStatus.WORKFLOW_READY}
+    def validate_integrity(self, *, allow_synthetic: bool = False) -> None:
+        """Verify canonical IDs, references, version constraints, and synthetic isolation."""
+        domain_ids = _index_unique(self.domains, "domains")
+        source_map = _index_unique(self.source_versions, "source_versions")
+        scheme_map = _index_unique(self.schemes, "schemes")
+        version_map = _index_unique(self.scheme_versions, "scheme_versions")
+        _index_unique(self.scheme_localizations, "scheme_localizations")
+        field_map = _index_unique(self.fields, "fields")
+        _index_unique(self.eligibility_rules, "eligibility_rules")
+        doc_type_map = _index_unique(self.document_types, "document_types")
+        doc_group_map = _index_unique(self.document_groups, "document_groups")
+        _index_unique(self.document_group_members, "document_group_members")
+        prereq_map = _index_unique(self.prerequisite_services, "prerequisite_services")
+        _index_unique(self.dependency_edges, "dependency_edges")
+        step_map = _index_unique(self.application_steps, "application_steps")
 
-    # Referential checks for schemes
-    for scheme in scheme_list:
-        for sv_id in scheme.source_version_ids:
-            sv = sv_map.get(sv_id)
-            if sv is None:
-                if sv_id in external_sv_ids:
-                    continue
-                errors.append(f"Scheme '{scheme.scheme_id}' references missing source_version_id '{sv_id}'.")
-            elif scheme.lifecycle_status in published_states:
-                parent_source = source_by_id.get(sv.source_id)
-                if parent_source and parent_source.verification_status != SourceVerificationStatus.APPROVED:
-                    errors.append(
-                        f"Published scheme '{scheme.scheme_id}' cannot use unapproved source '{sv.source_id}'."
+        if not allow_synthetic:
+            for collection_name, items in (
+                ("source_versions", self.source_versions),
+                ("schemes", self.schemes),
+                ("scheme_versions", self.scheme_versions),
+                ("scheme_localizations", self.scheme_localizations),
+                ("fields", self.fields),
+                ("eligibility_rules", self.eligibility_rules),
+                ("document_types", self.document_types),
+                ("document_groups", self.document_groups),
+                ("document_group_members", self.document_group_members),
+                ("prerequisite_services", self.prerequisite_services),
+                ("dependency_edges", self.dependency_edges),
+                ("application_steps", self.application_steps),
+            ):
+                for item in items:
+                    if getattr(item, "is_synthetic", False):
+                        raise CatalogueIntegrityError(
+                            f"Synthetic record '{item.id}' in '{collection_name}' cannot enter published catalogue."
+                        )
+
+        # Source version uniqueness and supersedes chain
+        seen_source_versions: set[tuple[str, int]] = set()
+        for sv in self.source_versions:
+            pair = (sv.source_id, sv.version)
+            if pair in seen_source_versions:
+                raise CatalogueIntegrityError(
+                    f"Duplicate source version ({sv.source_id}, v{sv.version})."
+                )
+            seen_source_versions.add(pair)
+            if sv.supersedes_id:
+                prev = source_map.get(sv.supersedes_id)
+                if not isinstance(prev, SourceVersionDoc):
+                    raise CatalogueIntegrityError(
+                        f"SourceVersion '{sv.id}' supersedes missing '{sv.supersedes_id}'."
                     )
-        for dg_id in scheme.document_group_ids:
-            if dg_id not in dg_ids:
-                errors.append(f"Scheme '{scheme.scheme_id}' references missing document_group_id '{dg_id}'.")
-
-    # Referential checks for services
-    for service in service_list:
-        for sv_id in service.source_version_ids:
-            sv = sv_map.get(sv_id)
-            if sv is None:
-                if sv_id in external_sv_ids:
-                    continue
-                errors.append(f"Service '{service.service_id}' references missing source_version_id '{sv_id}'.")
-            elif service.lifecycle_status in published_states:
-                parent_source = source_by_id.get(sv.source_id)
-                if parent_source and parent_source.verification_status != SourceVerificationStatus.APPROVED:
-                    errors.append(
-                        f"Published service '{service.service_id}' cannot use unapproved source '{sv.source_id}'."
+                if prev.source_id != sv.source_id or prev.version >= sv.version:
+                    raise CatalogueIntegrityError(
+                        f"SourceVersion '{sv.id}' must supersede an older version of '{sv.source_id}'."
                     )
-        for dg_id in service.required_doc_group_ids:
-            if dg_id not in dg_ids:
-                errors.append(f"Service '{service.service_id}' references missing document_group_id '{dg_id}'.")
 
-    # Referential checks for document types & groups
-    for dt in dt_list:
-        if dt.issuing_service_id and dt.issuing_service_id not in service_ids:
-            errors.append(
-                f"DocumentType '{dt.doc_type_id}' references missing issuing_service_id '{dt.issuing_service_id}'."
-            )
-    for dg in dg_list:
-        for member in dg.members:
-            if member.doc_type_id not in dt_ids:
-                errors.append(
-                    f"DocumentGroup '{dg.group_id}' references missing doc_type_id '{member.doc_type_id}'."
+        # Schemes -> Domains & active_version_id
+        seen_slugs: set[str] = set()
+        for scheme in self.schemes:
+            if scheme.canonical_slug in seen_slugs:
+                raise CatalogueIntegrityError(
+                    f"Duplicate scheme canonical_slug '{scheme.canonical_slug}'."
+                )
+            seen_slugs.add(scheme.canonical_slug)
+            if domain_ids and scheme.primary_domain_id not in domain_ids:
+                raise CatalogueIntegrityError(
+                    f"Scheme '{scheme.id}' references missing domain '{scheme.primary_domain_id}'."
+                )
+            if scheme.active_version_id:
+                active_ver = version_map.get(scheme.active_version_id)
+                if not isinstance(active_ver, SchemeVersionDoc):
+                    raise CatalogueIntegrityError(
+                        f"Scheme '{scheme.id}' active_version_id '{scheme.active_version_id}' not found."
+                    )
+                if active_ver.scheme_id != scheme.id:
+                    raise CatalogueIntegrityError(
+                        f"Scheme '{scheme.id}' active_version_id '{active_ver.id}' belongs to '{active_ver.scheme_id}'."
+                    )
+
+        # Scheme versions -> Schemes, Sources, revision uniqueness
+        seen_scheme_revisions: set[tuple[str, int]] = set()
+        for sv_doc in self.scheme_versions:
+            if sv_doc.scheme_id not in scheme_map:
+                raise CatalogueIntegrityError(
+                    f"SchemeVersion '{sv_doc.id}' references missing scheme '{sv_doc.scheme_id}'."
+                )
+            rev_pair = (sv_doc.scheme_id, sv_doc.revision)
+            if rev_pair in seen_scheme_revisions:
+                raise CatalogueIntegrityError(
+                    f"Duplicate scheme revision ({sv_doc.scheme_id}, r{sv_doc.revision})."
+                )
+            seen_scheme_revisions.add(rev_pair)
+            for sid in sv_doc.source_version_ids:
+                src = source_map.get(sid)
+                if not isinstance(src, SourceVersionDoc):
+                    raise CatalogueIntegrityError(
+                        f"SchemeVersion '{sv_doc.id}' references missing source '{sid}'."
+                    )
+                if sv_doc.coverage_status in ("REVIEWED_DISCOVERY", "WORKFLOW_READY"):
+                    if src.approval_state != "APPROVED":
+                        raise CatalogueIntegrityError(
+                            f"Published SchemeVersion '{sv_doc.id}' cannot cite unapproved source '{sid}'."
+                        )
+
+        # Scheme localizations
+        for loc in self.scheme_localizations:
+            if loc.scheme_version_id not in version_map:
+                raise CatalogueIntegrityError(
+                    f"SchemeLocalization '{loc.id}' references missing scheme_version '{loc.scheme_version_id}'."
+                )
+            for sid in loc.source_version_ids:
+                if sid not in source_map:
+                    raise CatalogueIntegrityError(
+                        f"SchemeLocalization '{loc.id}' references missing source '{sid}'."
+                    )
+
+        # Question fields -> Sources
+        for qf in self.fields:
+            for sid in qf.source_version_ids:
+                if sid not in source_map:
+                    raise CatalogueIntegrityError(
+                        f"QuestionField '{qf.id}' references missing source '{sid}'."
+                    )
+
+        # Eligibility rules -> SchemeVersion, Sources, Fields in AST
+        for rule in self.eligibility_rules:
+            if rule.scheme_version_id not in version_map:
+                raise CatalogueIntegrityError(
+                    f"EligibilityRule '{rule.id}' references missing scheme_version '{rule.scheme_version_id}'."
+                )
+            if rule.source_version_id not in source_map:
+                raise CatalogueIntegrityError(
+                    f"EligibilityRule '{rule.id}' references missing source '{rule.source_version_id}'."
+                )
+            for fk in extract_rule_field_keys(rule.expression):
+                if fk not in field_map:
+                    raise CatalogueIntegrityError(
+                        f"EligibilityRule '{rule.id}' references unknown field_key '{fk}'."
+                    )
+            for ast_sid in extract_rule_source_version_ids(rule.expression):
+                if ast_sid not in source_map:
+                    raise CatalogueIntegrityError(
+                        f"EligibilityRule '{rule.id}' AST references missing source '{ast_sid}'."
+                    )
+
+        # Document types, groups, members
+        for dt in self.document_types:
+            for sid in dt.source_version_ids:
+                if sid not in source_map:
+                    raise CatalogueIntegrityError(
+                        f"DocumentType '{dt.id}' references missing source '{sid}'."
+                    )
+
+        for dg in self.document_groups:
+            if dg.scheme_version_id not in version_map:
+                raise CatalogueIntegrityError(
+                    f"DocumentGroup '{dg.id}' references missing scheme_version '{dg.scheme_version_id}'."
+                )
+            if dg.source_version_id not in source_map:
+                raise CatalogueIntegrityError(
+                    f"DocumentGroup '{dg.id}' references missing source '{dg.source_version_id}'."
+                )
+            if dg.condition_expression is not None:
+                for fk in extract_rule_field_keys(dg.condition_expression):
+                    if fk not in field_map:
+                        raise CatalogueIntegrityError(
+                            f"DocumentGroup '{dg.id}' condition references unknown field '{fk}'."
+                        )
+
+        for member in self.document_group_members:
+            if member.group_id not in doc_group_map:
+                raise CatalogueIntegrityError(
+                    f"DocumentGroupMember '{member.id}' references missing group '{member.group_id}'."
+                )
+            if member.document_type_id not in doc_type_map:
+                raise CatalogueIntegrityError(
+                    f"DocumentGroupMember '{member.id}' references missing document_type '{member.document_type_id}'."
                 )
 
-    # Referential checks for prerequisite edges
-    for edge in edge_list:
-        if edge.target_service_id not in service_ids:
-            errors.append(
-                f"PrerequisiteEdge '{edge.edge_id}' references missing target_service_id '{edge.target_service_id}'."
-            )
-        if edge.source_entity_type == "scheme" and edge.source_entity_id not in scheme_ids:
-            errors.append(
-                f"PrerequisiteEdge '{edge.edge_id}' references missing scheme '{edge.source_entity_id}'."
-            )
-        if edge.source_entity_type == "service" and edge.source_entity_id not in service_ids:
-            errors.append(
-                f"PrerequisiteEdge '{edge.edge_id}' references missing service '{edge.source_entity_id}'."
-            )
-        if edge.source_entity_type == "document" and edge.source_entity_id not in dt_ids:
-            errors.append(
-                f"PrerequisiteEdge '{edge.edge_id}' references missing document '{edge.source_entity_id}'."
-            )
-        if edge.required_doc_type_id and edge.required_doc_type_id not in dt_ids:
-            errors.append(
-                f"PrerequisiteEdge '{edge.edge_id}' references missing required_doc_type_id '{edge.required_doc_type_id}'."
-            )
+        # Prerequisite services & dependency edges
+        for ps in self.prerequisite_services:
+            for sid in ps.source_version_ids:
+                if sid not in source_map:
+                    raise CatalogueIntegrityError(
+                        f"PrerequisiteService '{ps.id}' references missing source '{sid}'."
+                    )
 
-    if errors:
-        raise IntegrityValidationError("; ".join(errors))
+        node_registries = {
+            "document_type": doc_type_map,
+            "document_group": doc_group_map,
+            "prerequisite_service": prereq_map,
+            "scheme_version": version_map,
+            "application_step": step_map,
+        }
+        for edge in self.dependency_edges:
+            if edge.source_version_id not in source_map:
+                raise CatalogueIntegrityError(
+                    f"DependencyEdge '{edge.id}' references missing source '{edge.source_version_id}'."
+                )
+            if edge.from_node_id not in node_registries[edge.from_node_type]:
+                raise CatalogueIntegrityError(
+                    f"DependencyEdge '{edge.id}' missing from_node '{edge.from_node_type}:{edge.from_node_id}'."
+                )
+            if edge.to_node_id not in node_registries[edge.to_node_type]:
+                raise CatalogueIntegrityError(
+                    f"DependencyEdge '{edge.id}' missing to_node '{edge.to_node_type}:{edge.to_node_id}'."
+                )
 
-    return {
-        "schemes": len(scheme_list),
-        "services": len(service_list),
-        "sources": len(source_list),
-        "source_versions": len(sv_list),
-        "document_types": len(dt_list),
-        "document_groups": len(dg_list),
-        "prerequisite_edges": len(edge_list),
-    }
+        # Application steps
+        for step in self.application_steps:
+            if step.source_version_id not in source_map:
+                raise CatalogueIntegrityError(
+                    f"ApplicationStep '{step.id}' references missing source '{step.source_version_id}'."
+                )
+            parent_registry = (
+                version_map if step.parent_type == "scheme_version" else prereq_map
+            )
+            if step.parent_id not in parent_registry:
+                raise CatalogueIntegrityError(
+                    f"ApplicationStep '{step.id}' references missing parent '{step.parent_type}:{step.parent_id}'."
+                )
+            for dep_id in step.depends_on_step_ids:
+                if dep_id not in step_map:
+                    raise CatalogueIntegrityError(
+                        f"ApplicationStep '{step.id}' depends on missing step '{dep_id}'."
+                    )

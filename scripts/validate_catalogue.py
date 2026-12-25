@@ -1,32 +1,74 @@
-"""CLI for schema, deduplication, and referential integrity validation."""
+"""CLI tool to validate the JANSETU AI scheme catalogue and source manifest."""
+
+from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
+import sys
 
-BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.ingestion.pipeline import load_and_validate_directory  # noqa: E402
-from app.schemas.integrity import IntegrityValidationError  # noqa: E402
+from app.ingestion.validator import CatalogueValidationReport, validate_catalogue_directory
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate JANSETU AI 2.0 knowledge base directory.")
-    parser.add_argument("--data-dir", type=Path, default=Path("data"), help="Root data directory")
-    args = parser.parse_args()
+def format_report_text(report: CatalogueValidationReport) -> str:
+    """Render a human-readable validation report."""
+    lines = [
+        f"Catalogue Validation Report ({report.data_root})",
+        f"- Manifest valid: {report.manifest_valid} (sources: {report.manifest_sources_count})",
+        f"- Files scanned: {report.files_scanned}",
+        f"- Valid records: {report.valid_records} "
+        f"(DRAFT={report.draft_count}, REVIEWED_DISCOVERY={report.reviewed_discovery_count}, "
+        f"WORKFLOW_READY={report.workflow_ready_count})",
+        f"- Duplicates: {report.duplicate_count}",
+        f"- Errors: {report.error_count} (synthetic violations: {report.synthetic_violation_count})",
+        f"- Status: {'PASSED' if report.passed else 'FAILED'}",
+    ]
+    if report.duplicates:
+        lines.append("Duplicates:")
+        for dup in report.duplicates:
+            lines.append(f"  [DUP] {dup.file_path}: {dup.message}")
+    if report.errors:
+        lines.append("Errors:")
+        for err in report.errors:
+            lines.append(f"  [{err.category}] {err.file_path}: {err.message}")
+    if report.warnings:
+        lines.append("Warnings:")
+        for warn in report.warnings:
+            lines.append(f"  [{warn.category}] {warn.file_path}: {warn.message}")
+    return "\n".join(lines)
 
-    try:
-        result = load_and_validate_directory(args.data_dir)
-    except IntegrityValidationError as exc:
-        print(f"VALIDATION FAILED: {exc}", file=sys.stderr)
-        return 1
 
-    print(json.dumps(result, indent=2))
-    return 0
+def main(argv: list[str] | None = None) -> int:
+    """Validate source manifest and draft/reviewed domain JSON files."""
+    parser = argparse.ArgumentParser(
+        description="Validate JANSETU AI manifest, schemas, duplicates, and synthetic isolation."
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=REPO_ROOT / "data",
+        help="Path to the data directory (defaults to repo ./data).",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit validation report as JSON.",
+    )
+    args = parser.parse_args(argv)
+
+    report = validate_catalogue_directory(args.data_dir)
+    if args.json:
+        print(json.dumps(report.model_dump(mode="json"), indent=2, ensure_ascii=False))
+    else:
+        print(format_report_text(report))
+
+    return 0 if report.passed else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

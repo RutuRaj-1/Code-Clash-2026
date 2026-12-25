@@ -1,76 +1,112 @@
-import type { SupportedLocale } from "../types";
+import { getApiBaseUrl } from "./health";
+import type { DiscoverySearchResponse } from "../types/discovery";
+import type { DomainSlug, SupportedLocale } from "../types/enums";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+export class DiscoveryApiError extends Error {
+  readonly status: number;
+  readonly retryable: boolean;
+  readonly retryAfterSeconds: number | null;
 
-export interface InferredFactCandidate {
-  fact_key: string;
-  value: unknown;
-  confidence: "low" | "medium" | "high";
-  explicit_confirmation: false;
-}
-
-export interface ExtractedIntent {
-  classification: "SCHEME_DISCOVERY" | "SERVICE_DISCOVERY" | "COMBINED_NEED" | "UNCLEAR";
-  sectors: string[];
-  jurisdiction_state?: string | null;
-  beneficiary_types: string[];
-  keywords: string[];
-  potential_facts: InferredFactCandidate[];
-  missing_information: string[];
-  clarifying_question?: string | null;
-  provider_used: "sarvam" | "gemini" | "deterministic_fallback";
-  provider_error?: string | null;
-}
-
-export interface DiscoveryMatch {
-  record_type: "scheme" | "service";
-  record_id: string;
-  canonical_slug: string;
-  title: Record<string, string>;
-  summary: Record<string, string>;
-  sector_or_category: string;
-  jurisdiction_state: string;
-  lifecycle_status: string;
-  verification_status: string;
-  source_ids: string[];
-  official_urls: string[];
-  relevance_score: number;
-  relevance_reasons: string[];
-  related_service_ids: string[];
-}
-
-export interface UnifiedDiscoveryResponse {
-  status: "MATCHES_FOUND" | "NEEDS_CLARIFICATION" | "NO_MATCH" | "EMPTY_CATALOGUE";
-  intent: ExtractedIntent;
-  schemes: DiscoveryMatch[];
-  services: DiscoveryMatch[];
-  clarification_prompt?: string | null;
-  notice: string;
-}
-
-export async function queryUnifiedDiscovery(
-  sessionId: string,
-  guestToken: string,
-  query: string,
-  locale: SupportedLocale
-): Promise<UnifiedDiscoveryResponse> {
-  const resp = await fetch(`${API_BASE}/api/v1/discovery/query`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-    body: JSON.stringify({
-      session_id: sessionId,
-      query,
-      locale,
-      limit: 8,
-    }),
-  });
-  if (!resp.ok) {
-    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
-    throw new Error(err.detail ?? `Discovery request failed (${resp.status})`);
+  constructor(
+    status: number,
+    message: string,
+    retryable = false,
+    retryAfterSeconds: number | null = null
+  ) {
+    super(message);
+    this.name = "DiscoveryApiError";
+    this.status = status;
+    this.retryable = retryable;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
-  return (await resp.json()) as UnifiedDiscoveryResponse;
+}
+
+async function parseDiscoveryError(response: Response): Promise<DiscoveryApiError> {
+  const retryAfterHeader = response.headers.get("Retry-After");
+  const parsedRetry = retryAfterHeader ? Number.parseInt(retryAfterHeader, 10) : NaN;
+  const retryAfterSeconds = Number.isFinite(parsedRetry) && parsedRetry > 0 ? parsedRetry : null;
+  const retryable = response.status === 429 || response.status >= 500;
+
+  try {
+    const payload = (await response.json()) as {
+      message?: string;
+      detail?: string;
+      retryable?: boolean;
+    };
+    return new DiscoveryApiError(
+      response.status,
+      payload.message ?? payload.detail ?? `Discovery search failed (${response.status})`,
+      payload.retryable ?? retryable,
+      retryAfterSeconds
+    );
+  } catch {
+    return new DiscoveryApiError(
+      response.status,
+      `Discovery search failed (${response.status})`,
+      retryable,
+      retryAfterSeconds
+    );
+  }
+}
+
+export async function searchDiscoverySchemes(options: {
+  sessionId: string;
+  guestToken: string;
+  query: string;
+  languageCode: SupportedLocale;
+  stateCode?: string | null;
+  domainHint?: DomainSlug | null;
+  limit?: number;
+  signal?: AbortSignal;
+}): Promise<DiscoverySearchResponse> {
+  const bodyPayload: {
+    query: string;
+    language_code: SupportedLocale;
+    state_code?: string;
+    domain_hint?: DomainSlug;
+    limit?: number;
+  } = {
+    query: options.query.trim(),
+    language_code: options.languageCode,
+  };
+
+  if (options.stateCode) {
+    bodyPayload.state_code = options.stateCode;
+  }
+  if (options.domainHint) {
+    bodyPayload.domain_hint = options.domainHint;
+  }
+  if (typeof options.limit === "number") {
+    bodyPayload.limit = options.limit;
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/discovery/search`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      body: JSON.stringify(bodyPayload),
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new DiscoveryApiError(
+      0,
+      "Unable to reach JANSETU discovery API. Please retry.",
+      true,
+      null
+    );
+  }
+
+  if (!response.ok) {
+    throw await parseDiscoveryError(response);
+  }
+  return (await response.json()) as DiscoverySearchResponse;
 }

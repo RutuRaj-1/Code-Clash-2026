@@ -1,33 +1,216 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #075a92;
-  --color-brand-navy: #1b365d;
-  --color-background: #ffffff;
-  --color-surface-secondary: #f5f9fc;
-  --color-secondary: #0d6862;
-  --color-surface-highlight: #e3f2fd;
-  --color-border: #cad9e4;
+:root {
+  color-scheme: light;
+
+  /* Civic Conversational Minimalism Core Palette */
+  --color-primary: #075A92;
+  --color-brand-navy: #1B365D;
+  --color-secondary: #0D6862;
+
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5F9FC;
+  --color-surface-highlight: #E3F2FD;
+  --color-border: #CAD9E4;
+
+  --color-text-primary: #1B365D;
   --color-text-secondary: #475569;
-  --color-warning-bg: #fff4b5;
-  --color-warning-ink: #785300;
-  --color-error: #b91c1c;
-  --font-sans: "Space Grotesk", "Noto Sans Devanagari", "Noto Sans Bengali",
-    "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", system-ui,
-    -apple-system, sans-serif;
+
+  --color-sky: #94CAF0;
+  --color-mint: #A8E6DB;
+  --color-yellow: #FFF4B5;
+
+  --color-success: #0D6862;
+  --color-warning: #785300;
+  --color-error: #B91C1C;
+
+  /* Subtle Elevation */
+  --shadow-soft: 0 1px 3px rgba(27, 54, 93, 0.06), 0 1px 2px rgba(27, 54, 93, 0.04);
+  --shadow-panel: 0 8px 28px rgba(27, 54, 93, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(148, 202, 240, 0.55);
+
+  /* 12-16px Unified Geometry */
+  --radius-button: 12px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+}
+
+@theme {
+  --color-primary: #075A92;
+  --color-brand-navy: #1B365D;
+  --color-secondary: #0D6862;
+
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F5F9FC;
+  --color-surface-highlight: #E3F2FD;
+  --color-border: #CAD9E4;
+
+  --color-text-primary: #1B365D;
+  --color-text-secondary: #475569;
+
+  --color-sky: #94CAF0;
+  --color-mint: #A8E6DB;
+  --color-yellow: #FFF4B5;
+
+  --color-success: #0D6862;
+  --color-warning: #785300;
+  --color-error: #B91C1C;
+
+  --font-sans: "Space Grotesk", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
 }
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    background-color: var(--color-background);
-    color: var(--color-brand-navy);
-    line-height: 1.6;
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 17px;
+    }
   }
 
   body {
-    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: "Space Grotesk", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
     min-height: 100vh;
     min-height: 100dvh;
+    -webkit-tap-highlight-color: rgba(7, 90, 146, 0.14);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, [role="button"], [role="radio"], summary {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
+@layer components {
+  .btn-civic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-soft);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-civic:hover:not(:disabled) {
+    box-shadow: 0 3px 10px rgba(7, 90, 146, 0.12);
+  }
+
+  .card-civic {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
+  }
+
+  .panel-civic {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+    min-width: 0;
+  }
+
+  .surface-secondary {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface-secondary);
+    min-width: 0;
+  }
+
+  .voice-surface {
+    border: 1px solid rgba(13, 104, 98, 0.28);
+    border-radius: var(--radius-panel);
+    background-color: #F2FAF8;
+    min-width: 0;
+  }
+
+  .app-shell-viewport {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.2s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

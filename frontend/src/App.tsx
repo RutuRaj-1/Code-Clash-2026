@@ -1,56 +1,59 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { AppLayout } from "./components/AppLayout";
-import { NeedIntakePage } from "./pages/NeedIntakePage";
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import { AppLayout } from "./components/layout/AppLayout";
+import { LoadingState } from "./components/ui/LoadingState";
+import { PwaProvider } from "./state/PwaContext";
 import { SessionProvider } from "./state/SessionContext";
 
-const SchemesDiscoveryPage = lazy(() =>
-  import("./pages/SchemesDiscoveryPage").then((m) => ({ default: m.SchemesDiscoveryPage }))
-);
-const SchemeDetailPage = lazy(() =>
-  import("./pages/SchemeDetailPage").then((m) => ({ default: m.SchemeDetailPage }))
-);
-const ServicesDiscoveryPage = lazy(() =>
-  import("./pages/ServicesDiscoveryPage").then((m) => ({ default: m.ServicesDiscoveryPage }))
-);
-const ServiceDetailPage = lazy(() =>
-  import("./pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage }))
+const NeedIntakePage = lazy(() =>
+  import("./pages/NeedIntake/NeedIntakePage").then((m) => ({
+    default: m.NeedIntakePage,
+  }))
 );
 const EligibilityPage = lazy(() =>
-  import("./pages/EligibilityPage").then((m) => ({ default: m.EligibilityPage }))
+  import("./pages/Eligibility/EligibilityPage").then((m) => ({
+    default: m.EligibilityPage,
+  }))
 );
-const DocumentsPage = lazy(() =>
-  import("./pages/DocumentsPage").then((m) => ({ default: m.DocumentsPage }))
+const SchemeDetailPage = lazy(() =>
+  import("./pages/SchemeDetail/SchemeDetailPage").then((m) => ({
+    default: m.SchemeDetailPage,
+  }))
 );
-const ApplyPage = lazy(() =>
-  import("./pages/ApplyPage").then((m) => ({ default: m.ApplyPage }))
+const ApplicationGuidePage = lazy(() =>
+  import("./pages/ApplicationGuide/ApplicationGuidePage").then((m) => ({
+    default: m.ApplicationGuidePage,
+  }))
+);
+const DocumentResolutionPage = lazy(() =>
+  import("./pages/DocumentResolution/DocumentResolutionPage").then((m) => ({
+    default: m.DocumentResolutionPage,
+  }))
+);
+const ReadinessReviewPage = lazy(() =>
+  import("./pages/ReadinessReview/ReadinessReviewPage").then((m) => ({
+    default: m.ReadinessReviewPage,
+  }))
 );
 const FollowUpPage = lazy(() =>
-  import("./pages/FollowUpPage").then((m) => ({ default: m.FollowUpPage }))
+  import("./pages/FollowUp/FollowUpPage").then((m) => ({
+    default: m.FollowUpPage,
+  }))
 );
-
-function RouteLoadingFallback() {
-  return (
-    <div role="status" className="rounded-xl border border-[#CAD9E4] bg-[#F5F9FC] p-4 text-sm text-[#475569]">
-      Loading...
-    </div>
-  );
-}
 
 export function AppRoutes() {
   return (
     <AppLayout>
-      <Suspense fallback={<RouteLoadingFallback />}>
+      <Suspense fallback={<LoadingState label="Loading stage..." />}>
         <Routes>
           <Route path="/" element={<NeedIntakePage />} />
           <Route path="/need" element={<NeedIntakePage />} />
-          <Route path="/schemes" element={<SchemesDiscoveryPage />} />
-          <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
-          <Route path="/services" element={<ServicesDiscoveryPage />} />
-          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
           <Route path="/eligibility" element={<EligibilityPage />} />
-          <Route path="/documents" element={<DocumentsPage />} />
-          <Route path="/apply" element={<ApplyPage />} />
+          <Route path="/schemes" element={<SchemeDetailPage />} />
+          <Route path="/apply" element={<ApplicationGuidePage />} />
+          <Route path="/documents" element={<DocumentResolutionPage />} />
+          <Route path="/review" element={<ReadinessReviewPage />} />
           <Route path="/follow-up" element={<FollowUpPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -59,14 +62,12 @@ export function AppRoutes() {
   );
 }
 
-export function App() {
+export default function App() {
   return (
-    <BrowserRouter>
+    <PwaProvider>
       <SessionProvider>
         <AppRoutes />
       </SessionProvider>
-    </BrowserRouter>
+    </PwaProvider>
   );
 }
-
-export default App;

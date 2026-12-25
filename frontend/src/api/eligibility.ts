@@ -1,127 +1,154 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+import { getApiBaseUrl } from "./health";
+import type {
+  EligibilityEvaluateResponse,
+  QuestionnaireStateResponse,
+  SubmitAnswerRequest,
+} from "../types/eligibility";
+import type { SupportedLocale } from "../types/enums";
 
-export interface RuleEvaluationTrace {
-  rule_id: string;
-  operator: string;
-  verdict: "PASS" | "FAIL" | "UNKNOWN";
-  fact_key?: string | null;
-  expected?: unknown;
-  observed?: unknown;
-  evidence_source_version_id?: string | null;
-  explanation: string;
+export class EligibilityApiError extends Error {
+  readonly status: number;
+  readonly retryable: boolean;
+  readonly retryAfterSeconds: number | null;
+
+  constructor(
+    status: number,
+    message: string,
+    retryable = false,
+    retryAfterSeconds: number | null = null
+  ) {
+    super(message);
+    this.name = "EligibilityApiError";
+    this.status = status;
+    this.retryable = retryable;
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
 }
 
-export interface SchemeEligibilityResult {
-  scheme_id: string;
-  scheme_version_id: string;
-  title: Record<string, string>;
-  lifecycle_status: string;
-  verdict: "PASS" | "FAIL" | "UNKNOWN";
-  is_discovery_only: boolean;
-  satisfied_rules: RuleEvaluationTrace[];
-  unmet_rules: RuleEvaluationTrace[];
-  unknown_rules: RuleEvaluationTrace[];
-  disclaimer: string;
+async function parseEligibilityError(response: Response): Promise<EligibilityApiError> {
+  const retryAfterHeader = response.headers.get("Retry-After");
+  const parsedRetry = retryAfterHeader ? Number.parseInt(retryAfterHeader, 10) : NaN;
+  const retryAfterSeconds = Number.isFinite(parsedRetry) && parsedRetry > 0 ? parsedRetry : null;
+  const retryable = response.status === 429 || response.status >= 500;
+
+  try {
+    const payload = (await response.json()) as {
+      message?: string;
+      detail?: string;
+      retryable?: boolean;
+    };
+    return new EligibilityApiError(
+      response.status,
+      payload.message ?? payload.detail ?? `Eligibility request failed (${response.status})`,
+      payload.retryable ?? retryable,
+      retryAfterSeconds
+    );
+  } catch {
+    return new EligibilityApiError(
+      response.status,
+      `Eligibility request failed (${response.status})`,
+      retryable,
+      retryAfterSeconds
+    );
+  }
 }
 
-export interface AdaptiveQuestion {
-  fact_key: string;
-  input_type: "multiple_choice" | "boolean" | "numeric" | "date" | "text";
-  prompt: Record<string, string>;
-  help_text: Record<string, string>;
-  options: Array<{ value: string; label: Record<string, string> }>;
-  high_impact_confirmation: boolean;
-  used_by_scheme_ids: string[];
-}
-
-export interface ConfirmedFact {
-  fact_id: string;
-  session_id: string;
-  fact_key: string;
-  value: unknown;
-  value_type: string;
-  provenance: string;
-  explicit_confirmation: boolean;
-  confirmed_at: string;
-}
-
-export interface EligibilitySummaryResponse {
-  session_id: string;
-  eligible: SchemeEligibilityResult[];
-  needs_info: SchemeEligibilityResult[];
-  unmet: SchemeEligibilityResult[];
-  discovery_only: SchemeEligibilityResult[];
-  next_questions: AdaptiveQuestion[];
-  confirmed_facts: ConfirmedFact[];
-  skipped_fact_keys: string[];
-  disclaimer: string;
-}
-
-export async function fetchQuestionnaire(
-  sessionId: string,
-  guestToken: string
-): Promise<EligibilitySummaryResponse> {
-  const resp = await fetch(
-    `${API_BASE}/api/v1/eligibility/questionnaire?session_id=${encodeURIComponent(sessionId)}`,
-    {
-      headers: {
-        Authorization: `Bearer ${guestToken}`,
-        "X-Session-Id": sessionId,
-      },
+export async function fetchEligibilityQuestions(options: {
+  sessionId: string;
+  guestToken: string;
+  locale: SupportedLocale;
+  signal?: AbortSignal;
+}): Promise<QuestionnaireStateResponse> {
+  let response: Response;
+  try {
+    const qs = new URLSearchParams({ locale: options.locale });
+    response = await fetch(
+      `${getApiBaseUrl()}/api/v1/eligibility/questions?${qs.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${options.guestToken}`,
+          "X-Session-Id": options.sessionId,
+        },
+        signal: options.signal,
+      }
+    );
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
     }
-  );
-  if (!resp.ok) {
-    throw new Error(`Failed to load eligibility questionnaire (${resp.status})`);
+    throw new EligibilityApiError(
+      0,
+      "Unable to reach eligibility questionnaire service. Please retry.",
+      true
+    );
   }
-  return (await resp.json()) as EligibilitySummaryResponse;
+
+  if (!response.ok) {
+    throw await parseEligibilityError(response);
+  }
+  return (await response.json()) as QuestionnaireStateResponse;
 }
 
-export async function confirmCitizenFact(
-  sessionId: string,
-  guestToken: string,
-  payload: {
-    fact_key: string;
-    value: unknown;
-    value_type: "string" | "number" | "boolean" | "date" | "list";
-    provenance: "user_text" | "user_mcq" | "user_voice_confirmed" | "ocr_confirmed";
+export async function submitEligibilityAnswer(options: {
+  sessionId: string;
+  guestToken: string;
+  payload: SubmitAnswerRequest;
+  signal?: AbortSignal;
+}): Promise<QuestionnaireStateResponse> {
+  let response: Response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/v1/eligibility/answers`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${options.guestToken}`,
+        "X-Session-Id": options.sessionId,
+      },
+      body: JSON.stringify(options.payload),
+      signal: options.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new EligibilityApiError(
+      0,
+      "Unable to save your answer right now. Please retry.",
+      true
+    );
   }
-): Promise<EligibilitySummaryResponse> {
-  const resp = await fetch(`${API_BASE}/api/v1/eligibility/facts`, {
+
+  if (!response.ok) {
+    throw await parseEligibilityError(response);
+  }
+  return (await response.json()) as QuestionnaireStateResponse;
+}
+
+export async function evaluateEligibility(options: {
+  sessionId: string;
+  guestToken: string;
+  schemeIds?: string[];
+  signal?: AbortSignal;
+}): Promise<EligibilityEvaluateResponse> {
+  const response = await fetch(`${getApiBaseUrl()}/api/v1/eligibility/evaluate`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
+      Accept: "application/json",
+      Authorization: `Bearer ${options.guestToken}`,
+      "X-Session-Id": options.sessionId,
     },
-    body: JSON.stringify({
-      session_id: sessionId,
-      ...payload,
-      explicit_confirmation: true,
-    }),
+    body: JSON.stringify(
+      options.schemeIds ? { scheme_ids: options.schemeIds } : {}
+    ),
+    signal: options.signal,
   });
-  if (!resp.ok) {
-    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
-    throw new Error(err.detail ?? `Failed to confirm fact (${resp.status})`);
-  }
-  return (await resp.json()) as EligibilitySummaryResponse;
-}
 
-export async function skipCitizenFact(
-  sessionId: string,
-  guestToken: string,
-  factKey: string
-): Promise<EligibilitySummaryResponse> {
-  const resp = await fetch(`${API_BASE}/api/v1/eligibility/skip`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${guestToken}`,
-      "X-Session-Id": sessionId,
-    },
-    body: JSON.stringify({ session_id: sessionId, fact_key: factKey }),
-  });
-  if (!resp.ok) {
-    throw new Error(`Failed to skip question (${resp.status})`);
+  if (!response.ok) {
+    throw await parseEligibilityError(response);
   }
-  return (await resp.json()) as EligibilitySummaryResponse;
+  return (await response.json()) as EligibilityEvaluateResponse;
 }

@@ -1,102 +1,178 @@
-"""Session-protected deterministic eligibility & adaptive questionnaire APIs."""
+"""Authenticated deterministic eligibility evaluation and adaptive questionnaire endpoints."""
 
-from __future__ import annotations
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 
-from typing import Optional
-
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
-
-from app.repositories.firestore_repo import FirestoreRepository
-from app.services.eligibility_service import (
-    EligibilityService,
-    EligibilitySummaryResponse,
-    EvaluateRequest,
-    FactConfirmRequest,
-    FactSkipRequest,
+from app.api.v1.sessions import _extract_guest_token, _raise_http_for_error, get_session_service
+from app.exceptions import (
+    DocumentNotFoundError,
+    FirestoreNotConfiguredError,
+    FirestoreUnavailableError,
 )
+from app.repositories.firebase_client import FirestoreClientManager
+from app.repositories.firestore import FirestoreRepository
+from app.schemas.eligibility import EligibilityEvaluateRequest, EligibilityEvaluateResponse
+from app.schemas.enums import SupportedLocale
+from app.schemas.questionnaire import QuestionnaireStateResponse, SubmitAnswerRequest
+from app.schemas.session import SessionDoc
+from app.security.boundary import AccessContext
+from app.services.eligibility import EligibilityEvaluationService
+from app.services.questionnaire import AdaptiveQuestionnaireService
+from app.services.rate_limit import RateLimitExceededError, SessionRateLimiter
 from app.services.session_service import GuestSessionService
 
-router = APIRouter(prefix="/eligibility", tags=["eligibility"])
+router = APIRouter()
 
 
-def _get_session_service() -> GuestSessionService:
-    return GuestSessionService(FirestoreRepository())
+def get_eligibility_service(request: Request) -> EligibilityEvaluationService:
+    """Resolve deterministic eligibility evaluation service backed by Firestore."""
+    manager: FirestoreClientManager = request.app.state.firestore_manager
+    return EligibilityEvaluationService(FirestoreRepository(manager))
 
 
-def _get_eligibility_service() -> EligibilityService:
-    return EligibilityService(FirestoreRepository(), allow_synthetic_in_tests=False)
+def get_questionnaire_service(request: Request) -> AdaptiveQuestionnaireService:
+    """Resolve dynamic adaptive questionnaire service backed by Firestore."""
+    manager: FirestoreClientManager = request.app.state.firestore_manager
+    return AdaptiveQuestionnaireService(FirestoreRepository(manager))
 
 
-def _extract_bearer(authorization: Optional[str]) -> Optional[str]:
-    if not authorization:
-        return None
-    parts = authorization.strip().split(" ", 1)
-    if len(parts) == 2 and parts[0].lower() == "bearer":
-        return parts[1].strip()
-    return None
+def get_eligibility_rate_limiter(request: Request) -> SessionRateLimiter:
+    """Resolve app-scoped per-session eligibility evaluation rate limiter."""
+    limiter = getattr(request.app.state, "eligibility_rate_limiter", None)
+    if limiter is None:
+        limiter = SessionRateLimiter(
+            max_requests=90,
+            window_seconds=60.0,
+            message="Session request rate limit exceeded. Please retry shortly.",
+        )
+        request.app.state.eligibility_rate_limiter = limiter
+    return limiter
 
 
-def _require_session_id(body_id: Optional[str], header_id: Optional[str]) -> str:
-    resolved = body_id or header_id
-    if not resolved:
+def _verify_session_and_rate_limit(
+    x_session_id: str | None,
+    guest_token: str,
+    session_service: GuestSessionService,
+    rate_limiter: SessionRateLimiter,
+) -> tuple[SessionDoc, AccessContext]:
+    resolved_session_id = (x_session_id or "").strip()
+    if not resolved_session_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Active session_id is required for eligibility screening.",
+            detail="X-Session-Id header is required.",
         )
-    return resolved
+
+    try:
+        verified_session, scoped_context = session_service.get_verified_session_with_context(
+            resolved_session_id,
+            guest_token,
+        )
+    except Exception as exc:  # noqa: BLE001
+        _raise_http_for_error(exc)
+        raise
+
+    try:
+        rate_limiter.check_and_record(verified_session.id)
+    except RateLimitExceededError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=str(exc),
+            headers={"Retry-After": str(exc.retry_after_seconds)},
+        ) from exc
+
+    return verified_session, scoped_context
 
 
-@router.get("/questionnaire", response_model=EligibilitySummaryResponse)
-def get_questionnaire(
-    session_id: Optional[str] = Query(default=None),
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    elig_svc: EligibilityService = Depends(_get_eligibility_service),
-) -> EligibilitySummaryResponse:
-    """Return adaptive unresolved questions, confirmed facts, and current screening summary."""
-    sid = _require_session_id(session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return elig_svc.evaluate(session)
+@router.post(
+    "/eligibility/evaluate",
+    response_model=EligibilityEvaluateResponse,
+    summary="Run deterministic tri-state eligibility screening on confirmed session facts",
+)
+async def evaluate_eligibility(
+    payload: EligibilityEvaluateRequest,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    eligibility_service: EligibilityEvaluationService = Depends(get_eligibility_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> EligibilityEvaluateResponse:
+    """Verify session ownership, recheck publication/freshness gates, and evaluate rules."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
+    )
+    try:
+        return eligibility_service.evaluate_session(
+            session_doc=verified_session,
+            context=scoped_context,
+            scheme_ids=payload.scheme_ids,
+        )
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Eligibility datastore is currently unavailable.",
+        ) from exc
 
 
-@router.post("/facts", response_model=EligibilitySummaryResponse)
-def confirm_fact(
-    req: FactConfirmRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    elig_svc: EligibilityService = Depends(_get_eligibility_service),
-) -> EligibilitySummaryResponse:
-    """Confirm or edit a citizen fact, invalidate obsolete evaluations, and recompute."""
-    sid = _require_session_id(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return elig_svc.confirm_fact(session, req)
+@router.get(
+    "/eligibility/questions",
+    response_model=QuestionnaireStateResponse,
+    summary="Get prioritized, deduplicated unresolved eligibility questions for active session",
+)
+async def get_eligibility_questions(
+    locale: SupportedLocale | None = None,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    questionnaire_service: AdaptiveQuestionnaireService = Depends(get_questionnaire_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> QuestionnaireStateResponse:
+    """Verify session ownership, re-evaluate rules, and return prioritized unresolved questions."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
+    )
+    try:
+        return questionnaire_service.get_questionnaire_state(
+            session_doc=verified_session,
+            context=scoped_context,
+            locale=locale or verified_session.locale,
+        )
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Questionnaire datastore is currently unavailable.",
+        ) from exc
 
 
-@router.post("/skip", response_model=EligibilitySummaryResponse)
-def skip_fact(
-    req: FactSkipRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    elig_svc: EligibilityService = Depends(_get_eligibility_service),
-) -> EligibilitySummaryResponse:
-    """Mark a fact_key as 'I don't know', invalidate obsolete evaluations, and recompute."""
-    sid = _require_session_id(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return elig_svc.skip_fact(session, req.fact_key)
-
-
-@router.post("/evaluate", response_model=EligibilitySummaryResponse)
-def evaluate_eligibility(
-    req: EvaluateRequest,
-    x_session_id: Optional[str] = Header(default=None),
-    authorization: Optional[str] = Header(default=None),
-    session_svc: GuestSessionService = Depends(_get_session_service),
-    elig_svc: EligibilityService = Depends(_get_eligibility_service),
-) -> EligibilitySummaryResponse:
-    """Run deterministic tri-state eligibility evaluation for candidate or requested schemes."""
-    sid = _require_session_id(req.session_id, x_session_id)
-    session, _ = session_svc.authenticate(sid, _extract_bearer(authorization))
-    return elig_svc.evaluate(session, scheme_ids=req.scheme_ids)
+@router.post(
+    "/eligibility/answers",
+    response_model=QuestionnaireStateResponse,
+    summary="Confirm or skip an eligibility answer, invalidate stale checks, and recompute questions",
+)
+async def submit_eligibility_answer(
+    payload: SubmitAnswerRequest,
+    x_session_id: str | None = Header(default=None, alias="X-Session-Id"),
+    guest_token: str = Depends(_extract_guest_token),
+    session_service: GuestSessionService = Depends(get_session_service),
+    questionnaire_service: AdaptiveQuestionnaireService = Depends(get_questionnaire_service),
+    rate_limiter: SessionRateLimiter = Depends(get_eligibility_rate_limiter),
+) -> QuestionnaireStateResponse:
+    """Validate confirmed answer against QuestionFieldDoc, persist FactDoc, and re-evaluate."""
+    verified_session, scoped_context = _verify_session_and_rate_limit(
+        x_session_id, guest_token, session_service, rate_limiter
+    )
+    try:
+        return questionnaire_service.submit_answer(
+            session_doc=verified_session,
+            context=scoped_context,
+            payload=payload,
+        )
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    except (FirestoreNotConfiguredError, FirestoreUnavailableError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Questionnaire datastore is currently unavailable.",
+        ) from exc

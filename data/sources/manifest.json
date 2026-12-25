@@ -1,0 +1,3316 @@
+{
+  "schema_version": "1.1",
+  "project": "jansetu-ai",
+  "description": "Authoritative source manifest for all 5 domains (100 curated schemes across social_welfare, energy_ev, finance_banking, education, women_empowerment).",
+  "allowed_host_suffixes": [
+    ".gov.in",
+    ".nic.in"
+  ],
+  "allowed_hosts": [
+    "eeslindia.org",
+    "jansamarth.in",
+    "licindia.in",
+    "mahadiscom.in",
+    "mahaurja.com",
+    "mavimindia.org",
+    "msins.in",
+    "mudra.org.in",
+    "npstrust.org.in",
+    "pmvidyalaxmi.co.in",
+    "rbi.org.in",
+    "standupmitra.in",
+    "umed.in",
+    "www.eeslindia.org",
+    "www.jansamarth.in",
+    "www.licindia.in",
+    "www.mahadiscom.in",
+    "www.mahaurja.com",
+    "www.mavimindia.org",
+    "www.msins.in",
+    "www.msme.gov.in",
+    "www.mudra.org.in",
+    "www.npstrust.org.in",
+    "www.pmvidyalaxmi.co.in",
+    "www.rbi.org.in",
+    "www.standupmitra.in",
+    "www.umed.in"
+  ],
+  "sources": [
+    {
+      "source_id": "sjsa_mh_shravanbal",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Shravan Bal Seva Rajya Nivruttivetan Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "b8273ab239ccca8492e5797e56a7d8734c1d748b7de70377bffc5b2898c36785",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_sanjay_gandhi",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_sanjay_gandhi",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Sanjay Gandhi Niradhar Anudan Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "54abf2629204a4bcd965df0fba1e7cf82a164475016cc2306d50a1103f9e5fcd",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_ignoaps",
+      "canonical_url": "https://nsap.nic.in/",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS / PM Vridhavastha Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "3f7b9426d172d9498d86fbf705515bb8511b68250faf21b4b8d82008be24785e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_ignwps",
+      "canonical_url": "https://nsap.nic.in/#nsap_ignwps",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Widow Pension Scheme (IGNWPS / PM Vidhawa Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "afb07479c004a2e4437df23ad918ae88e9537554f3806ce7cc9d4dd7ae81aca7",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_igndps",
+      "canonical_url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&id=160529&lang=1&reg=6",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Indira Gandhi National Disability Pension Scheme (IGNDPS / PM Divyangjan Pension Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "e416b0f3cd6da6c6d9ff237991882dc7945371f0a5d3aa0d6108ede86eeb6f66",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_nfbs",
+      "canonical_url": "https://nsap.nic.in/#nsap_nfbs",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "National Family Benefit Scheme (NFBS / PM Parivar Labh Yojana)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "c37454d1c809ae323731aa8b822365b00ccfc8aa6210cb411e72596c0b0965c7",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nsap_annapurna",
+      "canonical_url": "https://nsap.nic.in/#nsap_annapurna",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Annapurna Scheme (NSAP)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "3c9198b7a9db9bcb503782d1382eec9c5256bec0ecc2111c9c5af2760a2327ee",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_vayoshree",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_vayoshree",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Vayoshree Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "4d21a232b6bab1be5aca37320a5610ce40f0c2bfb3cccd46a9b3458c672b0ea5",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dosje_rvy",
+      "canonical_url": "https://adip.depwd.gov.in/",
+      "issuing_authority": "Ministry of Social Justice and Empowerment (via ALIMCO), Government of India",
+      "document_title": "Rashtriya Vayoshri Yojana (RVY)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "096a1772e4e58d71067e057cc1a1eab64254feb551a08c77c4c42e79285ecb79",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nha_vaya_vandana",
+      "canonical_url": "https://beneficiary.nha.gov.in/",
+      "issuing_authority": "National Health Authority (MoHFW), Government of India",
+      "document_title": "Ayushman Bharat Vaya Vandana Card (AB PM-JAY 70+)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "350863ae8ecaae3170578c1d639a230ff45831cc1efc560c2966fbce9384ea38",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "depwd_adip",
+      "canonical_url": "https://adip.depwd.gov.in/#depwd_adip",
+      "issuing_authority": "Department of Empowerment of Persons with Disabilities (DEPwD), Government of India",
+      "document_title": "ADIP Scheme (Assistance to Disabled Persons for Purchase/Fitting of Aids/Appliances)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "5273ec7da178f9a303885634b256eab5e894385a208fa7c38fd8060e689b9c9e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "national_trust_niramaya",
+      "canonical_url": "https://thenationaltrust.gov.in/",
+      "issuing_authority": "The National Trust (MoSJE), Government of India",
+      "document_title": "Niramaya Health Insurance Scheme",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "0e4c7818751135b0d00fe7bbbff0bd525b13cd91e267d3d4a9e95a083f28747c",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mosje_avyay_elderline",
+      "canonical_url": "https://socialjustice.gov.in/",
+      "issuing_authority": "Ministry of Social Justice and Empowerment & NISD, Government of India",
+      "document_title": "Atal Vayo Abhyuday Yojana (AVYAY) & Elderline (14567)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "81196306a97553ff94a560be4f01c345c1d4ac121d6f3105c9021008764c3b72",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_mjpjay",
+      "canonical_url": "https://www.jeevandayee.gov.in/",
+      "issuing_authority": "State Health Assurance Society, Government of Maharashtra",
+      "document_title": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "5620e258114d5bffbe3cacf32476a4b9ea1c394d9d04cbda172d37e8470f0eda",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "nfsa_aay_pmgkay",
+      "canonical_url": "https://nfsa.gov.in/",
+      "issuing_authority": "Department of Food and Public Distribution, Government of India",
+      "document_title": "Antyodaya Anna Yojana (AAY) & PMGKAY Free Foodgrains",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "328f00eebbe7eab959cff2539933acf9e418d1c1b05e82764d08598ffca6adf8",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mord_pmayg",
+      "canonical_url": "https://pmayg.nic.in/",
+      "issuing_authority": "Ministry of Rural Development, Government of India",
+      "document_title": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "37025ddd5e0b14ca7bcd6653b649a93a3e65bbc49f076e216c992270690c9a59",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mohua_pmay_u2",
+      "canonical_url": "https://pmaymis.gov.in/",
+      "issuing_authority": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+      "document_title": "Pradhan Mantri Awaas Yojana - Urban 2.0 (PMAY-U 2.0)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "6a6be3967115a560c6f1d98222b019eb259633f14dc083d1cc30bdade719b54a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_ramai_awas",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_ramai_awas",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Ramai Awas Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "d635b92e34dd0b542d5cd4876e9f384a7183bb40ac8fc81b5798b0257b441d87",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "tribal_mh_shabari_awas",
+      "canonical_url": "https://tribal.maharashtra.gov.in/",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Shabari Awas Yojana (Maharashtra)",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "44fe44573cd13bc3cfaf28a01360b6893dc2e20339f9adbb41ce15064d18c656",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "sjsa_mh_gaikwad_sabalikaran",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#sjsa_mh_gaikwad_sabalikaran",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Karmaveer Dadasaheb Gaikwad Sabalikaran & Swabhiman Yojana",
+      "domain": "social_welfare",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "public_http",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T08:30:00Z",
+      "content_checksum": "4db5d4352de807c65b869d72d845511f026e14f514c762c7c37e0f39f3f6082a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_surya_ghar",
+      "canonical_url": "https://pmsuryaghar.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM Surya Ghar: Muft Bijli Yojana",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "a6c78cd7c384f0b7adfb1e3f9308251ea045b14cad5ae6d86ed19ead07b1b912",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_smart_solar",
+      "canonical_url": "https://www.mahadiscom.in/",
+      "issuing_authority": "Maharashtra State Electricity Distribution Company Ltd. (MSEDCL / Mahavitaran), Government of Maharashtra",
+      "document_title": "SMART (Swayampurna Maharashtra Aawasiya Roof Top) Solar Scheme",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "41984fddf8825c63dabe91c2d864269798a226e9a491c0b796a5c3b0f80f21c9",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mhi_pm_edrive_vehicles",
+      "canonical_url": "https://pmedrive.heavyindustries.gov.in/",
+      "issuing_authority": "Ministry of Heavy Industries (MHI), Government of India",
+      "document_title": "PM E-DRIVE Scheme — EV Purchase Demand Incentives",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "dealer",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "5b8e88a77d58fc3e318b1f4f1e19c00984a90e904973cf4bb56c02988b33e794",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_ev_policy_2025_purchase",
+      "canonical_url": "https://maharashtra.gov.in/",
+      "issuing_authority": "Transport Department & Industries/Energy Dept, Government of Maharashtra",
+      "document_title": "Maharashtra Electric Vehicle Policy (2025-2030) — Purchase, Road Tax & Toll Incentives",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "dealer",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "82177659fb443fa5e22a86707a90f45edc67492cea8425d08cbb3a769405f1af",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_ev_charging_vgf",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_ev_charging_vgf",
+      "issuing_authority": "MSEDCL & Energy/Transport Dept, Government of Maharashtra",
+      "document_title": "Maharashtra EV Policy (2025-2030) — Charging Station VGF & Special EV Tariff",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "f105ecaaa310383febf4ccb0339a6ed9fec57126a67a9dc2a398fa335d852b9f",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_magel_tyala_pump",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_magel_tyala_pump",
+      "issuing_authority": "MSEDCL (Mahavitaran), Government of Maharashtra",
+      "document_title": "Magel Tyala Saur Krushi Pump Yojana (Maharashtra)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "27116e96e41235ee1e776d6708658c9334d623a5a2d9a02ae8505e182db733ad",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_kusum_comp_a",
+      "canonical_url": "https://pmkusum.mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-KUSUM Component A — Decentralized Solar Power Plants (500 kW to 2 MW)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "d6f51bd739d9a75ef05db39e1cb69b9efc97b67242808dbaa293f7b582ed630a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_kusum_comp_c",
+      "canonical_url": "https://pmkusum.mnre.gov.in/#mnre_pm_kusum_comp_c",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-KUSUM Component C — Solarisation of Grid-Connected Agri Pumps & Feeders",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "519136b7c3dacf9b3459dd21c6189d6256406519f3191bc04a6fcec83e922598",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_mskvy_2",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_mskvy_2",
+      "issuing_authority": "MSEDCL & Energy Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Saur Krishi Vahini Yojana 2.0 (MSKVY 2.0)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "4ce1bc176ee3701e932a68b0d8521da84c7e6b15b68bf475aa2b9e930b189255",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msedcl_mh_baliraja_free_power",
+      "canonical_url": "https://www.mahadiscom.in/#msedcl_mh_baliraja_free_power",
+      "issuing_authority": "MSEDCL (Mahavitaran) & Energy Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Baliraja Mofat Veej Yojana (Maharashtra)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "85f13169aeaee194c71b065b71980e9d19fb3b81699068ec528bb81a069fe8be",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_pm_janman_solar",
+      "canonical_url": "https://mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "PM-JANMAN New Solar Power Scheme (PVTG & Tribal Habitations)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "8a78e94c9271095312663db024d2037f35a7e410078544e097d62ffc08ffc01e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_national_biogas",
+      "canonical_url": "https://biogas.mnre.gov.in/",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "National Biogas Programme (Family & Medium Size Biogas Plants)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "16d5ba1090d132661ed77f590729dff1a5df7e94b869df201b10d871bd3b97b8",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "ddws_gobardhan",
+      "canonical_url": "https://gobardhan.sbm.gov.in/",
+      "issuing_authority": "Dept. of Drinking Water & Sanitation (MoJS) / MoPNG / MNRE, Government of India",
+      "document_title": "GOBARdhan Initiative (Community Biogas & CBG Plants)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "22e20d6242bb4863858657c9f6ec0a8611df3fe5b5675d3eff74b24a5a9be8cb",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mopng_pmuy",
+      "canonical_url": "https://pmuy.gov.in/",
+      "issuing_authority": "Ministry of Petroleum and Natural Gas (MoPNG), Government of India",
+      "document_title": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "e77f24bab7ddf9771f5387e1dc963d36b9d0304262f8b89dee3bb252696cfa19",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "eesl_ujala",
+      "canonical_url": "https://www.pib.gov.in/",
+      "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+      "document_title": "UJALA (Unnat Jyoti by Affordable LEDs for All)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "19ef9c87413e48644a96939ab50c01685ef2bf05be2e8bd494b76a80bd842c7a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "eesl_necp",
+      "canonical_url": "https://www.eeslindia.org/",
+      "issuing_authority": "Energy Efficiency Services Limited (EESL), Ministry of Power, Government of India",
+      "document_title": "National Efficient Cooking Programme (NECP)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "05c83651836b124594e7055e9d57faf349b1d4f674ef159a789912f44ddef92b",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "bee_adeetie",
+      "canonical_url": "https://adeetie.beeindia.gov.in/",
+      "issuing_authority": "Bureau of Energy Efficiency (BEE), Ministry of Power, Government of India",
+      "document_title": "ADEETIE Scheme (Energy Efficient Technologies in MSMEs)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "f86e5e2ad6546ca99ed86f2b4d8dc29cd38aae342a14be5307b99078a1b2d921",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "meda_mh_energy_audit",
+      "canonical_url": "https://www.mahaurja.com/",
+      "issuing_authority": "Maharashtra Energy Development Agency (MEDA), Government of Maharashtra",
+      "document_title": "MEDA Save Energy Programme — Financial Assistance for Energy Audits",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "492d2dbb68b74fa677ba2160f1a5ca7f64205721bb35011235547ac5833a56b8",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mnre_solar_cold_storage",
+      "canonical_url": "https://mnre.gov.in/#mnre_solar_cold_storage",
+      "issuing_authority": "Ministry of New and Renewable Energy (MNRE), Government of India",
+      "document_title": "MNRE Distributed Renewable Energy (DRE) — Solar Cold Storage Support",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "8d5e8ad80d886ade24a14ebd91fd0a18fc5ce5808dc2232e0c221229ead00c82",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msme_mse_gift",
+      "canonical_url": "https://www.pib.gov.in/#msme_mse_gift",
+      "issuing_authority": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+      "document_title": "MSE-GIFT Scheme (MSME Green Investment & Financing for Transformation)",
+      "domain": "energy_ev",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:00:00Z",
+      "content_checksum": "2956605c100b7138cf6310af2025f6072084019c4cc65e1a2cc3e7dd916d77fa",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_pmjdy",
+      "canonical_url": "https://pmjdy.gov.in/",
+      "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+      "document_title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "bc482c3bb561c46905d5d17bb23da6ad34847a99742d6f4a6ba1e901b0bdf874",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_pmmy_mudra",
+      "canonical_url": "https://www.mudra.org.in/",
+      "issuing_authority": "Department of Financial Services (DFS) / MUDRA Ltd., Government of India",
+      "document_title": "Pradhan Mantri MUDRA Yojana (PMMY — Shishu, Kishor, Tarun & Tarun Plus)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "69b3c648ad13858cfa49d9d5b271a2f8eaa0ff2f7d6e3fffde302e2193995830",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_pmjjby",
+      "canonical_url": "https://jansuraksha.gov.in/",
+      "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+      "document_title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "c98198950759238570beae0931235726e5a2e0e9bca4fce14a5a1fca8609cefb",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_pmsby",
+      "canonical_url": "https://jansuraksha.gov.in/#dfs_pmsby",
+      "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+      "document_title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "acc951417b5429bd88c37a29e2d83cb85f62b04505fed6a21d90e92a03213d73",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_apy",
+      "canonical_url": "https://financialservices.gov.in/",
+      "issuing_authority": "Department of Financial Services (DFS) & PFRDA, Government of India",
+      "document_title": "Atal Pension Yojana (APY)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "c2805c76f3b627c92db1a5a64b2d3e9b66884594fc5d7c4ee7da69de79efc2e6",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_stand_up_india",
+      "canonical_url": "https://www.standupmitra.in/",
+      "issuing_authority": "Department of Financial Services (DFS) & SIDBI, Government of India",
+      "document_title": "Stand-Up India Scheme",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "49294a11bf62dc9eecac813358abe43d763f08aed5d01db7480bd6535670fcb0",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mohua_pm_svanidhi",
+      "canonical_url": "https://pmsvanidhi.mohua.gov.in/",
+      "issuing_authority": "Ministry of Housing and Urban Affairs (MoHUA), Government of India",
+      "document_title": "PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "35ebd0c6954d2f825f7c9262c8d49007dd8be993e4fa35d5e3cd965ec59ac2c1",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msme_pm_vishwakarma",
+      "canonical_url": "https://pmvishwakarma.gov.in/",
+      "issuing_authority": "Ministry of Micro, Small and Medium Enterprises (MoMSME), Government of India",
+      "document_title": "PM Vishwakarma Scheme (Artisan Credit & Enterprise Support)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "046e21b089d9a1cda5a09fb1320c2a9ed1269a76da3d684be82fdb2ce25e63b5",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msme_pmegp",
+      "canonical_url": "https://pmegp.msme.gov.in/",
+      "issuing_authority": "KVIC / Ministry of MSME, Government of India",
+      "document_title": "Prime Minister's Employment Generation Programme (PMEGP)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "cfdb5dfe6e0610538d60914684047b00b4a17ee67363a6dc80105ce0779b9047",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_industries_cmegp",
+      "canonical_url": "https://maha-cmegp.gov.in/",
+      "issuing_authority": "Directorate of Industries / KVIB, Government of Maharashtra",
+      "document_title": "Chief Minister's Employment Generation Programme (CMEGP — Maharashtra)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "8c45f2bb802455b86b775eb12e780529500ece21b0518d7ee9532320bf71387d",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_apamvm_interest_reimbursement",
+      "canonical_url": "https://udyog.mahaswayam.gov.in/",
+      "issuing_authority": "Annasaheb Patil Arthik Magas Vikas Mahamandal (APAMVM), Government of Maharashtra",
+      "document_title": "Annasaheb Patil Mahamandal Loan Interest Reimbursement Scheme (IR-I & IR-II)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "3087b4fc572edf127a53dc2a670b957fe290cba99fecb5ada4981020ba37df6e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_mpbcdc_direct_loan",
+      "canonical_url": "https://mpbcdc.maharashtra.gov.in/",
+      "issuing_authority": "Mahatma Phule Backward Class Development Corporation (MPBCDC / SJSA), Maharashtra",
+      "document_title": "MPBCDC Direct Loan & Seed Capital Schemes (Maharashtra)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "c63307865fd349ea69acbc7678f0e843026423b51cc4c31f465ed50784bc532a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dafw_kcc_miss",
+      "canonical_url": "https://www.rbi.org.in/",
+      "issuing_authority": "Dept. of Agriculture & Farmers Welfare / DFS / RBI, Government of India",
+      "document_title": "Kisan Credit Card (KCC) & Modified Interest Subvention Scheme (MISS)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "493bbebba7b4440e8bc89f1e7c038f05f8248982f48595b6ef57a6a78dba31b4",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dafw_pmfby",
+      "canonical_url": "https://pmfby.gov.in/",
+      "issuing_authority": "Department of Agriculture & Farmers Welfare, Government of India",
+      "document_title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "farmer",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "6ffb05f21219613a6d798b779f82a3e06a6b00ca7eaa5d3fc1a0000dbb2f9f25",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_scss",
+      "canonical_url": "https://financialservices.gov.in/#dfs_scss",
+      "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+      "document_title": "Senior Citizens Savings Scheme (SCSS)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "senior_citizen",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "beba4ebca2ef571aad91d295e98d541354261e017a97069f3729bcb1c6a5ddcd",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_ppf",
+      "canonical_url": "https://financialservices.gov.in/#dfs_ppf",
+      "issuing_authority": "Department of Financial Services (DFS), Ministry of Finance, Government of India",
+      "document_title": "Public Provident Fund (PPF)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "3bd3ff63a8bf5fe8e8642a8f68403372d68f0bdace16623aa86fed73749e9651",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "pfrda_nps_all_citizen",
+      "canonical_url": "https://www.npstrust.org.in/",
+      "issuing_authority": "Pension Fund Regulatory and Development Authority (PFRDA), Government of India",
+      "document_title": "National Pension System (NPS) — All Citizen Model",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "5a083dbcb68d653979173c47b7cfab40c5eec4460cac598195ee6f1d2815996f",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "pfrda_nps_vatsalya",
+      "canonical_url": "https://www.npstrust.org.in/#pfrda_nps_vatsalya",
+      "issuing_authority": "PFRDA / Department of Financial Services, Government of India",
+      "document_title": "NPS Vatsalya Scheme (Minor Pension Savings Account)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "2789cd8f94e2088ea5158bf76cdde66bf942dbdd4b97ca66350b48fd0868b307",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mofpi_pmfme",
+      "canonical_url": "https://pmfme.mofpi.gov.in/",
+      "issuing_authority": "Ministry of Food Processing Industries (MoFPI), Government of India",
+      "document_title": "PMFME (Pradhan Mantri Formalisation of Micro Food Processing Enterprises)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "8138906ff7c0b9b82e360ba214ce2a045f00b05b4b21e8856781291582e5e917",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dafw_agri_infra_fund",
+      "canonical_url": "https://agriinfra.dac.gov.in/",
+      "issuing_authority": "Department of Agriculture & Farmers Welfare, Government of India",
+      "document_title": "Agriculture Infrastructure Fund (AIF)",
+      "domain": "finance_banking",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:45:00Z",
+      "content_checksum": "72a81677042c9a0f74fa5869b713f7e3b4a58af13dbc43b190f35bc6348647aa",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_rcsm_ebc_tuition",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_rcsm_ebc_tuition",
+      "issuing_authority": "Directorate of Higher Education / Directorate of Technical Education, Government of Maharashtra",
+      "document_title": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Scheme (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "7a626a8957b1a415b1e9d6edd1f64f0675d7c51af8ffc8163ed5dbdcf9c386dc",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_pm_usp_csss",
+      "canonical_url": "https://scholarships.gov.in/#moe_pm_usp_csss",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "7c6b0e727e340eb02dd9a55b463b13fc3d7fe734c4ed75f70b41032b4e168b4d",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_dte_panjabrao_hostel",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_dte_panjabrao_hostel",
+      "issuing_authority": "Directorate of Technical Education / Higher Education, Government of Maharashtra",
+      "document_title": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "ed198ee9a97b17b915e8b889d9820899afde7f670e85837fed19c09b23f96cf4",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_post_matric_sc",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_post_matric_sc",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Government of India Post-Matric Scholarship for SC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "1326069466c843cac6d2993b4d9c5e65e53e0a0a2f0f5b4f3aa6f737872ed140",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_sc_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_sjsa_sc_freeship",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Post-Matric Tuition Fee and Examination Fee (Freeship) for SC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "91e870788a994007dd4e41a7d66f443e384a97681c8864bf5e0553d5f7d882b0",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_post_matric_st",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_post_matric_st",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Post-Matric Scholarship Scheme (Government of India) for ST Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "59db2e09ef1b8b4d23d19ed6a41a61fbd16582573ef5cc57488f84c7dab759d4",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_st_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_tdd_st_freeship",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Tuition Fee & Exam Fee for Tribal Students (Freeship, Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "88d60b417ee92b2003d1876007bb7929df51f95abde6d72738ac8f3b15937077",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_obc_vjnt_post_matric_scholarship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_post_matric_scholarship",
+      "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+      "document_title": "Post-Matric Scholarship to OBC / VJNT / SBC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "e976f433adcf623ed3ac06732cbadd4550fcafaea313ff173d6f0e8e828b3621",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_obc_vjnt_tuition_freeship",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_obc_vjnt_tuition_freeship",
+      "issuing_authority": "OBC, SEBC, VJNT & SBC Welfare Department, Government of Maharashtra",
+      "document_title": "Tuition Fees and Examination Fees (Freeship) to OBC / VJNT / SBC Students (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "109cbd2a19e3218b608c4e942a8b616679cfdee4b7d190f46e506257bb1b4c2c",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_sjsa_swadhar_yojana",
+      "canonical_url": "https://sjsa.maharashtra.gov.in/#mh_sjsa_swadhar_yojana",
+      "issuing_authority": "Social Justice and Special Assistance Department, Government of Maharashtra",
+      "document_title": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "f68d924e3a5cd305273cb5b233751cd0627ae2923ae9811448ff371ae1465e1a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tdd_swayam_yojana",
+      "canonical_url": "https://tribal.maharashtra.gov.in/#mh_tdd_swayam_yojana",
+      "issuing_authority": "Tribal Development Department, Government of Maharashtra",
+      "document_title": "Pandit Dindayal Upadhyay Swayam Yojana (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "8082adc8911a10165eb8e1c2c3f5442ffc65fa08ec1d3127eb14f104c427f00e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_minority_higher_prof",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_minority_higher_prof",
+      "issuing_authority": "Minority Development Department, Government of Maharashtra",
+      "document_title": "Scholarship for Students of Minority Communities Pursuing Higher and Professional Courses (Maharashtra)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "3138c6f6ba4aed78f5abe8e32d256af60da1e622d3b376e7dbc3c1d31f78de50",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_dhe_eklavya_pg",
+      "canonical_url": "https://mahadbt.maharashtra.gov.in/#mh_dhe_eklavya_pg",
+      "issuing_authority": "Directorate of Higher Education (DHE), Government of Maharashtra",
+      "document_title": "Eklavya Scholarship Scheme (Maharashtra DHE)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "e3cfb6d1e4339dcb4cd83fe06453631a2edbe377e8ba8fedeb728440563fe081",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_pm_vidyalaxmi",
+      "canonical_url": "https://pmvidyalaxmi.co.in/#moe_pm_vidyalaxmi",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "52dfd463748c0a09df8fade9eb71761dbc9ae72d9e1c0da8be2103fe150cae16",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_csis_education_loan",
+      "canonical_url": "https://www.education.gov.in/#moe_csis_education_loan",
+      "issuing_authority": "Department of Higher Education, Ministry of Education, Government of India",
+      "document_title": "Central Sector Interest Subsidy Scheme (CSIS) for Education Loans",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "f28b4bcb788b1fffb370c29ef250db6d6df64bb4517e48c24b5acb152159a075",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "moe_nmmss",
+      "canonical_url": "https://scholarships.gov.in/#moe_nmmss",
+      "issuing_authority": "Department of School Education & Literacy, Ministry of Education, Government of India",
+      "document_title": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "650cda380a0fd3c7dfd7cd460bb1ba29271272730eacc9ff70d12276bd0a55fe",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msje_pm_yasasvi",
+      "canonical_url": "https://scholarships.gov.in/#msje_pm_yasasvi",
+      "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+      "document_title": "PM YASASVI (PM Young Achievers Scholarship Award Scheme for Vibrant India)",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "8e28503373ad8ee3aa49cdf03590bf7b7d9f999291229484a5d9f702ef31d021",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "msje_top_class_sc",
+      "canonical_url": "https://scholarships.gov.in/#msje_top_class_sc",
+      "issuing_authority": "Ministry of Social Justice & Empowerment, Government of India",
+      "document_title": "Central Sector Scholarship of Top Class Education for SC Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "6a7b881eee90ff84d37a46075881175f46667f3a42438f49fde3207b6543f849",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mota_nfs_st_higher_edu",
+      "canonical_url": "https://scholarships.gov.in/#mota_nfs_st_higher_edu",
+      "issuing_authority": "Ministry of Tribal Affairs (MoTA), Government of India",
+      "document_title": "National Fellowship and Scholarship for Higher Education of ST Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "606767a9784bcc0040ab8f9aca2167bb6865e70f514a95acaebec9ed1021e2c1",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "aicte_saksham_pwd",
+      "canonical_url": "https://scholarships.gov.in/#aicte_saksham_pwd",
+      "issuing_authority": "All India Council for Technical Education (AICTE), Ministry of Education, Government of India",
+      "document_title": "AICTE Saksham Scholarship Scheme for Specially-Abled Students",
+      "domain": "education",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "student",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T09:55:00Z",
+      "content_checksum": "b595599f9ddc87332023604ee4d1e7d2a20222c951f4fa946696a0214230cba8",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_ladki_bahin",
+      "canonical_url": "https://ladakibahin.maharashtra.gov.in/#mh_wcd_ladki_bahin",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "dc25895f1486e8997d2f8494955f51d26082f68217af54b69f52b52424701c03",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_pmmvy_2_0",
+      "canonical_url": "https://pmmvy.wcd.gov.in/#mwcd_pmmvy_2_0",
+      "issuing_authority": "Ministry of Women and Child Development, Government of India",
+      "document_title": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0 — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "29944915c5729878ee9be3f5e2a4a800a9f6bd99dabfaf9d00c7c91a212bd893",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_lek_ladki",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_lek_ladki",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Lek Ladki Yojana (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "f2429cda79916b3605dda5b66b2f547cb90a91e28bb4a70d9a1e50b74ad20f33",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_manodhairya",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_manodhairya",
+      "issuing_authority": "Women and Child Development Department / DLSA, Government of Maharashtra",
+      "document_title": "Manodhairya Yojana (Maharashtra Survivor Compensation & Rehabilitation)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "offline",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "567c5a7285257dd4139c1261f2fceeadecd255f5e1dbefe472c84913dceee42a",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_mavim_nav_tejaswini",
+      "canonical_url": "https://www.mavimindia.org/#mh_mavim_nav_tejaswini",
+      "issuing_authority": "Mahila Arthik Vikas Mahamandal (MAVIM), Government of Maharashtra",
+      "document_title": "Nav Tejaswini — Maharashtra Rural Women Enterprise Development Scheme (MAVIM)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "0ba761add98c0c7d6f0e958094e7323d8f669a166f4151b9ab0b60b244f8a3cb",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_msrlm_umed_shg",
+      "canonical_url": "https://www.umed.in/#mh_msrlm_umed_shg",
+      "issuing_authority": "Maharashtra State Rural Livelihoods Mission (MSRLM / UMED), Rural Development Dept",
+      "document_title": "UMED — Maharashtra State Rural Livelihoods Mission (SHG Revolving & Community Investment Fund)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "597440dbdc90101ded4b6e3d13e1126d4c9861e451beef4c749004d376a89cf6",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_wcd_pink_e_rickshaw",
+      "canonical_url": "https://womenchild.maharashtra.gov.in/#mh_wcd_pink_e_rickshaw",
+      "issuing_authority": "Women and Child Development Department, Government of Maharashtra",
+      "document_title": "Maharashtra Pink E-Rickshaw Scheme (Women Self-Employment)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "99e52cf6ab094a97e711d8b9b34db1a98a6c848041aa6029cb2b15234039cc23",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_fcs_annapurna_lpg",
+      "canonical_url": "https://www.maharashtra.gov.in/#mh_fcs_annapurna_lpg",
+      "issuing_authority": "Food, Civil Supplies and Consumer Protection Department, Government of Maharashtra",
+      "document_title": "Mukhyamantri Annapurna Yojana (Maharashtra 3 Free LPG Refills)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "8a5ae0b66a4dbe4e3d469d0bc9eb46adc1ecd7e8563a1418531fa1f77b9da576",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_msins_women_startup",
+      "canonical_url": "https://msins.in/#mh_msins_women_startup",
+      "issuing_authority": "Maharashtra State Innovation Society (MSInS), Skill Development & Entrepreneurship Dept",
+      "document_title": "Punyashlok Ahilyadevi Holkar Women Startup Scheme (Maharashtra MSInS)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "baf5687a565f2b732820f681ebc3164a556b6543776f0b360b94f2645313d0a6",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mh_tourism_aai_policy",
+      "canonical_url": "https://www.maharashtratourism.gov.in/#mh_tourism_aai_policy",
+      "issuing_authority": "Directorate of Tourism / MTDC, Government of Maharashtra",
+      "document_title": "Aai Women-Centric Tourism Policy — Interest Reimbursement Scheme (Maharashtra)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "state",
+        "state_codes": [
+          "MH"
+        ],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "official_portal",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "cb41abd735bae3b2adfa4b2acdb32866c4ff8f21aa29fefa3704b91a6538743b",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mohfw_jsy_maternity",
+      "canonical_url": "https://nhm.gov.in/#mohfw_jsy_maternity",
+      "issuing_authority": "Ministry of Health and Family Welfare (MoHFW), Government of India",
+      "document_title": "Janani Suraksha Yojana (JSY)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "institutional",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "7677a9abe249fd9afcc44c69583c4f807209b7c7eac592c89bd52bb3fccc1661",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_one_stop_centre",
+      "canonical_url": "https://wcd.gov.in/#mwcd_one_stop_centre",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Sambal), Government of India",
+      "document_title": "One Stop Centre (Sakhi — Mission Shakti Sambal)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "2740f74b1459ab773e21b0c23e4db4b17377def605a159497307bff5c8605130",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_shakti_sadan",
+      "canonical_url": "https://wcd.gov.in/#mwcd_shakti_sadan",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Shakti Sadan (Integrated Relief & Rehabilitation Home — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "43b883b1e9155279c2f89335da6d5fcdcd6ba1e1e9ee5eb426349ab00d0bd26b",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_sakhi_niwas",
+      "canonical_url": "https://wcd.gov.in/#mwcd_sakhi_niwas",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Sakhi Niwas (Working Women Hostel — Mission Shakti Samarthya)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "8afccb42080075ec88594715629dcefd97a7bea937734da3d8d69a72931792ce",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_palna_creche",
+      "canonical_url": "https://wcd.gov.in/#mwcd_palna_creche",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "Palna (National Creche Scheme for Children of Working Mothers)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "69adf159f378e83c5f7bb78d52aff0cf85c669f57abd26161747a87428803e3e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mwcd_sankalp_hew",
+      "canonical_url": "https://wcd.gov.in/#mwcd_sankalp_hew",
+      "issuing_authority": "Ministry of Women and Child Development (Mission Shakti — Samarthya), Government of India",
+      "document_title": "SANKALP: Hub for Empowerment of Women (HEW — Mission Shakti)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "individual",
+      "application_channel": "service_centre",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "96ee57518962226c52236628ae1e2e2213c55915a614cc0247e9606b3c19d820",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "mord_lakhpati_didi",
+      "canonical_url": "https://aajeevika.gov.in/#mord_lakhpati_didi",
+      "issuing_authority": "Ministry of Rural Development (DAY-NRLM), Government of India",
+      "document_title": "Lakhpati Didi Initiative (DAY-NRLM Women SHG Livelihood Scaling)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "05c89f6e9d8b3262492cf44cd9b903f2b1d63ba604cb0ef0802b3f187481ba7e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "agri_namo_drone_didi",
+      "canonical_url": "https://agriwelfare.gov.in/#agri_namo_drone_didi",
+      "issuing_authority": "Department of Agriculture & Farmers Welfare / DAY-NRLM, Government of India",
+      "document_title": "Namo Drone Didi Scheme (Central Sector Women SHG Agri-Drone Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "business",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "c2c803ff4a8b37bc857760ef89d563852f09a642da76ac950cca4b92ab30a2a7",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "dfs_sukanya_samriddhi",
+      "canonical_url": "https://www.nsiindia.gov.in/#dfs_sukanya_samriddhi",
+      "issuing_authority": "Department of Economic Affairs / National Savings Institute, Ministry of Finance, Govt of India",
+      "document_title": "Sukanya Samriddhi Yojana (SSY — Girl Child Small Savings Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "household",
+      "application_channel": "bank",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "61795dc97366c074fbbd0476aee66e1c3bf91df5e8b2692464a5ccb8dd606c2e",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    },
+    {
+      "source_id": "lic_bima_sakhi",
+      "canonical_url": "https://licindia.in/#lic_bima_sakhi",
+      "issuing_authority": "Life Insurance Corporation of India (LIC), DFS / Ministry of Finance",
+      "document_title": "LIC Bima Sakhi Yojana (Mahila Career Agent Stipendiary Scheme)",
+      "domain": "women_empowerment",
+      "jurisdiction": {
+        "level": "central",
+        "state_codes": [],
+        "district_codes": []
+      },
+      "beneficiary_type": "woman",
+      "application_channel": "hybrid",
+      "source_type": "html",
+      "acquisition_method": "manual_capture",
+      "source_version": 1,
+      "last_retrieved_at": "2026-12-18T10:05:00Z",
+      "content_checksum": "f23fe9988a508c4e321093481947845b21fa0db357bfd896007f827832e94437",
+      "reviewer_id": "reviewer_human_owner",
+      "language": "en-IN",
+      "license_terms": "Public government portal",
+      "expected_sections": [
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "application_procedure"
+      ],
+      "robots_checked": true,
+      "rate_limit_seconds": 1.0,
+      "is_active": true
+    }
+  ]
+}

@@ -2,9 +2,9 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Deny all direct client reads and writes by default.
-    // All application reads and writes must flow through the FastAPI backend
-    // using the Firebase Admin SDK with explicit access-context enforcement.
+    // Deny all direct client read/write access by default.
+    // All citizen and catalogue operations are routed through the FastAPI backend
+    // using the Firebase Admin SDK with explicit server-side authorization.
     match /{document=**} {
       allow read, write: if false;
     }

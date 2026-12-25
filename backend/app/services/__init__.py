@@ -1,1 +1,1 @@
-"""Domain services package (populated in subsequent prompts)."""
+"""Domain service modules (implementations scheduled in subsequent prompts)."""

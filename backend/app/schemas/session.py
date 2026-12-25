@@ -1,135 +1,292 @@
-"""Citizen session, confirmed fact, evaluation, and application plan schemas."""
+"""Firestore schemas for citizen sessions, facts, document checks, evaluations, plans, and events."""
 
-from datetime import datetime
-from enum import Enum
-from typing import Any, List, Literal, Optional
+from datetime import date, datetime
+import re
+from typing import Any, Literal, Union
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from pydantic import BaseModel, Field
+from app.schemas.enums import (
+    DocumentStatus,
+    DomainSlug,
+    FactProvenance,
+    FactValueType,
+    PlanStatus,
+    RuleCoverageLevel,
+    StatusProvenance,
+    SupportedLocale,
+    TaskStatus,
+    TriStateResult,
+    WorkflowStage,
+)
+from app.security.boundary import validate_identifier
 
-from app.domain.taxonomy import SUPPORTED_LOCALES
+_UNMASKED_AADHAAR_RE = re.compile(r"\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b")
 
 
-class WorkflowStage(str, Enum):
-    LOCALE_SELECT = "locale_select"
-    NEED_INTAKE = "need_intake"
-    ELIGIBILITY = "eligibility"
-    SCHEME_DETAILS = "scheme_details"
-    DOCUMENT_RESOLUTION = "document_resolution"
-    APPLICATION_GUIDE = "application_guide"
-    READINESS_REVIEW = "readiness_review"
-    FOLLOW_UP = "follow_up"
+class SessionDoc(BaseModel):
+    """Firestore `sessions` collection document for scoped guest or saved sessions."""
 
+    model_config = ConfigDict(extra="forbid")
 
-class CitizenSession(BaseModel):
-    """Scoped citizen session (guest_token_hash never returned in API responses)."""
-
-    session_id: str = Field(..., min_length=6, max_length=100)
-    locale: Literal["en-IN", "hi-IN", "mr-IN", "bn-IN", "te-IN", "ta-IN", "gu-IN"] = "en-IN"
+    id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    guest_token_hash: str | None = Field(default=None, max_length=128)
+    locale: SupportedLocale = "mr-IN"
+    voice_output_enabled: bool = False
     consent_accepted: bool = False
-    stage: WorkflowStage = WorkflowStage.NEED_INTAKE
-    selected_scheme_id: Optional[str] = None
-    selected_scheme_version_id: Optional[str] = None
-    candidate_scheme_ids: List[str] = Field(default_factory=list)
-    skipped_fact_keys: List[str] = Field(default_factory=list)
+    active_stage: WorkflowStage = "locale"
+    confirmed_need_query: str | None = Field(default=None, max_length=1000)
+    confirmed_domain_id: DomainSlug | None = None
+    confirmed_state_code: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    candidate_scheme_ids: list[str] = Field(default_factory=list, max_length=10)
+    candidate_scheme_version_ids: list[str] = Field(default_factory=list, max_length=10)
+    skipped_fact_keys: list[str] = Field(default_factory=list, max_length=64)
+    selected_scheme_id: str | None = Field(default=None, max_length=128)
+    selected_scheme_version_id: str | None = Field(default=None, max_length=128)
+    active_plan_id: str | None = Field(default=None, max_length=128)
     created_at: datetime
     updated_at: datetime
     expires_at: datetime
 
+    @model_validator(mode="after")
+    def _validate_session(self) -> "SessionDoc":
+        validate_identifier(self.id, "session.id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        if not self.owner_id and not (self.guest_token_hash and self.guest_token_hash.strip()):
+            raise ValueError("Session must define owner_id or guest_token_hash.")
+        if self.expires_at <= self.created_at:
+            raise ValueError("Session expires_at must be after created_at.")
+        if self.selected_scheme_id:
+            validate_identifier(self.selected_scheme_id, "selected_scheme_id")
+        if self.selected_scheme_version_id:
+            validate_identifier(self.selected_scheme_version_id, "selected_scheme_version_id")
+        if self.active_plan_id:
+            validate_identifier(self.active_plan_id, "active_plan_id")
+        for sid in self.candidate_scheme_ids:
+            validate_identifier(sid, "candidate_scheme_id")
+        for svid in self.candidate_scheme_version_ids:
+            validate_identifier(svid, "candidate_scheme_version_id")
+        for fkey in self.skipped_fact_keys:
+            validate_identifier(fkey, "skipped_fact_key")
+        return self
 
-class ConfirmedFact(BaseModel):
-    """Citizen fact with explicit provenance and confirmation flag."""
 
-    fact_id: str = Field(..., min_length=3, max_length=120)
-    session_id: str = Field(..., min_length=6, max_length=100)
-    fact_key: str = Field(..., min_length=2, max_length=100)
-    value: Any
-    value_type: Literal["string", "number", "boolean", "date", "list"]
-    provenance: Literal[
-        "user_text", "user_mcq", "user_voice_confirmed", "ocr_confirmed"
-    ]
-    explicit_confirmation: bool = True
-    confirmed_at: datetime
+class FactDoc(BaseModel):
+    """Firestore `facts` document storing confirmed/typed citizen attributes."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    fact_key: str = Field(min_length=1, max_length=128)
+    value: Union[str, int, float, bool]
+    value_type: FactValueType
+    units: str | None = Field(default=None, max_length=32)
+    provenance: FactProvenance
+    confirmed: bool = False
+    confirmed_at: datetime | None = None
+    updated_at: datetime
+
+    @model_validator(mode="after")
+    def _validate_fact(self) -> "FactDoc":
+        validate_identifier(self.id, "fact.id")
+        validate_identifier(self.session_id, "session_id")
+        validate_identifier(self.fact_key, "fact_key")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+
+        if self.value_type == "boolean" and not isinstance(self.value, bool):
+            raise ValueError("Fact with value_type='boolean' must have a bool value.")
+        if self.value_type == "integer" and (
+            isinstance(self.value, bool) or not isinstance(self.value, int)
+        ):
+            raise ValueError("Fact with value_type='integer' must have an int value.")
+        if self.value_type == "number" and (
+            isinstance(self.value, bool) or not isinstance(self.value, (int, float))
+        ):
+            raise ValueError("Fact with value_type='number' must have a numeric value.")
+        if self.value_type in ("string", "enum", "date") and not isinstance(self.value, str):
+            raise ValueError(f"Fact with value_type='{self.value_type}' must have a string value.")
+        return self
 
 
-class TriStateVerdict(str, Enum):
-    PASS = "PASS"
-    FAIL = "FAIL"
-    UNKNOWN = "UNKNOWN"
+class DocumentCheckDoc(BaseModel):
+    """Firestore `document_checks` document tracking readiness without raw uploads."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    document_type_id: str = Field(min_length=1, max_length=128)
+    status: DocumentStatus
+    reported_available: bool | None = None
+    extracted_fields: dict[str, Any] = Field(default_factory=dict)
+    confirmed_fields: dict[str, Any] = Field(default_factory=dict)
+    ocr_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    expiry_date: date | None = None
+    mismatch_notes: list[str] = Field(default_factory=list)
+    is_synthetic_sample: bool = False
+    updated_at: datetime
+
+    @model_validator(mode="after")
+    def _validate_doc_check(self) -> "DocumentCheckDoc":
+        validate_identifier(self.id, "document_check.id")
+        validate_identifier(self.session_id, "session_id")
+        validate_identifier(self.document_type_id, "document_type_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        return self
 
 
-class EligibilityEvaluation(BaseModel):
-    """Deterministic tri-state evaluation result for one scheme version."""
+class RuleEvaluationDetail(BaseModel):
+    """Per-rule tri-state outcome with source reference and field attribution."""
 
-    evaluation_id: str = Field(..., min_length=3, max_length=140)
-    session_id: str = Field(..., min_length=6, max_length=100)
-    scheme_id: str = Field(..., min_length=3, max_length=120)
-    scheme_version_id: str = Field(..., min_length=3, max_length=140)
-    verdict: TriStateVerdict
-    satisfied_rule_ids: List[str] = Field(default_factory=list)
-    unmet_rule_ids: List[str] = Field(default_factory=list)
-    unknown_rule_ids: List[str] = Field(default_factory=list)
-    is_outdated: bool = False
+    model_config = ConfigDict(extra="forbid")
+
+    rule_id: str = Field(min_length=1, max_length=128)
+    result: TriStateResult
+    reason_code: str = Field(min_length=1, max_length=128)
+    source_version_id: str = Field(min_length=1, max_length=128)
+    satisfied_fields: list[str] = Field(default_factory=list)
+    unmet_fields: list[str] = Field(default_factory=list)
+    unknown_fields: list[str] = Field(default_factory=list)
+
+
+class EvaluationDoc(BaseModel):
+    """Firestore `evaluations` document recording deterministic tri-state screening."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    scheme_id: str = Field(min_length=1, max_length=128)
+    scheme_version_id: str = Field(min_length=1, max_length=128)
+    overall_result: TriStateResult
+    coverage_level: RuleCoverageLevel
+    rule_details: list[RuleEvaluationDetail] = Field(default_factory=list)
+    fact_ids_used: list[str] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    contradictory_fields: list[str] = Field(default_factory=list)
+    facts_fingerprint: str | None = Field(default=None, max_length=128)
+    is_valid: bool = True
+    invalidated_reason: str | None = Field(default=None, max_length=128)
+    invalidated_at: datetime | None = None
     evaluated_at: datetime
 
-
-class PlanStatus(str, Enum):
-    DRAFT = "DRAFT"
-    SCREENING = "SCREENING"
-    BLOCKED = "BLOCKED"
-    READY_FOR_REVIEW = "READY_FOR_REVIEW"
-    HANDED_OFF = "HANDED_OFF"
-    SUBMISSION_REPORTED = "SUBMISSION_REPORTED"
-    CORRECTION_REPORTED = "CORRECTION_REPORTED"
-    OUTCOME_REPORTED = "OUTCOME_REPORTED"
-    CLOSED = "CLOSED"
+    @model_validator(mode="after")
+    def _validate_eval(self) -> "EvaluationDoc":
+        validate_identifier(self.id, "evaluation.id")
+        validate_identifier(self.session_id, "session_id")
+        validate_identifier(self.scheme_id, "scheme_id")
+        validate_identifier(self.scheme_version_id, "scheme_version_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        return self
 
 
-class PlanTaskStatus(str, Enum):
-    PENDING = "PENDING"
-    IN_PROGRESS = "IN_PROGRESS"
-    BLOCKED = "BLOCKED"
-    COMPLETED_BY_USER = "COMPLETED_BY_USER"
-    SKIPPED = "SKIPPED"
+class PlanDoc(BaseModel):
+    """Firestore `plans` document persisting citizen workflow progress and blockers."""
 
+    model_config = ConfigDict(extra="forbid")
 
-class PlanTask(BaseModel):
-    task_id: str = Field(..., min_length=3, max_length=120)
-    plan_id: str = Field(..., min_length=3, max_length=120)
-    session_id: str = Field(..., min_length=6, max_length=100)
-    step_number: int = Field(..., ge=1)
-    title: str = Field(..., min_length=2, max_length=200)
-    is_mandatory: bool = True
-    prerequisite_task_ids: List[str] = Field(default_factory=list)
-    status: PlanTaskStatus = PlanTaskStatus.PENDING
-
-
-class ApplicationPlan(BaseModel):
-    plan_id: str = Field(..., min_length=3, max_length=120)
-    session_id: str = Field(..., min_length=6, max_length=100)
-    scheme_id: str = Field(..., min_length=3, max_length=120)
-    scheme_version_id: str = Field(..., min_length=3, max_length=140)
+    id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    scheme_id: str = Field(min_length=1, max_length=128)
+    scheme_version_id: str = Field(min_length=1, max_length=128)
+    evaluation_id: str | None = Field(default=None, max_length=128)
     revision: int = Field(default=1, ge=1)
-    status: PlanStatus = PlanStatus.DRAFT
+    stage: WorkflowStage
+    status: PlanStatus
+    blocked_by_task_ids: list[str] = Field(default_factory=list)
+    current_task_id: str | None = Field(default=None, max_length=128)
+    readiness_percent: float | None = Field(default=None, ge=0.0, le=100.0)
     created_at: datetime
     updated_at: datetime
 
+    @model_validator(mode="after")
+    def _validate_plan(self) -> "PlanDoc":
+        validate_identifier(self.id, "plan.id")
+        validate_identifier(self.session_id, "session_id")
+        validate_identifier(self.scheme_id, "scheme_id")
+        validate_identifier(self.scheme_version_id, "scheme_version_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        if self.evaluation_id:
+            validate_identifier(self.evaluation_id, "evaluation_id")
+        if self.current_task_id:
+            validate_identifier(self.current_task_id, "current_task_id")
+        return self
 
-class StatusEvent(BaseModel):
-    event_id: str = Field(..., min_length=3, max_length=120)
-    session_id: str = Field(..., min_length=6, max_length=100)
-    plan_id: str = Field(..., min_length=3, max_length=120)
+
+class PlanTaskDoc(BaseModel):
+    """Firestore `plan_tasks` document tracking ordered application & prerequisite tasks."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    plan_id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    order: int = Field(ge=1)
+    task_type: Literal["application_step", "prerequisite_service", "document_group"]
+    source_ref_id: str = Field(min_length=1, max_length=128)
+    source_version_id: str = Field(min_length=1, max_length=128)
+    title: dict[SupportedLocale, str]
+    status: TaskStatus
+    depends_on_task_ids: list[str] = Field(default_factory=list)
+    blocker_reason: str | None = Field(default=None, max_length=512)
+    completion_provenance: StatusProvenance | None = None
+    completed_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def _validate_task(self) -> "PlanTaskDoc":
+        validate_identifier(self.id, "plan_task.id")
+        validate_identifier(self.plan_id, "plan_id")
+        validate_identifier(self.session_id, "session_id")
+        validate_identifier(self.source_ref_id, "source_ref_id")
+        validate_identifier(self.source_version_id, "source_version_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        for locale in ("mr-IN", "hi-IN", "en-IN"):
+            if not self.title.get(locale, "").strip():
+                raise ValueError(f"PlanTask title missing for locale {locale}.")
+        return self
+
+
+class StatusEventDoc(BaseModel):
+    """Firestore `status_events` document separating self-reported vs verified progress."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=128)
+    plan_id: str = Field(min_length=1, max_length=128)
+    session_id: str = Field(min_length=1, max_length=128)
+    owner_id: str | None = Field(default=None, max_length=128)
+    event_type: Literal[
+        "STAGE_CHANGED",
+        "PLAN_STATUS_CHANGED",
+        "TASK_CONFIRMED",
+        "SUBMISSION_REPORTED",
+        "CORRECTION_REPORTED",
+        "OUTCOME_REPORTED",
+    ]
     status: PlanStatus
-    provenance: Literal["citizen_self_reported", "system", "official_verified"]
-    masked_reference_number: Optional[str] = None
+    provenance: StatusProvenance
+    masked_reference: str | None = Field(default=None, max_length=64)
     recorded_at: datetime
 
-
-assert set(SUPPORTED_LOCALES) == {
-    "en-IN",
-    "hi-IN",
-    "mr-IN",
-    "bn-IN",
-    "te-IN",
-    "ta-IN",
-    "gu-IN",
-}
+    @model_validator(mode="after")
+    def _validate_event(self) -> "StatusEventDoc":
+        validate_identifier(self.id, "status_event.id")
+        validate_identifier(self.plan_id, "plan_id")
+        validate_identifier(self.session_id, "session_id")
+        if self.owner_id is not None:
+            validate_identifier(self.owner_id, "owner_id")
+        if self.masked_reference and _UNMASKED_AADHAAR_RE.search(self.masked_reference):
+            raise ValueError("Unmasked 12-digit identifier numbers are forbidden in status_events.")
+        return self

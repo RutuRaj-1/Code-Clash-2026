@@ -1,106 +1,254 @@
-"""CLI for governed catalogue import, freshness checks, and coverage statistics."""
+"""CLI tool for dry-run validation and transactional Firestore catalogue import."""
+
+from __future__ import annotations
 
 import argparse
 import json
-import sys
+import os
 from pathlib import Path
+import sys
 
-BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.ingestion.pipeline import load_and_validate_directory  # noqa: E402
-from app.repositories.boundary import AccessContext  # noqa: E402
-from app.repositories.firestore_repo import FirestoreRepository  # noqa: E402
-from app.schemas.catalogue import (  # noqa: E402
-    GovernmentService,
-    Scheme,
-    SourceRecord,
-    SourceVersion,
+from app.config import get_settings
+from app.ingestion.manifest import load_manifest
+from app.ingestion.publisher import (
+    CatalogueStats,
+    ImportExecutionResult,
+    compute_catalogue_stats,
+    detect_catalogue_anomalies,
+    import_reviewed_catalogue,
+    load_reviewed_records,
 )
-from app.schemas.documents import (  # noqa: E402
-    DocumentGroup,
-    DocumentType,
-    PrerequisiteEdge,
-)
-from app.schemas.integrity import IntegrityValidationError  # noqa: E402
-from app.schemas.publication import CatalogueBundle  # noqa: E402
-from app.services.catalogue_reader import PublicCatalogueService  # noqa: E402
-from app.services.publication import CataloguePublicationService  # noqa: E402
+from app.ingestion.validator import CatalogueValidationReport, validate_catalogue_directory
+from app.repositories.errors import FirestoreError, RepositoryAccessError
+from app.repositories.firebase_client import FirestoreClientManager
+from app.repositories.firestore import FirestoreRepository
+from app.schemas.enums import ALL_DOMAIN_SLUGS, DomainSlug
+from app.security.boundary import AccessContext, ActorRole
 
 
-def _load_bundle(data_dir: Path) -> CatalogueBundle:
-    def _load(subdir: str, model_cls):
-        folder = data_dir / subdir
-        items = []
-        if folder.is_dir():
-            for path in sorted(folder.rglob("*.json")):
-                raw = json.loads(path.read_text(encoding="utf-8"))
-                records = raw if isinstance(raw, list) else [raw]
-                for rec in records:
-                    items.append(model_cls(**rec))
-        return items
+def format_dry_run_text(report: CatalogueValidationReport) -> str:
+    """Render a human-readable dry-run import summary."""
+    summary = report.dry_run_import
+    lines = [
+        f"Catalogue Import Dry-Run ({report.data_root})",
+        f"- Validation passed: {report.passed}",
+        f"- Files scanned: {report.files_scanned}",
+        f"- Duplicate count: {report.duplicate_count}",
+        f"- Error count: {report.error_count}",
+    ]
+    if summary is not None:
+        lines.extend(
+            [
+                f"- Eligible reviewed records: {summary.eligible_reviewed_records}",
+                f"- Excluded DRAFT records (never auto-published): {summary.excluded_draft_records}",
+                f"- Planned total Firestore writes (dry-run only): {summary.total_planned_writes}",
+                f"- Planned collection writes: {json.dumps(summary.planned_collections)}",
+            ]
+        )
+    if report.errors:
+        lines.append("Errors:")
+        for err in report.errors:
+            lines.append(f"  [{err.category}] {err.file_path}: {err.message}")
+    if report.duplicates:
+        lines.append("Duplicates:")
+        for dup in report.duplicates:
+            lines.append(f"  [DUP] {dup.file_path}: {dup.message}")
+    return "\n".join(lines)
 
-    return CatalogueBundle(
-        schemes=_load("schemes", Scheme),
-        services=_load("services", GovernmentService),
-        sources=_load("sources", SourceRecord),
-        source_versions=_load("source_versions", SourceVersion),
-        document_types=_load("document_types", DocumentType),
-        document_groups=_load("document_groups", DocumentGroup),
-        prerequisite_edges=_load("prerequisite_edges", PrerequisiteEdge),
+
+def format_stats_text(stats: CatalogueStats) -> str:
+    """Render human-readable catalogue coverage statistics."""
+    return "\n".join(
+        [
+            "Catalogue Statistics (Firestore)",
+            f"- Unique schemes total: {stats.unique_schemes_total}",
+            f"- Unique schemes by domain: {json.dumps(stats.unique_schemes_by_domain)}",
+            f"- DRAFT (local): {stats.draft_count}",
+            f"- REVIEWED_DISCOVERY: {stats.reviewed_discovery_count}",
+            f"- WORKFLOW_READY: {stats.workflow_ready_count}",
+            f"- STALE: {stats.stale_count}",
+            f"- ARCHIVED: {stats.archived_count}",
+            f"- Flagged for review: {stats.flagged_for_review_count}",
+        ]
     )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Governed import, freshness check, and stats for JANSETU AI 2.0."
-    )
-    parser.add_argument("--data-dir", type=Path, default=Path("data"), help="Root data directory")
-    parser.add_argument("--dry-run", action="store_true", help="Validate without Firestore writes")
-    parser.add_argument("--execute", action="store_true", help="Execute transactional DRAFT import")
-    parser.add_argument("--batch-id", type=str, default="cli_batch_default", help="Idempotency batch ID")
-    parser.add_argument("--check-freshness", action="store_true", help="Run freshness check in Firestore")
-    parser.add_argument("--stats", action="store_true", help="Query Firestore catalogue statistics")
-    parser.add_argument("--report-coverage", action="store_true", help="Print local sector coverage")
-    args = parser.parse_args()
+def execute_import_workflow(
+    *,
+    data_dir: Path,
+    role: ActorRole,
+    operator_id: str,
+    domain: DomainSlug | None = None,
+    repository: FirestoreRepository | None = None,
+) -> tuple[ImportExecutionResult, CatalogueStats]:
+    """Run validated transactional import and return result plus updated stats."""
+    context = AccessContext(actor_role=role, owner_id=operator_id)
+    owns_manager = repository is None
+    manager: FirestoreClientManager | None = None
+
+    if repository is None:
+        settings = get_settings()
+        manager = FirestoreClientManager(settings)
+        repository = FirestoreRepository(manager)
 
     try:
-        local_result = load_and_validate_directory(args.data_dir)
-    except IntegrityValidationError as exc:
-        print(f"VALIDATION FAILED: {exc}", file=sys.stderr)
+        result = import_reviewed_catalogue(
+            data_dir,
+            repository,
+            context,
+            domain_filter=domain,
+            operator_id=operator_id,
+        )
+        stats = compute_catalogue_stats(repository, context, data_root=data_dir)
+        return result, stats
+    finally:
+        if owns_manager and manager is not None:
+            manager.reset()
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run dry-run validation or transactional Firestore import for reviewed schemes."""
+    parser = argparse.ArgumentParser(
+        description="Validate or transactionally import reviewed JANSETU AI schemes into Firestore."
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=REPO_ROOT / "data",
+        help="Path to the data directory (defaults to repo ./data).",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate and compute planned Firestore writes without writing (default if --execute omitted).",
+    )
+    parser.add_argument(
+        "--execute",
+        action="store_true",
+        help="Import validated data/reviewed/ records transactionally into Firestore.",
+    )
+    parser.add_argument(
+        "--stats",
+        action="store_true",
+        help="Print Firestore catalogue coverage statistics.",
+    )
+    parser.add_argument(
+        "--check-freshness",
+        action="store_true",
+        help="Inspect published Firestore records for checksum drift, expiry, or conflicts.",
+    )
+    parser.add_argument(
+        "--role",
+        default="reviewer",
+        choices=["citizen", "editor", "reviewer", "admin", "system"],
+        help="Operator role for server-side authorization boundary (default: reviewer).",
+    )
+    parser.add_argument(
+        "--operator-id",
+        default="cli_reviewer",
+        help="Operator identifier recorded on audit trail.",
+    )
+    parser.add_argument(
+        "--domain",
+        default=None,
+        choices=list(ALL_DOMAIN_SLUGS),
+        help="Optional domain filter for --execute.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit output as JSON.",
+    )
+    args = parser.parse_args(argv)
+
+    if not args.execute and not args.stats and not args.check_freshness:
+        report = validate_catalogue_directory(args.data_dir, include_dry_run_summary=True)
+        if args.json:
+            print(json.dumps(report.model_dump(mode="json"), indent=2, ensure_ascii=False))
+        else:
+            print(format_dry_run_text(report))
+        return 0 if report.passed else 1
+
+    report = validate_catalogue_directory(args.data_dir, include_dry_run_summary=True)
+    if args.execute and not report.passed:
+        if args.json:
+            print(json.dumps(report.model_dump(mode="json"), indent=2, ensure_ascii=False))
+        else:
+            print(format_dry_run_text(report))
         return 1
 
-    output: dict = {
-        "mode": "execute" if args.execute and not args.dry_run else "dry_run",
-        "counts": local_result["counts"],
-    }
-    if args.report_coverage:
-        output["coverage"] = local_result["coverage"]
+    settings = get_settings()
+    if (
+        args.execute
+        and settings.firestore_auth_mode in ("service_account", "adc")
+        and os.getenv("ALLOW_LIVE_CATALOGUE_IMPORT") != "1"
+    ):
+        # The live project already holds CodeClash 2.0 records in a different schema.
+        print(
+            "REFUSED: --execute targets live Cloud Firestore. "
+            "Set ALLOW_LIVE_CATALOGUE_IMPORT=1 only after an authorized migration.",
+            file=sys.stderr,
+        )
+        return 2
+    manager = FirestoreClientManager(settings)
+    repo = FirestoreRepository(manager)
+    context = AccessContext(actor_role=args.role, owner_id=args.operator_id)
 
-    if args.execute or args.check_freshness or args.stats:
-        repo = FirestoreRepository()
-        ctx = AccessContext(actor_role="reviewer")
-        pub_svc = CataloguePublicationService(repo)
-        reader = PublicCatalogueService(repo)
-
-        if args.execute and not args.dry_run:
-            bundle = _load_bundle(args.data_dir)
-            imp_res = pub_svc.import_draft_bundle(
-                bundle, ctx, batch_id=args.batch_id, dry_run=False
+    try:
+        output_payload: dict[str, object] = {}
+        if args.execute:
+            exec_res, stats = execute_import_workflow(
+                data_dir=args.data_dir,
+                role=args.role,
+                operator_id=args.operator_id,
+                domain=args.domain,
+                repository=repo,
             )
-            output["import_result"] = imp_res.model_dump(mode="json")
+            output_payload["import"] = exec_res.model_dump(mode="json")
+            output_payload["stats"] = stats.model_dump(mode="json")
+            if not args.json:
+                print(
+                    f"Import Complete: processed={exec_res.records_processed}, "
+                    f"published={exec_res.published_count}, "
+                    f"skipped_idempotent={exec_res.skipped_idempotent_count}, "
+                    f"audit_events={len(exec_res.audit_event_ids)}"
+                )
+                print(format_stats_text(stats))
 
         if args.check_freshness:
-            fresh_res = pub_svc.check_freshness(ctx, dry_run=args.dry_run)
-            output["freshness"] = fresh_res.model_dump(mode="json")
+            manifest_path = args.data_dir / "sources" / "manifest.json"
+            manifest = load_manifest(manifest_path) if manifest_path.is_file() else None
+            reviewed = load_reviewed_records(args.data_dir, manifest=manifest)
+            freshness = detect_catalogue_anomalies(
+                repo, context, manifest=manifest, reviewed_records=reviewed
+            )
+            output_payload["freshness"] = freshness.model_dump(mode="json")
+            if not args.json:
+                print(
+                    f"Freshness Audit: checked={freshness.checked_records}, "
+                    f"flagged={freshness.flagged_count}"
+                )
 
-        if args.stats:
-            output["firestore_stats"] = reader.get_catalogue_stats(ctx)
+        if args.stats and not args.execute:
+            stats = compute_catalogue_stats(repo, context, data_root=args.data_dir)
+            output_payload["stats"] = stats.model_dump(mode="json")
+            if not args.json:
+                print(format_stats_text(stats))
 
-    print(json.dumps(output, indent=2, default=str))
-    return 0
+        if args.json:
+            print(json.dumps(output_payload, indent=2, ensure_ascii=False))
+        return 0
+    except (RepositoryAccessError, FirestoreError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        manager.reset()
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
