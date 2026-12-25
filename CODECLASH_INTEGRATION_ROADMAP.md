@@ -1,6 +1,6 @@
 # Code Clash 2.0 → SRUJAN Baseline: Integration Roadmap
 
-Nothing in this roadmap has been started. All Code Clash 2.0 code and data is on `backup/codeclash-2.0-pre-srujan` (commit `779a7d1`). Uncommitted language-review edits are on `backup/codeclash-2.0-uncommitted-wip`.
+Nothing in this roadmap has been started. All Code Clash 2.0 code and data is in Git history at commit `779a7d1`, with the final language-review edits in `b7b7d91`. To view it: `git worktree add ../codeclash-2.0 b7b7d91`.
 
 ## Rules for every phase
 

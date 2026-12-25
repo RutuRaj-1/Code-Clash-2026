@@ -28,17 +28,31 @@
 
 </div>
 
-> **Provenance (branch `integration/srujan-baseline`):** this branch imports the team's existing SRUJAN 2026 implementation (commit `ad88fef`, written 18–19 December 2026) as its product baseline. It was **not** written during the Code Clash 2026 build window. The original Code Clash implementation is preserved on `main` and `backup/codeclash-2.0-pre-srujan`. See [SRUJAN_BASELINE_INTEGRATION_REPORT.md](SRUJAN_BASELINE_INTEGRATION_REPORT.md) and [CODECLASH_INTEGRATION_ROADMAP.md](CODECLASH_INTEGRATION_ROADMAP.md).
+> **Provenance:** this application is the team's existing SRUJAN 2026 implementation (commit `ad88fef`, written 18–19 December 2026), merged into `main` on 25 December 2026. That code was **not** written during the Code Clash 2026 build window. The earlier Code Clash 2.0 application is in this repository's history up to commit `b7b7d91`. See [SRUJAN_BASELINE_INTEGRATION_REPORT.md](SRUJAN_BASELINE_INTEGRATION_REPORT.md).
 
 ---
 
 ## PWA Access
 
-This branch has **no public deployment yet**. The SRUJAN preview link and its QR code were temporary and have been removed. To test on a phone, run `scripts\start_https_preview.ps1`, which creates a new HTTPS link and QR code. Android: **Install app** from the browser menu. iOS Safari: **Share → Add to Home Screen**.
+There is **no public deployment yet**. The SRUJAN preview link and its QR code were temporary and have been removed. To test on a phone, run `scripts\start_https_preview.ps1`, which creates a new HTTPS link and QR code. Android: **Install app** from the browser menu. iOS Safari: **Share → Add to Home Screen**.
 
 > **Privacy-Safe PWA Caching:** Only static application shell assets are precached by Workbox (`vite-plugin-pwa`). All `/api/*` requests—including citizen facts, conversation turns, voice audio, and uploaded documents—stay strictly `NetworkOnly` and are never cached offline.
 
 ---
+
+## What Works Today and What Is Planned
+
+| | Implemented on `main` | Future target |
+|---|---|---|
+| Schemes | **100** (20 in each sector) | 350 |
+| Sectors | **5**: social welfare, energy and EV, finance and banking, education, women empowerment | 7, adding agriculture and healthcare |
+| Full application workflows | **10** | 14 or more |
+| Government services | **20** prerequisite services, used inside document guidance | 100, with their own search and pages |
+| Languages | **7** (727 interface texts each) | |
+| Reading documents | PDF text on the server; photos only if Tesseract is installed | Photos and PDFs with Gemini |
+| Offline | App shell only | Public scheme information |
+
+The future items existed in the earlier Code Clash 2.0 code but are **not** part of the current application. The plan is in [CODECLASH_INTEGRATION_ROADMAP.md](CODECLASH_INTEGRATION_ROADMAP.md).
 
 ## The Problem & Potential Impact in India
 
@@ -222,7 +236,7 @@ Copy-Item .env.example .env
 
 Set your local values in `.env`:
 
-- **Firestore Emulator (Local Development):** `FIREBASE_PROJECT_ID=demo-jansetu-ai`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`, `DEMO_MODE=true`
+- **Firestore Emulator (Local Development):** `FIREBASE_PROJECT_ID=demo-codeclash-2026`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8088`, `DEMO_MODE=true`
 - **Live Cloud Firestore (Production Runtime):** `FIREBASE_PROJECT_ID=codeclash-rvb-2026`, `GOOGLE_APPLICATION_CREDENTIALS=<path-to-service-account-json>`, `DEMO_MODE=false` (never set `FIRESTORE_EMULATOR_HOST`)
 - **AI & Speech Providers (Server-Only):** `LLM_PROVIDER=sarvam`, `SARVAM_API_KEY=<your-sarvam-key>`, optional `GEMINI_API_KEY=<your-gemini-key>`
 - **Frontend Public Config:** `VITE_API_BASE_URL=http://localhost:8000`, `VITE_DEFAULT_LOCALE=mr-IN`
@@ -231,28 +245,29 @@ Set your local values in `.env`:
 
 > Never commit `.env`, service-account JSON keys, or place server API keys in `VITE_*` variables.
 
-### 2. Install Dependencies
+### 2. Install and Run
 
 ```powershell
-# Backend
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+# One-time setup
+cd backend; python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt; cd ..
+cd frontend; npm ci; cd ..
 
-# Frontend
-cd ..\frontend
-npm install
+# Terminal 1 - database emulator
+firebase emulators:start --only firestore --project demo-codeclash-2026
+
+# Terminal 2 - load the 100 schemes into the emulator, then start the backend
+$env:FIREBASE_PROJECT_ID="demo-codeclash-2026"; $env:FIRESTORE_EMULATOR_HOST="127.0.0.1:8088"
+backend\.venv\Scripts\python.exe scripts\ensure_emulator_catalogue.py
+cd backend; .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+# Terminal 3 - frontend at http://localhost:5173
+cd frontend; npm run dev
 ```
 
-### 3. Run Development Servers or HTTPS Smartphone Preview
+### 3. HTTPS Smartphone Preview
 
 ```powershell
-# Option A: Standard local development
-cd backend; .\.venv\Scripts\uvicorn app.main:app --reload --port 8000
-cd frontend; npm run dev
-
-# Option B: Mobile-ready HTTPS preview with persistent Firestore Emulator & QR generation
+# Mobile-ready HTTPS preview with persistent Firestore Emulator & QR generation
 powershell -ExecutionPolicy Bypass -File scripts\start_https_preview.ps1 -TunnelProvider auto -KeepAlive
 
 # Rebuild app after edits while preserving the active HTTPS URL & emulator data

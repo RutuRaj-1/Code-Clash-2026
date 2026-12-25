@@ -25,9 +25,9 @@ def _assert_emulator_only() -> tuple[str, str]:
     project_id = (os.getenv("FIREBASE_PROJECT_ID") or "").strip()
     if not emulator_host:
         raise RuntimeError("REFUSED: FIRESTORE_EMULATOR_HOST must be set. Never run against live Firestore.")
-    if project_id != "demo-jansetu-ai":
+    if not project_id.startswith("demo-"):
         raise RuntimeError(
-            f"REFUSED: FIREBASE_PROJECT_ID must be 'demo-jansetu-ai' (got '{project_id or '<empty>'}')."
+            f"REFUSED: FIREBASE_PROJECT_ID must be a demo-* emulator project (got '{project_id or '<empty>'}')."
         )
     return project_id, emulator_host
 

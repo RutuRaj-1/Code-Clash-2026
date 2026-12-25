@@ -2,9 +2,9 @@
 
 ## Summary
 
-- **Branch:** `integration/srujan-baseline`. Not merged into `main`.
-- **Current phase:** SRUJAN baseline imported and verified (25 December 2026).
-- **Live database:** nothing published from this branch. Target project `codeclash-rvb-2026`.
+- **Branch:** `main`, the only development branch.
+- **Current phase:** SRUJAN baseline consolidated on `main` and verified (25 December 2026). Knowledge base expansion has not started.
+- **Live database:** nothing published from this application, and its schema is incompatible with the existing live records. Target project `codeclash-rvb-2026`.
 
 | Check | Result |
 |---|---|
@@ -16,9 +16,11 @@
 | TypeScript check and production build | Passed |
 | Playwright journeys | 2 passed, after updating stale button names |
 
+**Current scope:** 5 sectors, 100 schemes, 10 workflows, 20 prerequisite services, 7 languages. **Future targets, not implemented:** 7 sectors, 350 schemes, 100 services.
+
 **Open items:** live data migration, hosting, physical phone testing, 80 scheme sources without a live snapshot. Details are in `SRUJAN_BASELINE_INTEGRATION_REPORT.md`.
 
-The tracker below is the historical SRUJAN build log. Its test counts and live publication claims describe the original project, not this branch.
+The tracker below is the historical SRUJAN build log. Its test counts and live publication claims describe the original project, not this repository.
 
 ## Prompt Tracker
 

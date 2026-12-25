@@ -1,5 +1,16 @@
 # JANSETU AI — Deployment Guide & Vercel Feasibility Analysis
 
+> **Status (25 December 2026): not deployed.**
+>
+> **Do not connect this backend to the default database in `codeclash-rvb-2026` yet.** It holds Code Clash 2.0 records. None of the 350 old scheme records passes this application's validation, and 13 collection names are used by both versions, so running against it could fail or mix records. First choose one of these:
+>
+> 1. Use a separate Firebase project for this application, then import the 100 schemes. This needs no code changes and leaves existing records alone.
+> 2. Export the existing records, then convert or clear them, with explicit authorization.
+>
+> `scripts/import_catalogue.py --execute` refuses live targets unless `ALLOW_LIVE_CATALOGUE_IMPORT=1` is set. The commands below name `codeclash-rvb-2026`; change the project ID if you choose option 1.
+>
+> The Code Clash 2.0 `render.yaml` was removed because it pointed at that live database. On Render, create a Docker service from `backend/Dockerfile` with the repository root as its context.
+
 ---
 
 ## 1. Can JANSETU AI Be Easily Deployed on Vercel?
@@ -8,7 +19,7 @@
 
 | Deployment Option | Ease | Verdict | Why |
 | :--- | :---: | :--- | :--- |
-| **Option A (Recommended): Vercel (Frontend PWA) + Cloud Run / Render / Railway (FastAPI Container) + Cloud Firestore** | **Easy (Ready Today)** | **Production-Recommended** | `vercel.json` and `backend/Dockerfile` are already configured and tested. Keeps Vite PWA edge caching & security headers on Vercel while giving FastAPI + `firebase-admin` + Sarvam/Gemini long timeouts, warm gRPC Firestore connections, and full `5 MB` upload support. |
+| **Option A (Recommended): Vercel (Frontend PWA) + Cloud Run / Render / Railway (FastAPI Container) + Cloud Firestore** | **Easy once the database is chosen** | **Production-Recommended** | `vercel.json` and `backend/Dockerfile` are already configured and tested. Keeps Vite PWA edge caching & security headers on Vercel while giving FastAPI + `firebase-admin` + Sarvam/Gemini long timeouts, warm gRPC Firestore connections, and full `5 MB` upload support. |
 | **Option B: All-on-Vercel (Frontend + Python Serverless Function)** | Moderate (Needs Adapter) | **Not Recommended for Prod** | Requires adding an `api/index.py` adapter, writing service-account JSON to `/tmp` on cold start, keeping Python dependencies (`firebase-admin` + `grpcio`) under Vercel's `250 MB` unzipped bundle limit, staying within `4.5 MB` request body limits (vs `5 MB` `MAX_DOCUMENT_UPLOAD_BYTES`), and risking `10s` Hobby serverless timeouts during Sarvam STT/TTS or Gemini inference. |
 
 ---

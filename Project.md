@@ -1,6 +1,6 @@
 # JANSETU AI — Complete Project Overview & Technical Architecture
 
-> **Baseline note (25 Dec 2026):** this document describes the SRUJAN 2026 implementation imported as the product baseline. Statements below about live publication refer to the original SRUJAN Firebase project, which this branch does not use. See `SRUJAN_BASELINE_INTEGRATION_REPORT.md`.
+> **Baseline note (25 Dec 2026):** this document describes the SRUJAN 2026 implementation imported as the product baseline. Statements below about live publication refer to the original SRUJAN Firebase project, which this repository does not use. See `SRUJAN_BASELINE_INTEGRATION_REPORT.md`.
 
 > **"From Voice to Entitlements"**  
 > **Problem Statement:** SRUJAN 2026 — PS28: AI-Based Multilingual Voice Assistant for Government Services  

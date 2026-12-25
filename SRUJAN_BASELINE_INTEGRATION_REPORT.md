@@ -1,6 +1,6 @@
 # SRUJAN Baseline Integration Report
 
-**Date:** 25 December 2026 · **Branch:** `integration/srujan-baseline` · **Merged to `main`:** no
+**Date:** 25 December 2026 · **Merged to `main`:** yes, commit `c572db2`
 
 ## 1. Provenance
 
@@ -12,16 +12,18 @@
 | Code Clash commit before import | `779a7d141c6ec4b823132286010caffd92df2528` |
 | Method | `git archive` of the source commit into a separate Git worktree. The source `.git` was not copied |
 
-This is existing work, not code written in the Code Clash build window (10:00 on 24 December to 10:00 on 25 December 2026). The Round 2 rules prohibit project code written before that window, so **this branch should not be submitted to Round 2 without written approval from the organisers**.
+This is existing work, not code written in the Code Clash build window (10:00 on 24 December to 10:00 on 25 December 2026). The Round 2 rules prohibit project code written before that window, so **this application should not be submitted to Round 2 without written approval from the organisers**.
 
-### Branches
+### Consolidation
 
-| Branch | Contents |
+| Commit | Contents |
 |---|---|
-| `main` | Code Clash 2.0, unchanged |
-| `backup/codeclash-2.0-pre-srujan` | Same commit as `main` at the time of import |
-| `backup/codeclash-2.0-uncommitted-wip` | Snapshot of four uncommitted files found in the working folder |
-| `integration/srujan-baseline` | This import |
+| `779a7d1` | Last pushed Code Clash 2.0 version |
+| `b7b7d91` | Code Clash 2.0 with final language-review edits |
+| `555bbca` | SRUJAN import |
+| `c572db2` | Merge into `main`; conflicts resolved in favour of the import |
+
+The temporary integration and backup branches were removed after the merge. History was not rewritten.
 
 ## 2. Migrated files
 
@@ -44,7 +46,7 @@ The source commit has 452 tracked files; 433 were imported (13 of them, older re
 | `e2e/tests/journeys.spec.ts` | Button names updated | Tests were already stale at the source commit: its last eligibility redesign (`daeb7ee`) renamed the button |
 | `backend/tests/integration/test_llm_and_discovery_live.py` | Uses the app's own database connection | Test was already stale at the source commit: it bypassed the 5-minute catalogue cache added in `4277ec8` |
 | `scripts/import_catalogue.py` | `--execute` refuses live Firestore unless `ALLOW_LIVE_CATALOGUE_IMPORT=1` | Protect existing live records |
-| `scripts/seed_e2e_emulator.py` | Accepts only `demo-*` projects | Protect every live project, not just one |
+| `scripts/seed_e2e_emulator.py`, `scripts/ensure_emulator_catalogue.py` | Accept only `demo-*` projects | Protect every live project, not just one |
 | `.firebaserc`, environment templates, two test files, checklist generator and checklist | Old project ID replaced | Point to `codeclash-rvb-2026` |
 | `.gitignore` | Extra credential patterns | Keep Code Clash protections |
 | README, context, BUILD_STATUS, Deployment, Project | Updated for this branch | Accuracy |
@@ -117,7 +119,7 @@ The migrated build and the existing SRUJAN build ran side by side against one em
 
 ## 8. Remaining limitations
 
-1. **Not compatible with current live data.** The live project holds Code Clash 2.0 records in a different schema. Do not point this backend at it before roadmap phase 1.
+1. **Not compatible with current live data.** An offline check of the Code Clash 2.0 data files found 0 of 350 scheme records and 0 of 450 source versions valid under this schema, with 13 collection names shared. Do not point this backend at it before roadmap phase 1.
 2. Not deployed; no public link.
 3. The live Firestore smoke test was not run because it writes to the live database.
 4. Microphone recording was tested with simulated audio, not a real microphone. No physical phone was tested.
@@ -129,4 +131,4 @@ The migrated build and the existing SRUJAN build ran side by side against one em
 
 ## 9. Preserved Code Clash work
 
-Available on the backup branch: 350 schemes in 7 sectors, 100 government services, 14 workflows, service discovery pages, Gemini photo and PDF reading, offline public catalogue, publication governance, conditional rules and deployment files. The plan for bringing them in is in [CODECLASH_INTEGRATION_ROADMAP.md](CODECLASH_INTEGRATION_ROADMAP.md).
+Available in Git history at `779a7d1`: 350 schemes in 7 sectors, 100 government services, 14 workflows, service discovery pages, Gemini photo and PDF reading, offline public catalogue, publication governance, conditional rules and deployment files. The plan for bringing them in is in [CODECLASH_INTEGRATION_ROADMAP.md](CODECLASH_INTEGRATION_ROADMAP.md).

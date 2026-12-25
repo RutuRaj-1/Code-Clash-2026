@@ -11,9 +11,9 @@
 
 This section takes precedence over anything below that conflicts with it.
 
-- The code on `integration/srujan-baseline` is the SRUJAN 2026 implementation (source commit `ad88fef`), imported as existing work.
-- Scope is 5 domains, 100 schemes, 10 workflow-ready schemes and 7 languages. The 7-sector, 350-scheme Code Clash 2.0 catalogue is **not** integrated; it is preserved on `backup/codeclash-2.0-pre-srujan`.
-- Target Firebase project: `codeclash-rvb-2026`. Development and tests use only the `demo-jansetu-ai` emulator project. Nothing from this baseline has been published to the live project.
+- `main` is the SRUJAN 2026 implementation (source commit `ad88fef`), imported as existing work and merged on 25 December 2026.
+- Scope is 5 domains, 100 schemes, 10 workflow-ready schemes and 7 languages. The 7-sector, 350-scheme Code Clash 2.0 catalogue is **not** integrated; it is preserved in Git history at commit `779a7d1`.
+- Target Firebase project: `codeclash-rvb-2026`. Development and tests use only `demo-*` emulator projects. Nothing from this baseline has been published to the live project.
 - The live project contains Code Clash 2.0 records whose schema this backend cannot read. Do not connect to it before an authorized migration.
 - Gemini model: `gemini-3.5-flash-lite` (`gemini-2.5-flash` is unavailable to new keys).
 - Next steps: `CODECLASH_INTEGRATION_ROADMAP.md`.
