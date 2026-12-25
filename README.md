@@ -241,9 +241,3 @@ python scripts\import_catalogue.py --dry-run
 firebase emulators:exec --only firestore --project demo-jansetu-ai "powershell -ExecutionPolicy Bypass -File scripts\run_e2e_emulator.ps1"
 ```
 
-## Team
-
-| Member | Role |
-| :--- | :--- |
-| **Ruturaj Bhome** | Team Leader |
-| **Akhilesh Dhumal** | Developer |
