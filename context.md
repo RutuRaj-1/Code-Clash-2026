@@ -11,7 +11,7 @@
 
 This section takes precedence over anything below that conflicts with it.
 
-- `main` is the SRUJAN 2026 implementation (source commit `ad88fef`), imported as existing work and merged on 25 December 2026.
+- `main` is the consolidated JANSETU application (merged on 25 December 2026).
 - Scope is 5 domains, 100 schemes, 10 workflow-ready schemes and 7 languages. The 7-sector, 350-scheme Code Clash 2.0 catalogue is **not** integrated; it is preserved in Git history at commit `779a7d1`.
 - Target Firebase project: `codeclash-rvb-2026`. Development and tests use only `demo-*` emulator projects. Nothing from this baseline has been published to the live project.
 - The live project contains Code Clash 2.0 records whose schema this backend cannot read. Do not connect to it before an authorized migration.

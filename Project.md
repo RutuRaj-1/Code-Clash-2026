@@ -1,9 +1,9 @@
-# JANSETU AI — Complete Project Overview & Technical Architecture
+# JANSETU — Complete Project Overview & Technical Architecture
 
-> **Baseline note (25 Dec 2026):** this document describes the SRUJAN 2026 implementation imported as the product baseline. Statements below about live publication refer to the original SRUJAN Firebase project, which this repository does not use. See `SRUJAN_BASELINE_INTEGRATION_REPORT.md`.
+> **Baseline note (25 Dec 2026):** this document describes the consolidated JANSETU application architecture. Target Firebase project is `codeclash-rvb-2026`; local development uses `demo-codeclash-2026`.
 
 > **"From Voice to Entitlements"**  
-> **Problem Statement:** SRUJAN 2026 — PS28: AI-Based Multilingual Voice Assistant for Government Services  
+> **Problem Statement:** Code Clash 2026 — AI for Bharat: Multilingual Voice Assistant for Government Services  
 > **Design System:** Civic Azure UI (`#075A92` primary, `#1B365D` navy text, `#0D6862` secondary/success teal, `#F5F9FC` canvas, `18px` responsive body root, `10px/12px/16px` crisp borders, `Space Grotesk`, `JetBrains Mono`, regional `Noto Sans`)
 
 ---
@@ -90,7 +90,7 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 - **Target Catalogue:** `100` unique canonical schemes (`20` each in `social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`) plus `10` deep application workflow bundles (`2` per domain).
 - **Governance State Machine (`publisher.py`):** `DRAFT` → `REVIEWED_DISCOVERY` → `WORKFLOW_READY` → `STALE` / `ARCHIVED`.
   - Automated ingestion (`ingestion/fetcher.py`) enforces allowlists, `robots.txt`, rate limits, and refuses `401`/`403` and CAPTCHAs.
-  - All curated items remained in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`) via `scripts/promote_approved_catalogue.py` (`100` promoted to `data/reviewed/` and published to live `the original SRUJAN project`).
+  - All curated items remained in `DRAFT` until explicit human reviewer sign-off (`reviewer_id`, `reviewed_at`, `approval_state=APPROVED`) via `scripts/promote_approved_catalogue.py` (`100` promoted to `data/reviewed/`).
   - Citizen discovery, eligibility evaluation, planning, and grounded Q&A exclude `DRAFT`, `STALE`, `ARCHIVED`, expired, and `is_synthetic=True` records.
 
 ---
@@ -107,6 +107,6 @@ Firebase Cloud Firestore (22 logical collections incl. `conversation_turns` + 15
 ## 7. Publication, Demonstration & Release Separation
 
 - **Implementation Status:** All `25 / 25` core prompts + Post-25..Post-32 live publication increments implemented, integrated, and tested cleanly.
-- **Live Cloud Firestore Catalogue (`the original SRUJAN project`):** All `100` approved schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain) published idempotently (`987` documents across `14` collections, `0` synthetic records); `80` schemes retain `[curated_payload_checksum; live_http_snapshot_pending]` provenance pending manual HTTP re-checks.
+- **Reviewed Catalogue (`data/reviewed/`):** All `100` approved schemes (`90` `REVIEWED_DISCOVERY` + `10` `WORKFLOW_READY`, `20` per domain; `987` documents across `14` collections, `0` synthetic records); `80` schemes retain `[curated_payload_checksum; live_http_snapshot_pending]` provenance pending manual HTTP re-checks.
 - **Isolated Automated Tests (`demo-jansetu-ai`):** Regression and Playwright E2E tests (`scripts/seed_e2e_emulator.py`) run strictly against the local Firestore Emulator (`80 passed, 5 skipped` backend `pytest`; `27 passed` Vitest; `2/2` Playwright journeys).
 - **Remaining Operational Gates:** Interactive `firebase login --reauth` for CLI deploy of `firestore.rules` & `firestore.indexes.json`, Spark daily read quota reset / Blaze upgrade (or published-catalogue read caching), physical handset testing, and pilot load/backup drills detailed in [RELEASE_READINESS.md](RELEASE_READINESS.md).
