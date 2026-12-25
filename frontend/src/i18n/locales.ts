@@ -13,10 +13,10 @@ export const SUPPORTED_LOCALE_LIST: LocaleMeta[] = [
   { code: "en-IN", nativeLabel: "English", englishLabel: "English (India)", reviewed: true },
   { code: "hi-IN", nativeLabel: "हिन्दी", englishLabel: "Hindi", reviewed: true },
   { code: "mr-IN", nativeLabel: "मराठी", englishLabel: "Marathi", reviewed: true },
-  { code: "bn-IN", nativeLabel: "বাংলা", englishLabel: "Bengali", reviewed: false },
-  { code: "ta-IN", nativeLabel: "தமிழ்", englishLabel: "Tamil", reviewed: false },
-  { code: "te-IN", nativeLabel: "తెలుగు", englishLabel: "Telugu", reviewed: false },
-  { code: "gu-IN", nativeLabel: "ગુજરાતી", englishLabel: "Gujarati", reviewed: false },
+  { code: "bn-IN", nativeLabel: "বাংলা", englishLabel: "Bengali", reviewed: true },
+  { code: "ta-IN", nativeLabel: "தமிழ்", englishLabel: "Tamil", reviewed: true },
+  { code: "te-IN", nativeLabel: "తెలుగు", englishLabel: "Telugu", reviewed: true },
+  { code: "gu-IN", nativeLabel: "ગુજરાતી", englishLabel: "Gujarati", reviewed: true },
 ];
 
 export function isSupportedLocale(value: string | null | undefined): value is SupportedLocale {

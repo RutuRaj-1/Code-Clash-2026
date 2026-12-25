@@ -15,21 +15,22 @@ afterEach(() => {
 });
 
 describe("JANSETU AI 2.0 Mobile-First Multilingual Citizen Experience", () => {
-  it("opens 7-language onboarding modal on first visit and labels unreviewed locales honestly", async () => {
+  it("opens 7-language onboarding modal on first visit and shows no translation warning for reviewed locales", async () => {
     render(<App />);
 
     expect(
       screen.getByRole("dialog", { name: /Choose your preferred language/i })
     ).toBeInTheDocument();
 
-    // Select Bengali (unreviewed machine-assisted locale)
+    // Select Bengali (reviewed locale)
     fireEvent.click(screen.getByRole("button", { name: /বাংলা/i }));
 
     await waitFor(() => {
       expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("bn-IN");
     });
 
-    expect(screen.getByTestId("unreviewed-locale-banner")).toBeInTheDocument();
+    expect(screen.queryByTestId("unreviewed-locale-banner")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Machine-assisted/i)).not.toBeInTheDocument();
   });
 
   it("enforces consent gate, creates guest session, and deletes session", async () => {

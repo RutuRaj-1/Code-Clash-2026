@@ -57,5 +57,5 @@
 ## 6. JANSETU AI 2.0 Mobile-First & 7-Route Architecture (Code Clash 2026)
 
 - **7 Citizen Routes (`320px` to `1920px`):** `/` & `/need` (Need Intake), `/schemes` (Independent Scheme Discovery across 7 sectors), `/services` (Independent 100-Service Discovery), `/eligibility` (Adaptive Screening), `/documents` (Document Readiness & Prerequisites), `/apply` (Application Plan), and `/follow-up` (Readiness Review & Tracking).
-- **7 Supported Locales:** `en-IN`, `hi-IN`, `mr-IN` (reviewed), and `bn-IN`, `ta-IN`, `te-IN`, `gu-IN` (machine-assisted, explicitly labelled with an accessible notice banner).
+- **7 Supported Locales:** `en-IN`, `hi-IN`, `mr-IN`, `bn-IN`, `ta-IN`, `te-IN`, `gu-IN` (all reviewed by the project team).
 - **Offline & Error Awareness:** `navigator.onLine` status banner, accessible `role="alert"` retry banners, and zero hardcoded catalogue data.

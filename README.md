@@ -9,7 +9,7 @@ JANSETU AI 2.0 is a mobile-first, multilingual, offline-capable PWA copilot for 
 - **350 Government Schemes** curated in `DRAFT` across **7 Sectors** (`50` per sector): `social_welfare`, `energy_ev`, `finance_banking`, `education`, `women_empowerment`, `agriculture_rural`, `healthcare_insurance`.
 - **100 Distinct Government Services** curated in `DRAFT` (issuance, renewal, correction, verification, portal registration).
 - **14 Detailed Workflow Bundles** (`2` per sector) with deterministic `RuleNode` ASTs, `DocumentGroup`s (`ALL`/`ANY`), and `PrerequisiteEdge`s.
-- **7 Supported Locales:** `en-IN`, `hi-IN`, `mr-IN` (reviewed), plus `bn-IN`, `ta-IN`, `te-IN`, `gu-IN` (explicitly labelled as machine-assisted awaiting native review).
+- **7 Supported Locales:** `en-IN`, `hi-IN`, `mr-IN`, `bn-IN`, `ta-IN`, `te-IN`, `gu-IN` (all reviewed by the project team).
 - **7 Citizen Routes:** `/` (`/need`), `/schemes` (+ `/schemes/:schemeId`), `/services` (+ `/services/:serviceId`), `/eligibility`, `/documents`, `/apply`, `/follow-up`, plus a shared `CopilotDrawer`.
 
 ## Local Development Setup
